@@ -12,6 +12,51 @@ from optics_distance_graph import build_distance_graph
 from mirror_derivation_figures import build_derivation_figures
 from optics_refraction_figures import build_refraction_figures
 from optics_depth_figures import build_depth_figures
+from optics_dispersion_figures import build_dispersion_figures
+
+
+def embed_dispersion_figures():
+    """Connect Topic 10's colour explanations to visible, offline figures."""
+    path = ROOT / 'optics-notes.html'
+    page = path.read_text()
+    for marker, filename, width, height, alt, caption in (
+        ('PRISM_DISPERSION_FIGURE', 'prism-dispersion-rays.svg', 960, 560,
+         'White light enters a triangular glass prism. Red and violet rays refract '
+         'at both nonparallel faces and leave in different directions. Violet is '
+         'deflected more toward the base than red. These representative Snell-law '
+         'paths use illustrative refractive indices 1.51 and 1.53; other colours '
+         'and partial reflections are omitted.',
+         'Prism dispersion · The two shown colours were already in the white beam. '
+         'Illustrative glass has a slightly larger refractive index for violet '
+         'than red, so the outgoing directions differ.'),
+        ('RAINBOW_PATHS_FIGURE', 'rainbow-reflection-paths.svg', 1000, 600,
+         'Two numbered ray paths through spherical water drops. Primary: '
+         '1 enter and refract, 2 reflect internally, 3 exit and refract. '
+         'Secondary: 1 enter, 2 and 3 reflect internally, 4 exit. The primary '
+         'bow has red outside and violet inside; the secondary has violet '
+         'outside and red inside. Colour splitting and other escaping light '
+         'are omitted from the representative paths.',
+         'Count the internal reflections · One for the primary bow; two for the '
+         'secondary. These representative paths use water index 1.33. The edge '
+         'colour labels describe the bows seen in the sky, not the orange ray paths.'),
+        ('WAVELENGTH_MEDIUM_GRAPH', 'wavelength-in-media.svg', 960, 520,
+         'Two red bars compare the wavelength of the same red laser beam: '
+         '650 nm in air and approximately 489 nm in water of index 1.33. '
+         'Both have the same frequency, approximately 4.62 times 10 to the '
+         '14 hertz. Wavelength changes with medium; the single-colour beam stays red.',
+         'Same red beam in two media · The water wavelength is shorter by a '
+         'factor of 1.33. Both bars represent the same frequency; 489 nm here '
+         'is a wavelength in water, not in air.'),
+    ):
+        token = f'<p>{marker}</p>'
+        assert page.count(token) == 1
+        data = base64.b64encode((ROOT / 'assets/optics-notes' / filename).read_bytes()).decode()
+        figure = (f'<figure class="diagram {filename.removesuffix(".svg")}">'
+                  f'<img src="data:image/svg+xml;base64,{data}" width="{width}" height="{height}" '
+                  f'alt="{escape(alt, quote=True)}" loading="lazy">'
+                  f'<figcaption>{escape(caption)}</figcaption></figure>')
+        page = page.replace(token, figure)
+    path.write_text(page)
 
 
 def embed_depth_figures():
@@ -312,9 +357,6 @@ FIGURES = [
     (9, 'A ray can remain inside the higher-index material', 234, (180, 210, 558, 378),
      'One ray refracts out of water and partially reflects. The second reaches the interface at the critical angle.',
      'Figure 7.3.4 · At the critical angle, the refracted direction is along the surface.'),
-    (10, 'Rainbows in raindrops', 235, (164, 514, 548, 697),
-     'Sunlight follows different paths through drops to the observer. Red and violet leave at different angles.',
-     'Figure 7.3.5 · Follow the refraction and internal reflection in the primary bow.'),
     (11, 'A direction for the electric field', 240, (88, 522, 555, 695),
      'A rope model compares passage of vertically polarized motion with blockage of horizontal motion.',
      'Figure 7.3.13 · The rope illustrates why orientation matters.'),
@@ -344,6 +386,10 @@ HERO = '''<svg class="hero-art" viewBox="0 0 260 210" aria-hidden="true">
 CHAPTER = Chapter(
     slug='optics', title='Light and Geometric Optics', number=7, first_page=204, last_page=263,
     references=REFERENCES, figures=FIGURES, hero=HERO, search_hint='Try “Snell” or “critical angle”',
+    sources=(('Rainbow background · Met Office',
+              'https://weather.metoffice.gov.uk/learn-about/weather/optical-effects/rainbows'),
+             ('Rainbow light paths · NOAA',
+              'https://www.nesdis.noaa.gov/about/k-12-education/optical-phenomena/what-causes-rainbow')),
     worked_answers=16, review_labels=['Plane mirrors', 'Curved mirrors', 'Mirror equation', 'Refraction',
                                      'Critical angle and colour', 'Lenses', 'Optical instruments'],
     illustrations=((3, 'Small pinhole versus large pinhole',
@@ -382,6 +428,7 @@ CHAPTER = Chapter(
 )
 
 if __name__ == '__main__':
+    build_dispersion_figures()
     build_depth_figures()
     build_refraction_figures()
     build_mirror_derivation()
@@ -389,6 +436,7 @@ if __name__ == '__main__':
     build_focus_figures()
     build_mirror_position_figures()
     build_study_pages(CHAPTER)
+    embed_dispersion_figures()
     embed_depth_figures()
     embed_refraction_figures()
     link_mirror_derivation()

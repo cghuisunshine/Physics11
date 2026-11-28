@@ -415,17 +415,58 @@ Estimate θc for water with n = 1.33. A ray in water hits the surface at 55° to
 
 ## 10 Dispersion and rainbows
 ### Why a prism separates colours
-In ordinary glass, shorter visible wavelengths generally have larger refractive indices and bend more at oblique incidence. This wavelength dependence is called **dispersion**. A prism separates the components of white light. A parallel-sided slab has no net angular deviation for each colour when the outside medium is the same on both sides.
+White light contains a continuous range of visible colours. In ordinary glass, the **refractive index depends on colour**: violet light generally has a slightly larger n than red light. This wavelength dependence is called **dispersion**.
+
+When white light enters a prism, its colours refract by different amounts. The colours refract again on leaving through a second, nonparallel face. For the ordinary glass prism shown, **violet is deflected more than red**, spreading the light into a spectrum.
+
+PRISM_DISPERSION_FIGURE
+
+Follow the incoming white beam, then the two coloured paths. Red and violet are shown as the edges of the spectrum; colours between them are omitted to keep the drawing clear. **The prism separates colours already present in the beam.** A single-colour red laser does not turn into a rainbow of colours merely by crossing the prism.
+
+Compare this with Topic 8: a **parallel-sided slab** with the same outside medium on both sides restores the original direction for each colour. Different colours can have different sideways shifts, but they emerge parallel. The prism's nonparallel faces allow different outgoing directions.
 
 ### Rainbows in raindrops
-Look toward rain with the Sun behind you. Light refracts and disperses on entering the drops, reflects internally, then refracts again on exit. The primary bow has red outside and violet inside. The fainter secondary bow involves two internal reflections and reverses the order.
+To see a rainbow, look toward rain with the **Sun behind you**. Each droplet acts as a small optical system:
+
+1. **Enter:** sunlight refracts and disperses as it enters water.
+2. **Reflect:** some of the light reflects from the inside surface.
+3. **Exit:** it refracts again as it leaves, sending different colours in different directions.
+
+RAINBOW_PATHS_FIGURE
+
+The **primary rainbow** uses one internal reflection: **red is on the outer edge and violet on the inner edge**. A fainter **secondary rainbow** uses two internal reflections, appears outside the primary bow, and reverses the order: **violet outside, red inside**. Some light escapes at each encounter with the surface, so less remains in the two-reflection path. The rainbow path involves partial internal reflection; it does not require total internal reflection.
+
+You see the different colours from drops in different directions. The coloured arc comes from **many droplets**, rather than every colour from one drop all reaching the same eye. These ray drawings show the sequence of bends and reflections; they are not a map of the rainbow's position in the sky.
+
+### A shorter wavelength in water does not make red light blue-green
+At a stationary boundary, frequency f stays unchanged. Speed v and wavelength λ are linked by v = fλ, so slower light has a shorter wavelength at the same frequency. Here f is frequency in Hz.
+```
+v = fλ
+λ(water)/λ(air) = v(water)/v(air)
+
+For air with n ≈ 1.00:
+λ(water) ≈ λ(air)/n(water)
+```
+Colour charts normally associate colours with wavelengths in air or vacuum. A wavelength measured **inside water** must be interpreted using the speed in water. For this single-colour beam, the frequency stays the same, and the light remains red.
+
+WAVELENGTH_MEDIUM_GRAPH
 
 ### Example · Colour when light enters water
 A red laser has wavelength 650 nm in air. Find its wavelength in water of index 1.33. Does the light become blue-green?
 
 **Worked answer**
 
-λ(water) ≈ 650/1.33 = **489 nm**. The wavelength changes because the light slows. The frequency stays fixed, so the red light still looks red. Light with 489 nm wavelength **in air** would have a different frequency.
+**1. Identify what stays fixed.** The air-water boundary is stationary, so the frequency is unchanged. Take n(air) ≈ 1.00; the light travels more slowly in water with n = 1.33.
+
+**2. Use the speed and wavelength ratios.** Because λ = v/f and f is constant:
+```
+λ(water) ≈ λ(air)/n(water)
+         = 650 nm / 1.33
+         ≈ 489 nm
+```
+The refractive index has no units, so the wavelength remains in nm. Its decrease agrees with the decrease in speed.
+
+**3. Answer the colour question.** The beam **remains red**. Its frequency is approximately (3.00 × 10⁸ m/s)/(650 × 10⁻⁹ m) = **4.62 × 10¹⁴ Hz** on both sides. A different beam with wavelength 489 nm **in air** would have a higher frequency, about 6.13 × 10¹⁴ Hz. The two wavelengths refer to different media and cannot be compared as though both were measured in air.
 
 ## 11 Polarization and glare
 ### A direction for the electric field

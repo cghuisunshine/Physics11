@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+<title id="title">A prism separates colours already in white light</title><desc id="desc">White light enters a triangular glass prism. Representative red and violet paths are traced with Snell law using illustrative indices 1.51 and 1.53. Violet is deflected farther toward the base. Intermediate colours are omitted.</desc>
+<defs><marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#bf3434"/></marker><marker id="violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#7040ad"/></marker><marker id="orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#b24c20"/></marker><marker id="teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#086b72"/></marker><style>text{font-family:Arial,Helvetica,sans-serif;font-size:20px;fill:#203440}.title{font-size:26px;font-weight:700;fill:#075d64}.small{font-size:17px}.label{font-weight:700}</style></defs>
+<rect width="960" height="560" fill="#fff"/>
+<text x="26" y="42" class="title">A prism separates colours already in white light</text>
+<rect x="12" y="61" width="936" height="486" rx="12" fill="none" stroke="#cadbdd" stroke-width="2"/>
+<path d="M430 130L260 424.449L600 424.449Z" fill="#edf6f8" stroke="#086b72" stroke-width="2"/>
+<text x="387" y="380" class="label">Glass prism</text>
+<text x="52" y="400">Incoming white light</text>
+<path d="M105.680 357.489L350.000 268.564" stroke="#647a84" stroke-width="9" fill="none"/>
+<path d="M105.680 357.489L350.000 268.564" stroke="#fff" stroke-width="5" fill="none"/>
+<path d="M350.000 268.564L509.222 267.216L880.000 388.153" stroke="#bf3434" stroke-width="2.7" fill="none"/>
+<path d="M650.117 313.172L731.689 339.778" stroke="#bf3434" stroke-width="2.7" fill="none" marker-end="url(#red)"/>
+<path d="M350.000 268.564L509.927 268.438L880.000 401.775" stroke="#7040ad" stroke-width="2.7" fill="none"/>
+<path d="M650.555 319.106L731.971 348.440" stroke="#7040ad" stroke-width="2.7" fill="none" marker-end="url(#violet)"/>
+<path d="M770.000 295.000L800.000 362.059" stroke="#bf3434" stroke-width="1.2" fill="none"/>
+<path d="M770.000 425.000L800.000 372.951" stroke="#7040ad" stroke-width="1.2" fill="none"/>
+<text x="670" y="284" style="fill:#bf3434">Red: less deflection</text>
+<text x="670" y="444" style="fill:#7040ad">Violet: more deflection</text>
+<text x="40" y="488" class="small">Only two representative colours are shown; white light contains the colours between them.</text>
+<text x="40" y="522" class="small">Illustrative glass indices: n(red) = 1.51; n(violet) = 1.53. Paths calculated from Snell’s law.</text>
+</svg>

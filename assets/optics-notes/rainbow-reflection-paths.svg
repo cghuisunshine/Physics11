@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" role="img" aria-labelledby="title desc">
+<title id="title">Primary and secondary rainbows: count the reflections</title><desc id="desc">Two representative rays through spherical drops of water with index 1.33. The primary ray refracts on entry, reflects once, then refracts on exit. The secondary ray reflects twice before exiting. Colour splitting is omitted in the paths. Edge labels show red outside violet inside for the primary, and violet outside red inside for the secondary.</desc>
+<defs><marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#bf3434"/></marker><marker id="violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#7040ad"/></marker><marker id="orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#b24c20"/></marker><marker id="teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#086b72"/></marker><style>text{font-family:Arial,Helvetica,sans-serif;font-size:20px;fill:#203440}.title{font-size:26px;font-weight:700;fill:#075d64}.small{font-size:17px}.label{font-weight:700}</style></defs>
+<rect width="1000" height="600" fill="#fff"/>
+<text x="26" y="42" class="title">Primary and secondary rainbows: count the reflections</text>
+<rect x="14" y="64" width="480" height="500" rx="12" fill="none" stroke="#cadbdd" stroke-width="2"/>
+<text x="32" y="99" class="title">Primary: 1 internal reflection</text>
+<circle cx="259" cy="260.0" r="100" fill="#edf6f8" stroke="#086b72" stroke-width="2"/>
+<path d="M38.000 174.000L207.971 174.000L352.196 223.744L279.503 357.876L183.680 445.727" stroke="#b24c20" stroke-width="2.7" fill="none"/>
+<path d="M102.589 174.000L139.982 174.000" stroke="#b24c20" stroke-width="2.7" fill="none" marker-end="url(#orange)"/>
+<path d="M243.090 391.259L222.009 410.586" stroke="#b24c20" stroke-width="2.7" fill="none" marker-end="url(#orange)"/>
+<text x="38" y="152.0" class="small">Sunlight →</text>
+<path d="M262.776 192.903L294.506 203.847" stroke="#b24c20" stroke-width="2.7" fill="none" marker-end="url(#orange)"/>
+<path d="M324.573 274.714L308.580 304.223" stroke="#b24c20" stroke-width="2.7" fill="none" marker-end="url(#orange)"/>
+<circle cx="195.72" cy="153.36" r="12" fill="#fff" stroke="#647a84"/>
+<text x="195.72" y="159.36" text-anchor="middle" class="small">1</text>
+<circle cx="374.56" cy="215.04" r="12" fill="#fff" stroke="#647a84"/>
+<text x="374.56" y="221.04" text-anchor="middle" class="small">2</text>
+<circle cx="284.42" cy="381.37" r="12" fill="#fff" stroke="#647a84"/>
+<text x="284.42" y="387.37" text-anchor="middle" class="small">3</text>
+<text x="39" y="465" class="small">1 Enter · 2 Reflect · 3 Exit</text>
+<rect x="39" y="499" width="15" height="15" fill="#bf3434"/>
+<text x="63" y="512" class="small">Outer edge: Red</text>
+<rect x="264" y="499" width="15" height="15" fill="#7040ad"/>
+<text x="288" y="512" class="small">Inner edge: Violet</text>
+<rect x="508" y="64" width="480" height="500" rx="12" fill="none" stroke="#cadbdd" stroke-width="2"/>
+<text x="526" y="99" class="title">Secondary: 2 internal reflections</text>
+<circle cx="753" cy="260.0" r="100" fill="#edf6f8" stroke="#086b72" stroke-width="2"/>
+<path d="M532.000 355.000L721.775 355.000L847.343 293.157L788.076 166.353L660.089 223.020L576.704 322.755" stroke="#b24c20" stroke-width="2.7" fill="none"/>
+<path d="M604.115 355.000L645.865 355.000" stroke="#b24c20" stroke-width="2.7" fill="none" marker-end="url(#orange)"/>
+<path d="M628.402 260.920L610.058 282.861" stroke="#b24c20" stroke-width="2.7" fill="none" marker-end="url(#orange)"/>
+<text x="532" y="387.0" class="small">Sunlight →</text>
+<path d="M769.491 331.500L797.116 317.894" stroke="#b24c20" stroke-width="2.7" fill="none" marker-end="url(#orange)"/>
+<path d="M824.821 244.972L811.783 217.075" stroke="#b24c20" stroke-width="2.7" fill="none" marker-end="url(#orange)"/>
+<path d="M739.441 187.887L711.284 200.354" stroke="#b24c20" stroke-width="2.7" fill="none" marker-end="url(#orange)"/>
+<circle cx="714.28" cy="377.80" r="12" fill="#fff" stroke="#647a84"/>
+<text x="714.28" y="383.80" text-anchor="middle" class="small">1</text>
+<circle cx="869.99" cy="301.12" r="12" fill="#fff" stroke="#647a84"/>
+<text x="869.99" y="307.12" text-anchor="middle" class="small">2</text>
+<circle cx="796.49" cy="143.88" r="12" fill="#fff" stroke="#647a84"/>
+<text x="796.49" y="149.88" text-anchor="middle" class="small">3</text>
+<circle cx="637.79" cy="214.15" r="12" fill="#fff" stroke="#647a84"/>
+<text x="637.79" y="220.15" text-anchor="middle" class="small">4</text>
+<text x="533" y="465" class="small">1 Enter · 2–3 Reflect · 4 Exit</text>
+<rect x="533" y="499" width="15" height="15" fill="#7040ad"/>
+<text x="557" y="512" class="small">Outer edge: Violet</text>
+<rect x="758" y="499" width="15" height="15" fill="#bf3434"/>
+<text x="782" y="512" class="small">Inner edge: Red</text>
+<text x="24" y="589" class="small">Representative ray paths; colour splitting and other escaping light are omitted.</text>
+</svg>
