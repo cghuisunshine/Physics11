@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="258" viewBox="0 0 680 258" role="img" aria-labelledby="title desc">
+  <title id="title">Slide projector lens and screen</title>
+  <desc id="desc">An illuminated slide is between F and 2F. Two rays from the tip of the slide meet at the tip of a larger, inverted real image on the screen.</desc>
+  <defs>
+    <marker id="ray-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+      <path d="M0 0L10 5 0 10Z" fill="#0870af"/>
+    </marker>
+    <marker id="object-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="3.8" markerHeight="3.8" orient="auto">
+      <path d="M0 0L10 5 0 10Z" fill="#ae4927"/>
+    </marker>
+    <style>
+      text{font:20px Arial,Helvetica,sans-serif;fill:#203440}
+      .axis{stroke:#73848c;stroke-width:1.6;stroke-dasharray:5 5}
+      .ray{fill:none;stroke:#0870af;stroke-width:3}
+      .direction{marker-end:url(#ray-arrow)}
+      .arrow{fill:none;stroke:#ae4927;stroke-width:4;marker-end:url(#object-arrow)}
+    </style>
+  </defs>
+  <rect x="1" y="1" width="678" height="256" rx="14" fill="#fff" stroke="#c9dadd" stroke-width="2"/>
+  <path d="M34 68H217V83H269V173H217V188H34Q22 188 22 176V80Q22 68 34 68Z"
+        fill="#eef5f6" stroke="#a4bfc4" stroke-width="2"/>
+  <path class="axis" d="M34 128H569"/>
+  <path d="M270 50Q242 128 270 206Q298 128 270 50Z" fill="#d5eef0" stroke="#086b72" stroke-width="2"/>
+  <path d="M570 58V215" stroke="#203440" stroke-width="4"/>
+  <path d="M120 76V91 M120 128V165" stroke="#a4bfc4" stroke-width="2"/>
+  <!-- Object distance 150, focal length 100, image distance 300. -->
+  <path class="arrow" d="M120 128V91"/>
+  <path class="ray" d="M120 91H270L570 202 M120 91L570 202"/>
+  <g class="ray">
+    <path class="direction" d="M197 91H227"/>
+    <path class="direction" d="M188 107.77L218 115.17"/>
+    <path class="direction" d="M420 146.5L450 157.6"/>
+    <path class="direction" d="M420 165L450 172.4"/>
+  </g>
+  <path class="arrow" d="M570 128V202"/>
+  <g fill="#203440"><circle cx="70" cy="128" r="4"/><circle cx="170" cy="128" r="4"/><circle cx="370" cy="128" r="4"/></g>
+  <text x="70" y="153" text-anchor="middle">2F</text>
+  <text x="170" y="153" text-anchor="middle">F</text>
+  <text x="370" y="113" text-anchor="middle">F</text>
+  <text x="120" y="54" text-anchor="middle">Illuminated slide</text>
+  <text x="270" y="233" text-anchor="middle">Converging lens</text>
+  <text x="570" y="42" text-anchor="middle">Screen</text>
+  <text x="580" y="240" text-anchor="middle">Real image</text>
+</svg>
