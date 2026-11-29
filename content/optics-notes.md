@@ -538,10 +538,17 @@ An uncorrected eye focuses parallel light in front of its retina. Which kind of 
 Use a **diverging lens** for the nearsighted eye. It spreads the parallel rays slightly before they enter the eye. The eye then brings them together farther back, at the retina when the correction is suitable.
 
 ## 15 Cameras, projectors, microscopes, and telescopes
-### Match the instrument to the image
-A **camera** forms a real image on a sensor. For distant objects, the sensor is near the focal plane. To focus closer with a fixed focal length, increase the lens-to-sensor distance. A **projector** places a slide between f and 2f to form a larger real image on a distant screen. A **magnifying glass** holds the object inside f, producing a larger upright virtual image.
+### Camera
+A camera forms a **real, inverted image** on its sensor. For distant objects, the sensor is near the focal plane. To focus on a closer object with a fixed focal length, increase the lens-to-sensor distance.
 
-A **compound microscope** uses an objective to make a real, enlarged intermediate image. The eyepiece magnifies this image as a virtual image. An **astronomical telescope** uses its objective lens or mirror to form a real image of a distant object near its focal plane. The eyepiece increases the apparent angular size. Binoculars commonly use prisms to fold the light path and orient the image.
+### Slide projector
+A slide projector places the illuminated slide between f and 2f. Its lens forms an **enlarged, inverted real image** on the screen.
+
+### Compound microscope
+The objective makes a **real, enlarged intermediate image**. This image is the object for the eyepiece, which acts like a magnifying glass. A magnifying glass holds its object inside f and produces a larger, upright virtual image relative to that object. In the microscope, the final virtual image remains inverted relative to the original specimen.
+
+### Astronomical telescope
+The objective lens or mirror forms a real image of a distant object near its focal plane. The eyepiece increases the angle the image subtends at your eye, so the object appears larger. Binoculars commonly use prisms to fold the light path and orient the image.
 
 ### Example · A life-size photograph
 With a simple convex lens, where must a small object and a sensor be placed to make an image the same size as the object?
