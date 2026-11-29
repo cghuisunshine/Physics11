@@ -335,7 +335,7 @@ REFERENCES = [
     ('212–213, 219–221', 218), ('213–216, 222–225', 219), ('216–218', 222),
     ('226–228', 232), ('233, 237–238, 255', 238), ('229–230, 234', 234),
     ('230–231, 238', 235), ('232, 235–236', 240), ('239–242, 249', 246),
-    ('242–244, 250–251', 247), ('244–246', 251), ('247–248, 251–253', 253),
+    ('242–244, 250–251', 247), ('244–246', 251), ('247–248, 251–253', 252),
 ]
 # PDF coordinates have their origin at the upper left.
 FIGURES = [
@@ -372,8 +372,14 @@ FIGURES = [
     (14, 'Accommodation and the retina', 251, (122, 357, 558, 484),
      'An eye focuses in front of the retina in the first drawing. A diverging lens corrects the focus in the second.',
      'Figure 7.4.7 · A diverging lens can correct nearsightedness.'),
-    (15, 'Match the instrument to the image', 253, (164, 126, 547, 257),
-     'Parallel rays from a distant object enter the telescope objective. The eyepiece directs rays to the viewer.',
+    (15, 'Compound microscope', 252, (168, 433, 527, 669),
+     'The objective bends rays from a small specimen to form a larger, inverted real image. '
+     'The eyepiece sends diverging rays toward the eye. Dashed backward extensions locate '
+     'the enlarged virtual image on the specimen side of the eyepiece.',
+     'Figure 7.4.10 · The objective makes the first image. The eyepiece magnifies the view of that image.'),
+    (15, 'Astronomical telescope', 253, (164, 126, 547, 257),
+     'Nearly parallel rays from a distant object enter the telescope objective at the left '
+     'and meet between the lenses. The eyepiece directs the light to the eye at the right.',
      'Figure 7.4.11 · The objective makes the intermediate image and the eyepiece magnifies the view.'),
 ]
 HERO = '''<svg class="hero-art" viewBox="0 0 260 210" aria-hidden="true">
@@ -424,7 +430,18 @@ CHAPTER = Chapter(
                     'of unknown minimum height; a top view shows an object on the angle '
                     'bisector between two mirrors meeting at 60 degrees.',
                     'Question setup · A: find the minimum mirror height. B: count the images '
-                    'of the centred object. Schematic, not to scale.')),
+                    'of the centred object. Schematic, not to scale.'),
+                   (15, 'Camera', 'assets/optics-notes/camera-rays.svg',
+                    'Two rays leave the tip of an upright object. One enters the lens parallel '
+                    'to the axis and bends through the far focus. The other goes straight through '
+                    'the lens centre. They meet at the tip of a smaller, inverted image on the sensor.',
+                    'Camera · The two rays meet on the sensor, where they form a smaller real '
+                    'image of the object shown.'),
+                   (15, 'Slide projector', 'assets/optics-notes/slide-projector-rays.svg',
+                    'An upright slide is between the near 2F and F marks. Two rays from its tip '
+                    'pass through the lens and meet at the tip of a larger, inverted image on the screen.',
+                    'Slide projector · Placing the slide between f and 2f gives a real image '
+                    'larger than the slide. Place the screen where the rays meet.')),
 )
 
 if __name__ == '__main__':
