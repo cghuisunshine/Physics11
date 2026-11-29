@@ -39,9 +39,19 @@ Reflected rays diverge in front of the mirror. Trace them backward in straight l
 ### Investigation 7-1A · Locating an image
 Place a lit object in front of a clear sheet and line up an identical unlit marker behind it. If the object is 20.0 cm in front of the sheet, where should the marker go? Why might you see a faint second image?
 
+PLANE_IMAGE_QUESTION_FIGURE
+
 **Worked answer**
 
-In the thin-sheet approximation place the marker **20.0 cm behind** the reflecting surface. Check it from more than one viewing position. A faint second reflection can come from the back surface of the sheet. The two surfaces give slightly different ray paths.
+For a plane reflecting surface, the virtual image lies the **same perpendicular distance behind** the surface as the object is in front. In the thin-sheet approximation, place the identical unlit marker **20.0 cm behind** the sheet, at the same height as the lit object.
+
+PLANE_IMAGE_ANSWER_FIGURE
+
+The solid rays carry light from the lit object to the sheet and then toward the observer. Their dashed backward extensions meet at the **virtual image**; these dashed lines are not paths travelled by the reflected light. You see the real marker through the clear sheet. Adjust its position until it overlaps the reflected image. Move your head sideways: the marker and image should stay aligned, with **no relative sideways shift (no parallax)**.
+
+PLANE_IMAGE_DOUBLE_REFLECTION_FIGURE
+
+A faint second image can come from reflection at the **back surface** as well as the front surface of the sheet. Some light enters the sheet, reflects at the back, and returns to the observer along a slightly different path. The thin-sheet approximation ignores this small separation; the sheet thickness is not given, so the second image's displacement cannot be calculated here.
 
 ## 3 Pinhole cameras and multiple reflections
 ### A pinhole produces a real image

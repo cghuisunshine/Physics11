@@ -13,6 +13,45 @@ from mirror_derivation_figures import build_derivation_figures
 from optics_refraction_figures import build_refraction_figures
 from optics_depth_figures import build_depth_figures
 from optics_dispersion_figures import build_dispersion_figures
+from optics_plane_image_figures import build_plane_image_figures
+
+
+def embed_plane_image_figures():
+    """Show Investigation 7-1A's setup and keep its ray explanation in the answer."""
+    path = ROOT / 'optics-notes.html'
+    page = path.read_text()
+    for marker, filename, height, alt, caption in (
+        ('PLANE_IMAGE_QUESTION_FIGURE', 'plane-image-question.svg', 460,
+         'Top-view setup: a lit object is 20.0 cm in front of a clear sheet. '
+         'An identical unlit marker can move behind it. Its distance is unknown. '
+         'View from the lit-object side and predict the marker position.',
+         'Question setup · Measure distances perpendicular to the sheet. '
+         'The marker position shown is only a trial; the setup is schematic.'),
+        ('PLANE_IMAGE_ANSWER_FIGURE', 'plane-image-answer.svg', 650,
+         'Thin-sheet top view: lit point O is 20.0 cm in front of the reflecting '
+         'plane. Two solid reflected rays go toward different viewing positions; '
+         'their dashed backward extensions meet at I, 20.0 cm behind. '
+         'The real unlit marker is placed at I, overlapping the virtual image.',
+         'Answer · Equal perpendicular distances put the marker 20.0 cm behind. '
+         'Solid arrows show actual light; dashed lines locate the virtual image. '
+         'Light from the marker transmitted through the sheet is omitted.'),
+        ('PLANE_IMAGE_DOUBLE_REFLECTION_FIGURE', 'plane-image-double-reflection.svg', 490,
+         'Enlarged clear-sheet cross-section: one part of the incoming light reflects '
+         'at the front surface; another enters the sheet, reflects at the back, '
+         'and exits toward the observer on a displaced path. '
+         'Thickness is exaggerated and ray paths are schematic.',
+         'Faint second image · Two reflecting surfaces give different returning '
+         'light paths. Sheet thickness is exaggerated; no numerical separation is implied.'),
+    ):
+        token = f'<p>{marker}</p>'
+        assert page.count(token) == 1
+        data = base64.b64encode((ROOT / 'assets/optics-notes' / filename).read_bytes()).decode()
+        figure = (f'<figure class="diagram {filename.removesuffix(".svg")}">'
+                  f'<img src="data:image/svg+xml;base64,{data}" width="1000" height="{height}" '
+                  f'alt="{escape(alt, quote=True)}" loading="lazy">'
+                  f'<figcaption>{escape(caption)}</figcaption></figure>')
+        page = page.replace(token, figure)
+    path.write_text(page)
 
 
 def embed_dispersion_figures():
@@ -445,6 +484,7 @@ CHAPTER = Chapter(
 )
 
 if __name__ == '__main__':
+    build_plane_image_figures()
     build_dispersion_figures()
     build_depth_figures()
     build_refraction_figures()
@@ -453,6 +493,7 @@ if __name__ == '__main__':
     build_focus_figures()
     build_mirror_position_figures()
     build_study_pages(CHAPTER)
+    embed_plane_image_figures()
     embed_dispersion_figures()
     embed_depth_figures()
     embed_refraction_figures()
