@@ -560,6 +560,8 @@ The objective makes a **real, enlarged intermediate image**. This image is the o
 ### Astronomical telescope
 The objective lens or mirror forms a real image of a distant object near its focal plane. The eyepiece increases the angle the image subtends at your eye, so the object appears larger. Binoculars commonly use prisms to fold the light path and orient the image.
 
+Further reading: [Four optical devices: properties and applications](optical-devices-comparison.html).
+
 ### Example · A life-size photograph
 With a simple convex lens, where must a small object and a sensor be placed to make an image the same size as the object?
 

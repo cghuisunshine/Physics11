@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="490" viewBox="0 0 960 490" role="img" aria-labelledby="title desc">
+<title id="title">Convex lens: parallel rays converge</title><desc id="desc">Light travels left to right. Orange arrows are incoming parallel rays. Teal arrows show transmitted light. Rays meet at the real far focus F.</desc>
+<defs>
+<marker id="in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#b24c20"/></marker>
+<marker id="out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#086b72"/></marker>
+<style>text{font:20px Arial,Helvetica,sans-serif;fill:#203440}.title{font-size:27px;font-weight:700;fill:#075d64}.small{font-size:18px}.in{fill:none;stroke:#b24c20;stroke-width:3}.out{fill:none;stroke:#086b72;stroke-width:3}.extension{fill:none;stroke:#086b72;stroke-width:2;stroke-dasharray:8 6}</style>
+</defs><rect width="960" height="490" rx="12" fill="white"/>
+<rect x="14" y="14" width="932" height="462" rx="12" fill="none" stroke="#cadbdd" stroke-width="2"/>
+<text x="32" y="53" class="title">Convex lens: parallel rays converge</text>
+<text x="32" y="87" class="small">Ordinary glass in air · Ideal thin-lens, near-axis model</text>
+<path d="M48 240H920" stroke="#aabcc0" stroke-width="1.5"/>
+<text x="52" y="271" class="small">Principal axis</text>
+<path d="M440 120Q370 240 440 360Q510 240 440 120Z" fill="#e1f0f2" stroke="#40858c" stroke-width="3"/>
+<path d="M65 192H440" class="in"/>
+<path d="M170 192H280" class="in" marker-end="url(#in)"/>
+<path d="M440 192L890 290.182" class="out"/>
+<path d="M720 253.091L810 272.727" class="out" marker-end="url(#out)"/>
+<path d="M65 288H440" class="in"/>
+<path d="M170 288H280" class="in" marker-end="url(#in)"/>
+<path d="M440 288L890 189.818" class="out"/>
+<path d="M720 226.909L810 207.273" class="out" marker-end="url(#out)"/>
+<circle cx="220" cy="240" r="5" fill="#203440"/>
+<text x="220" y="272" text-anchor="middle">F</text>
+<circle cx="660" cy="240" r="5" fill="#203440"/>
+<text x="660" y="272" text-anchor="middle">F</text>
+<text x="440" y="391" text-anchor="middle">Lens centre plane</text>
+<text x="32" y="429" class="small">Solid arrows: actual light direction.</text>
+<text x="32" y="459" class="small">Real focus: light passes through the far F.</text>
+</svg>

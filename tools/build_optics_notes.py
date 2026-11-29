@@ -14,6 +14,19 @@ from optics_refraction_figures import build_refraction_figures
 from optics_depth_figures import build_depth_figures
 from optics_dispersion_figures import build_dispersion_figures
 from optics_plane_image_figures import build_plane_image_figures
+from build_optical_devices_comparison import build_optical_devices_comparison
+
+
+def link_device_comparison():
+    """Keep the full comparison and optional system applications on their own page."""
+    destination = ROOT / 'optical-devices-comparison.html'
+    assert destination.is_file()
+    path = ROOT / 'optics-notes.html'
+    page = path.read_text()
+    label = 'Four optical devices: properties and applications'
+    marker = f'[{label}]({destination.name})'
+    assert page.count(marker) == 1
+    path.write_text(page.replace(marker, f'<a href="{destination.name}">{label}</a>'))
 
 
 def embed_plane_image_figures():
@@ -484,6 +497,7 @@ CHAPTER = Chapter(
 )
 
 if __name__ == '__main__':
+    build_optical_devices_comparison()
     build_plane_image_figures()
     build_dispersion_figures()
     build_depth_figures()
@@ -493,6 +507,7 @@ if __name__ == '__main__':
     build_focus_figures()
     build_mirror_position_figures()
     build_study_pages(CHAPTER)
+    link_device_comparison()
     embed_plane_image_figures()
     embed_dispersion_figures()
     embed_depth_figures()
