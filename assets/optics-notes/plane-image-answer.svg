@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650"
+ viewBox="0 0 1000 650" role="img" aria-labelledby="title desc">
+<title id="title">Answer · Match the marker to the virtual image</title><desc id="desc">Top-view thin-sheet model. The lit point O is 20.0 cm in front of the reflecting plane. Two reflected rays diverge toward two viewing positions. Their dashed backward extensions meet at I, 20.0 cm behind the sheet. Put the unlit marker at I.</desc>
+<defs>
+<marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#b24c20"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#086b72"/></marker>
+<marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#885491"/></marker>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;font-size:21px;fill:#203440}
+.title{font-size:27px;font-weight:700;fill:#075d64}.small{font-size:18px}
+.bold{font-weight:700}.dimension{stroke:#647a84;stroke-width:1.6;fill:none}
+.incoming{stroke:#b24c20;stroke-width:3;fill:none}
+.reflected{stroke:#086b72;stroke-width:3;fill:none}
+.secondary{stroke:#885491;stroke-width:2.5;fill:none}
+.extension{stroke:#086b72;stroke-width:2;stroke-dasharray:8 6;fill:none}
+</style></defs>
+<rect width="1000" height="650" rx="12" fill="white"/>
+<rect x="14" y="14" width="972" height="622" rx="12" fill="none" stroke="#cadbdd" stroke-width="2"/>
+<text x="36" y="54" class="title">Answer · Match the marker to the virtual image</text>
+<text x="36" y="88" class="small" text-anchor="start">Top view · Thin-sheet model; distances measured perpendicular to the sheet.</text>
+<rect x="508" y="168" width="430" height="385" rx="10" fill="#f1f6f6"/>
+<path d="M500 168V557" stroke="#40858c" stroke-width="7"/>
+<path d="M220 142V156M220 149H500M500 142V156" class="dimension"/><text x="360.0" y="135" class="bold" text-anchor="middle">20.0 cm</text>
+<path d="M500 142V156M500 149H780M780 142V156" class="dimension"/><text x="640.0" y="135" class="bold" text-anchor="middle">20.0 cm</text>
+<path d="M220 220H780" stroke="#aabcc0" stroke-dasharray="3 5"/>
+<text x="220" y="191" class="bold" text-anchor="middle">O · Lit object</text>
+<text x="780" y="191" class="bold" text-anchor="middle">I · Marker + image</text>
+<path d="M220 220L500 315" class="incoming"/>
+<path d="M360 267.5L416 286.5" class="incoming" marker-end="url(#orange)"/>
+<path d="M500 315L170 426.9642857142857" class="reflected" marker-end="url(#teal)"/>
+<path d="M500 315L780 220" class="extension"/>
+<text x="158" y="455.9642857142857" class="small" text-anchor="middle">Viewing position A</text>
+<path d="M220 220L500 405" class="incoming"/>
+<path d="M360 312.5L416 349.5" class="incoming" marker-end="url(#orange)"/>
+<path d="M500 405L335 514.0178571428571" class="reflected" marker-end="url(#teal)"/>
+<path d="M500 405L780 220" class="extension"/>
+<text x="323" y="543.0178571428571" class="small" text-anchor="middle">Viewing position B</text>
+<circle cx="220" cy="220" r="13" fill="white" stroke="#203440" stroke-width="2"/><circle cx="220" cy="220" r="5" fill="#b24c20"/><path d="M220.0 202.0L220 196" stroke="#b24c20" stroke-width="2"/><path d="M238.0 220.0L244 220" stroke="#b24c20" stroke-width="2"/><path d="M220.0 238.0L220 244" stroke="#b24c20" stroke-width="2"/><path d="M202.0 220.0L196 220" stroke="#b24c20" stroke-width="2"/>
+<circle cx="780" cy="220" r="13" fill="white" stroke="#203440" stroke-width="2"/><circle cx="780" cy="220" r="5" fill="#203440"/>
+<circle cx="780" cy="220" r="23" class="extension"/>
+<text x="634" y="355" class="small" text-anchor="start">Dashed: backward extensions</text>
+<text x="634" y="385" class="small" text-anchor="start">of the reflected rays</text>
+<text x="634" y="448" class="bold" text-anchor="start">The image is virtual.</text>
+<text x="634" y="478" class="small" text-anchor="start">The marker is a real object.</text>
+<text x="634" y="508" class="small" text-anchor="start">They appear at the same place.</text>
+<text x="500" y="586" class="bold" text-anchor="middle">Clear sheet</text>
+<text x="36" y="621" class="small" text-anchor="start">Move your head: the marker and image should show no relative sideways shift.</text>
+</svg>

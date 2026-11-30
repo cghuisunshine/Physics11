@@ -13,6 +13,58 @@ from mirror_derivation_figures import build_derivation_figures
 from optics_refraction_figures import build_refraction_figures
 from optics_depth_figures import build_depth_figures
 from optics_dispersion_figures import build_dispersion_figures
+from optics_plane_image_figures import build_plane_image_figures
+from build_optical_devices_comparison import build_optical_devices_comparison
+
+
+def link_device_comparison():
+    """Keep the full comparison and optional system applications on their own page."""
+    destination = ROOT / 'optical-devices-comparison.html'
+    assert destination.is_file()
+    path = ROOT / 'optics-notes.html'
+    page = path.read_text()
+    label = 'Four optical devices: properties and applications'
+    marker = f'[{label}]({destination.name})'
+    assert page.count(marker) == 1
+    path.write_text(page.replace(marker, f'<a href="{destination.name}">{label}</a>'))
+
+
+def embed_plane_image_figures():
+    """Show Investigation 7-1A's setup and keep its ray explanation in the answer."""
+    path = ROOT / 'optics-notes.html'
+    page = path.read_text()
+    for marker, filename, height, alt, caption in (
+        ('PLANE_IMAGE_QUESTION_FIGURE', 'plane-image-question.svg', 460,
+         'Top-view setup: a lit object is 20.0 cm in front of a clear sheet. '
+         'An identical unlit marker can move behind it. Its distance is unknown. '
+         'View from the lit-object side and predict the marker position.',
+         'Question setup · Measure distances perpendicular to the sheet. '
+         'The marker position shown is only a trial; the setup is schematic.'),
+        ('PLANE_IMAGE_ANSWER_FIGURE', 'plane-image-answer.svg', 650,
+         'Thin-sheet top view: lit point O is 20.0 cm in front of the reflecting '
+         'plane. Two solid reflected rays go toward different viewing positions; '
+         'their dashed backward extensions meet at I, 20.0 cm behind. '
+         'The real unlit marker is placed at I, overlapping the virtual image.',
+         'Answer · Equal perpendicular distances put the marker 20.0 cm behind. '
+         'Solid arrows show actual light; dashed lines locate the virtual image. '
+         'Light from the marker transmitted through the sheet is omitted.'),
+        ('PLANE_IMAGE_DOUBLE_REFLECTION_FIGURE', 'plane-image-double-reflection.svg', 490,
+         'Enlarged clear-sheet cross-section: one part of the incoming light reflects '
+         'at the front surface; another enters the sheet, reflects at the back, '
+         'and exits toward the observer on a displaced path. '
+         'Thickness is exaggerated and ray paths are schematic.',
+         'Faint second image · Two reflecting surfaces give different returning '
+         'light paths. Sheet thickness is exaggerated; no numerical separation is implied.'),
+    ):
+        token = f'<p>{marker}</p>'
+        assert page.count(token) == 1
+        data = base64.b64encode((ROOT / 'assets/optics-notes' / filename).read_bytes()).decode()
+        figure = (f'<figure class="diagram {filename.removesuffix(".svg")}">'
+                  f'<img src="data:image/svg+xml;base64,{data}" width="1000" height="{height}" '
+                  f'alt="{escape(alt, quote=True)}" loading="lazy">'
+                  f'<figcaption>{escape(caption)}</figcaption></figure>')
+        page = page.replace(token, figure)
+    path.write_text(page)
 
 
 def embed_dispersion_figures():
@@ -335,7 +387,7 @@ REFERENCES = [
     ('212–213, 219–221', 218), ('213–216, 222–225', 219), ('216–218', 222),
     ('226–228', 232), ('233, 237–238, 255', 238), ('229–230, 234', 234),
     ('230–231, 238', 235), ('232, 235–236', 240), ('239–242, 249', 246),
-    ('242–244, 250–251', 247), ('244–246', 251), ('247–248, 251–253', 253),
+    ('242–244, 250–251', 247), ('244–246', 251), ('247–248, 251–253', 252),
 ]
 # PDF coordinates have their origin at the upper left.
 FIGURES = [
@@ -372,8 +424,14 @@ FIGURES = [
     (14, 'Accommodation and the retina', 251, (122, 357, 558, 484),
      'An eye focuses in front of the retina in the first drawing. A diverging lens corrects the focus in the second.',
      'Figure 7.4.7 · A diverging lens can correct nearsightedness.'),
-    (15, 'Match the instrument to the image', 253, (164, 126, 547, 257),
-     'Parallel rays from a distant object enter the telescope objective. The eyepiece directs rays to the viewer.',
+    (15, 'Compound microscope', 252, (168, 433, 527, 669),
+     'The objective bends rays from a small specimen to form a larger, inverted real image. '
+     'The eyepiece sends diverging rays toward the eye. Dashed backward extensions locate '
+     'the enlarged virtual image on the specimen side of the eyepiece.',
+     'Figure 7.4.10 · The objective makes the first image. The eyepiece magnifies the view of that image.'),
+    (15, 'Astronomical telescope', 253, (164, 126, 547, 257),
+     'Nearly parallel rays from a distant object enter the telescope objective at the left '
+     'and meet between the lenses. The eyepiece directs the light to the eye at the right.',
      'Figure 7.4.11 · The objective makes the intermediate image and the eyepiece magnifies the view.'),
 ]
 HERO = '''<svg class="hero-art" viewBox="0 0 260 210" aria-hidden="true">
@@ -424,10 +482,23 @@ CHAPTER = Chapter(
                     'of unknown minimum height; a top view shows an object on the angle '
                     'bisector between two mirrors meeting at 60 degrees.',
                     'Question setup · A: find the minimum mirror height. B: count the images '
-                    'of the centred object. Schematic, not to scale.')),
+                    'of the centred object. Schematic, not to scale.'),
+                   (15, 'Camera', 'assets/optics-notes/camera-rays.svg',
+                    'Two rays leave the tip of an upright object. One enters the lens parallel '
+                    'to the axis and bends through the far focus. The other goes straight through '
+                    'the lens centre. They meet at the tip of a smaller, inverted image on the sensor.',
+                    'Camera · The two rays meet on the sensor, where they form a smaller real '
+                    'image of the object shown.'),
+                   (15, 'Slide projector', 'assets/optics-notes/slide-projector-rays.svg',
+                    'An upright slide is between the near 2F and F marks. Two rays from its tip '
+                    'pass through the lens and meet at the tip of a larger, inverted image on the screen.',
+                    'Slide projector · Placing the slide between f and 2f gives a real image '
+                    'larger than the slide. Place the screen where the rays meet.')),
 )
 
 if __name__ == '__main__':
+    build_optical_devices_comparison()
+    build_plane_image_figures()
     build_dispersion_figures()
     build_depth_figures()
     build_refraction_figures()
@@ -436,6 +507,8 @@ if __name__ == '__main__':
     build_focus_figures()
     build_mirror_position_figures()
     build_study_pages(CHAPTER)
+    link_device_comparison()
+    embed_plane_image_figures()
     embed_dispersion_figures()
     embed_depth_figures()
     embed_refraction_figures()

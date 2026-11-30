@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460"
+ viewBox="0 0 1000 460" role="img" aria-labelledby="title desc">
+<title id="title">Investigation 7-1A · Where should the marker go?</title><desc id="desc">Top-view question setup: a lit object is 20.0 cm in front of a clear sheet. Move an identical unlit marker behind it until the marker and reflected image stay aligned as you move your head.</desc>
+<defs>
+<marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#b24c20"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#086b72"/></marker>
+<marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#885491"/></marker>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;font-size:21px;fill:#203440}
+.title{font-size:27px;font-weight:700;fill:#075d64}.small{font-size:18px}
+.bold{font-weight:700}.dimension{stroke:#647a84;stroke-width:1.6;fill:none}
+.incoming{stroke:#b24c20;stroke-width:3;fill:none}
+.reflected{stroke:#086b72;stroke-width:3;fill:none}
+.secondary{stroke:#885491;stroke-width:2.5;fill:none}
+.extension{stroke:#086b72;stroke-width:2;stroke-dasharray:8 6;fill:none}
+</style></defs>
+<rect width="1000" height="460" rx="12" fill="white"/>
+<rect x="14" y="14" width="972" height="432" rx="12" fill="none" stroke="#cadbdd" stroke-width="2"/>
+<text x="36" y="54" class="title">Investigation 7-1A · Where should the marker go?</text>
+<text x="36" y="88" class="small" text-anchor="start">Top view · Place both objects at the same height.</text>
+<rect x="508" y="164" width="430" height="145" rx="10" fill="#f1f6f6"/>
+<path d="M500 162V332" stroke="#40858c" stroke-width="7"/>
+<text x="500" y="364" class="bold" text-anchor="middle">Clear sheet</text>
+<text x="230" y="211" class="bold" text-anchor="middle">Lit object</text>
+<circle cx="230" cy="255" r="13" fill="white" stroke="#203440" stroke-width="2"/><circle cx="230" cy="255" r="5" fill="#b24c20"/><path d="M230.0 237.0L230 231" stroke="#b24c20" stroke-width="2"/><path d="M248.0 255.0L254 255" stroke="#b24c20" stroke-width="2"/><path d="M230.0 273.0L230 279" stroke="#b24c20" stroke-width="2"/><path d="M212.0 255.0L206 255" stroke="#b24c20" stroke-width="2"/>
+<circle cx="770" cy="255" r="13" fill="white" stroke="#203440" stroke-width="2"/><circle cx="770" cy="255" r="5" fill="#203440"/>
+<text x="770" y="211" class="bold" text-anchor="middle">Unlit marker</text>
+<path d="M230 144V158M230 151H500M500 144V158" class="dimension"/><text x="365.0" y="137" class="bold" text-anchor="middle">20.0 cm</text>
+<path d="M500 144V158M500 151H770M770 144V158" class="dimension"/><text x="635.0" y="137" class="bold" text-anchor="middle">?</text>
+<path d="M650 295H890" class="dimension"/>
+<path d="M660 287L650 295 660 303M880 287L890 295 880 303" class="dimension"/>
+<text x="770" y="332" class="small" text-anchor="middle">Move the marker</text>
+<text x="36" y="402" class="small" text-anchor="start">Look from the lit-object side; view the marker through the sheet.</text>
+<text x="36" y="432" class="small" text-anchor="start">Predict its distance, then explain the faint second image. Setup is schematic.</text>
+</svg>

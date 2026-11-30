@@ -39,9 +39,19 @@ Reflected rays diverge in front of the mirror. Trace them backward in straight l
 ### Investigation 7-1A · Locating an image
 Place a lit object in front of a clear sheet and line up an identical unlit marker behind it. If the object is 20.0 cm in front of the sheet, where should the marker go? Why might you see a faint second image?
 
+PLANE_IMAGE_QUESTION_FIGURE
+
 **Worked answer**
 
-In the thin-sheet approximation place the marker **20.0 cm behind** the reflecting surface. Check it from more than one viewing position. A faint second reflection can come from the back surface of the sheet. The two surfaces give slightly different ray paths.
+For a plane reflecting surface, the virtual image lies the **same perpendicular distance behind** the surface as the object is in front. In the thin-sheet approximation, place the identical unlit marker **20.0 cm behind** the sheet, at the same height as the lit object.
+
+PLANE_IMAGE_ANSWER_FIGURE
+
+The solid rays carry light from the lit object to the sheet and then toward the observer. Their dashed backward extensions meet at the **virtual image**; these dashed lines are not paths travelled by the reflected light. You see the real marker through the clear sheet. Adjust its position until it overlaps the reflected image. Move your head sideways: the marker and image should stay aligned, with **no relative sideways shift (no parallax)**.
+
+PLANE_IMAGE_DOUBLE_REFLECTION_FIGURE
+
+A faint second image can come from reflection at the **back surface** as well as the front surface of the sheet. Some light enters the sheet, reflects at the back, and returns to the observer along a slightly different path. The thin-sheet approximation ignores this small separation; the sheet thickness is not given, so the second image's displacement cannot be calculated here.
 
 ## 3 Pinhole cameras and multiple reflections
 ### A pinhole produces a real image
@@ -538,10 +548,19 @@ An uncorrected eye focuses parallel light in front of its retina. Which kind of 
 Use a **diverging lens** for the nearsighted eye. It spreads the parallel rays slightly before they enter the eye. The eye then brings them together farther back, at the retina when the correction is suitable.
 
 ## 15 Cameras, projectors, microscopes, and telescopes
-### Match the instrument to the image
-A **camera** forms a real image on a sensor. For distant objects, the sensor is near the focal plane. To focus closer with a fixed focal length, increase the lens-to-sensor distance. A **projector** places a slide between f and 2f to form a larger real image on a distant screen. A **magnifying glass** holds the object inside f, producing a larger upright virtual image.
+### Camera
+A camera forms a **real, inverted image** on its sensor. For distant objects, the sensor is near the focal plane. To focus on a closer object with a fixed focal length, increase the lens-to-sensor distance.
 
-A **compound microscope** uses an objective to make a real, enlarged intermediate image. The eyepiece magnifies this image as a virtual image. An **astronomical telescope** uses its objective lens or mirror to form a real image of a distant object near its focal plane. The eyepiece increases the apparent angular size. Binoculars commonly use prisms to fold the light path and orient the image.
+### Slide projector
+A slide projector places the illuminated slide between f and 2f. Its lens forms an **enlarged, inverted real image** on the screen.
+
+### Compound microscope
+The objective makes a **real, enlarged intermediate image**. This image is the object for the eyepiece, which acts like a magnifying glass. A magnifying glass holds its object inside f and produces a larger, upright virtual image relative to that object. In the microscope, the final virtual image remains inverted relative to the original specimen.
+
+### Astronomical telescope
+The objective lens or mirror forms a real image of a distant object near its focal plane. The eyepiece increases the angle the image subtends at your eye, so the object appears larger. Binoculars commonly use prisms to fold the light path and orient the image.
+
+Further reading: [Four optical devices: properties and applications](optical-devices-comparison.html).
 
 ### Example · A life-size photograph
 With a simple convex lens, where must a small object and a sensor be placed to make an image the same size as the object?
