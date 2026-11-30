@@ -168,6 +168,9 @@ def build_review(chapter, work):
         page = page.replace('<section>', f'<section id="page-{number}"{css}>', 1)
     page = re.sub(r'<p><strong>Q(\d+)\.</strong>',
                   r'<p class="question" id="q-\1"><strong>Q\1.</strong>', page)
+    if chapter.slug == 'optics':
+        from optics_review_figures import embed_review_figures
+        page = embed_review_figures(page)
     assert page.count('class="question"') == 21 and '{{' not in page
     (ROOT / f'{chapter.slug}-review.html').write_text(page)
     print(f'Built {chapter.slug}-review.html: 9 pages, 21 questions, 2 answer pages.')

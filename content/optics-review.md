@@ -16,6 +16,9 @@
 c = fλ ≈ 3.00 × 10⁸ m/s in vacuum
 1 nm = 10⁻⁹ m            θᵢ = θᵣ
 ```
+### Read the equations visually
+OPTICS_REVIEW_WAVE_REFLECTION
+
 ### Check yourself
 **Q1.** Find the vacuum frequency of light of wavelength 500 nm. Does 650 nm light have a higher or lower frequency?
 
@@ -29,6 +32,9 @@ c = fλ ≈ 3.00 × 10⁸ m/s in vacuum
 - For a spherical mirror and rays close to the axis, the focal-length magnitude is about half the radius of curvature.
 - For a concave mirror, reflect an axial parallel ray through F. A second ray through C retraces its path. Use the intersection to locate the image tip.
 - Actual rays meet at a **real image**. Extend diverging rays backward with dashed lines to locate a **virtual image**.
+### Focal length and curvature
+OPTICS_REVIEW_CURVED_MIRROR
+
 ### Check yourself
 **Q4.** Draw two rays for a concave mirror when the object is beyond C. State the image position, type, orientation, and relative size.
 
@@ -46,6 +52,9 @@ c = fλ ≈ 3.00 × 10⁸ m/s in vacuum
 1/f = 1/dₒ + 1/dᵢ        m = hᵢ/hₒ = −dᵢ/dₒ
 dᵢ = 1/(1/f − 1/dₒ)     hᵢ = mhₒ
 ```
+### Read image position and size together
+OPTICS_REVIEW_IMAGE_GRAPHS
+
 ### Check yourself
 **Q7.** An object 6.00 cm tall is 60.0 cm from a concave mirror of focal length 20.0 cm. Find dᵢ, m, and the signed image height.
 
@@ -63,6 +72,9 @@ dᵢ = 1/(1/f − 1/dₒ)     hᵢ = mhₒ
 n = c/v                  n₁ sin θ₁ = n₂ sin θ₂
 λ = v/f                  Measure all angles from the normal.
 ```
+### From a ray diagram to a straight-line graph
+OPTICS_REVIEW_REFRACTION
+
 ### Check yourself
 **Q10.** Light travels at 2.00 × 10⁸ m/s in a material. Find its refractive index. What happens to the light’s wavelength on entry from air?
 
@@ -80,6 +92,9 @@ n = c/v                  n₁ sin θ₁ = n₂ sin θ₂
 sin θc = n₂/n₁            n₁ > n₂
 At θc, the refracted ray is along the interface.
 ```
+### Where refraction reaches its limit
+OPTICS_REVIEW_CRITICAL_ANGLE
+
 ### Check yourself
 **Q13.** Find the critical angle for light passing from glass (n = 1.50) to air. What happens for an incidence angle of 47.0° inside the glass?
 
@@ -97,6 +112,9 @@ At θc, the refracted ray is along the interface.
 1/f = 1/dₒ + 1/dᵢ        m = −dᵢ/dₒ
 Converging lens: f > 0   Diverging lens: f < 0
 ```
+### Connect the signs to the rays
+OPTICS_REVIEW_LENSES
+
 ### Check yourself
 **Q16.** A converging lens of focal length 12.0 cm is 18.0 cm from a 3.0 cm object. Find the image position, type, orientation, and height.
 
@@ -109,6 +127,9 @@ Converging lens: f > 0   Diverging lens: f < 0
 - The eye focuses light on the retina. A diverging lens corrects typical nearsightedness, and a converging lens corrects typical farsightedness.
 - A camera and a projector form real images. With a fixed camera focal length, focusing on a nearer object increases the required lens-to-sensor distance.
 - A magnifying glass gives an upright virtual image when the object is inside f. A compound microscope and astronomical telescope use an objective to create an intermediate image and an eyepiece to view it.
+### Predict how camera focus changes
+OPTICS_REVIEW_CAMERA
+
 ### Check yourself
 **Q19.** A relaxed eye brings light from a distant tree to a focus in front of its retina. Name the condition and explain the effect of the correcting lens.
 
@@ -168,3 +189,5 @@ Converging lens: f > 0   Diverging lens: f < 0
 **21.** The image is real and inverted with |m| = 4, so dᵢ = 4dₒ. Then 1/f = 5/(4dₒ). Place the slide **10 cm** from the lens and the screen **40 cm** away on the other side.
 ### Source
 Adapted from the Light and Geometric Optics notes and BC Science Physics 11, Chapter 7, sections 7.1–7.4, printed pp. 199–258.
+
+The equation graphs and schematic ray diagrams are AI-authored teaching illustrations, not publisher-verified figures or experimental data.
