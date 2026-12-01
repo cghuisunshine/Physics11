@@ -1,6 +1,6 @@
 @chapter: Physics 11 · Chapter 8
 @title: Special Relativity
-@subtitle: Inertial frames, the speed of light, time dilation, length contraction, relativistic momentum, and mass–energy equivalence.
+@subtitle: Optional textbook supplement · Inertial frames, the speed of light, time dilation, length contraction, relativistic momentum, and mass–energy equivalence.
 
 # Special Relativity
 
@@ -12,6 +12,8 @@ v(A relative to C) = v(A relative to B) + v(B relative to C)
 v(A relative to B) = −v(B relative to A)
 ```
 An **inertial frame** is one in which a free object moves at constant velocity. A vehicle cruising straight at steady speed is a useful approximation. A ball tossed straight up in the vehicle also moves forward in the road frame, where its path is a parabola.
+
+RELATIVITY_FIGURE_FRAMES
 
 ### Example · A boat in a current
 Take downstream as positive. A boat moves 10 km/h downstream relative to the water. The water moves 5.0 km/h downstream relative to Earth. Find the boat’s Earth-frame velocity and the riverbank’s velocity relative to the boat.
@@ -50,6 +52,8 @@ Two events that are simultaneous at different positions in one frame can occur a
 ```
 For events simultaneous in the unprimed frame, Δt = 0. The second term can still give Δt′ ≠ 0 when the locations differ along the motion.
 
+RELATIVITY_FIGURE_SIMULTANEITY
+
 ### Example · Two flashes beside a passing train
 Two platform lamps flash simultaneously in the platform frame. Lamp B is farther forward along the train’s direction than lamp A. Which emission occurs first in the train frame?
 
@@ -71,6 +75,8 @@ h = cΔτ/2
 ```
 Here Δτ is the **proper time** measured by one clock present at both events. The textbook writes it as t₀.
 
+RELATIVITY_FIGURE_LIGHT_CLOCK
+
 ### Example · Work with β directly
 Find γ for v = 0.80c. If one light-clock tick lasts 3.0 ns in the ship, how long does it take in the outside frame?
 
@@ -86,6 +92,8 @@ Find γ for v = 0.80c. If one light-clock tick lasts 3.0 ns in the ship, how lon
 A clock travelling with an object can measure the proper interval between two ticks on that clock. A frame in which the clock moves assigns the longer coordinate interval Δt = γΔτ. The relation also works backward. Use Δτ = Δt/γ when the outside interval is given.
 
 For two inertial observers in uniform relative motion, either one can describe the other’s moving clock as slow. Each comparison uses its own frame’s simultaneous times.
+
+RELATIVITY_FIGURE_TIME_DILATION
 
 ### Sample 8.1.1 · One hour aboard
 A clock moving at 0.500c records one hour between two ticks. Find the outside interval and the difference between them.
@@ -118,6 +126,8 @@ L = L₀/γ = L₀√(1 − β²)
 β = √(1 − (L/L₀)²)
 ```
 Only the component parallel to the motion contracts. A photograph also depends on when light from different parts arrives at the camera. Use simultaneous positions for the length calculation.
+
+RELATIVITY_FIGURE_LENGTH
 
 ### Sample 8.1.2 · The moving metre stick
 A metre stick passes you lengthwise at 0.995c. What length do you measure?
@@ -209,4 +219,4 @@ A 60 m ship passes Earth at 0.80c. The 60 m length comes from an Earth-frame mea
 γ = 5/3. The **proper length is 100 m**, since L₀ = γL. The **Earth-frame interval is 20 s**, since Δt = γΔτ. The two given measurements belong to different frames.
 
 ### Chapter scope
-These notes follow BC Science Physics 11 Chapter 8, printed pp. 259–278. The measurement of simultaneous endpoints, the light-clock derivation, and the velocity-addition example connect the chapter’s formulas to the reference frames in which they apply.
+This **optional textbook supplement** follows BC Science Physics 11 Chapter 8, printed pp. 259–278, from the older curriculum. Special relativity is additional to this site’s eight-unit course outline and is not required to complete that learning path. Prerequisites: signed velocity, constant-speed motion, algebra, and the Pythagorean theorem. [Return to the course notes](content.html).
