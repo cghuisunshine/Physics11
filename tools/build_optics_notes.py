@@ -15,6 +15,31 @@ from optics_depth_figures import build_depth_figures
 from optics_dispersion_figures import build_dispersion_figures
 from optics_plane_image_figures import build_plane_image_figures
 from build_optical_devices_comparison import build_optical_devices_comparison
+from optics_example_figures import FIGURES as EXAMPLE_FIGURES, build_example_figures
+
+
+def embed_example_figures():
+    """Place each new visual beside its question or inside its worked answer."""
+    path = ROOT / 'optics-notes.html'
+    page = path.read_text()
+    for slug, height, alt, caption in EXAMPLE_FIGURES:
+        marker = f'<p>{slug.upper().replace("-", "_")}_FIGURE</p>'
+        assert page.count(marker) == 1, marker
+        data = base64.b64encode((ROOT / 'assets/optics-notes' / f'{slug}.svg').read_bytes()).decode()
+        figure = (f'<figure class="diagram example-visual {slug}" tabindex="0" '
+                  f'aria-label="{escape(slug.replace("-", " "), quote=True)} diagram; scroll horizontally on narrow screens">'
+                  f'<img src="data:image/svg+xml;base64,{data}" width="960" height="{height}" '
+                  f'alt="{escape(alt, quote=True)}" loading="lazy">'
+                  f'<figcaption>AI-authored model illustration · {escape(caption)} '
+                  f'On narrow screens, scroll horizontally to read the labels.</figcaption></figure>')
+        page = page.replace(marker, figure)
+    page = page.replace('</style>', '''
+.example-visual{overflow-x:auto}
+.example-visual img{min-width:600px;max-width:960px}
+.example-visual:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media print{.example-visual{overflow:visible}.example-visual img{min-width:0;max-width:100%}}
+</style>''', 1)
+    path.write_text(page)
 
 
 def link_device_comparison():
@@ -497,6 +522,7 @@ CHAPTER = Chapter(
 )
 
 if __name__ == '__main__':
+    build_example_figures()
     build_optical_devices_comparison()
     build_plane_image_figures()
     build_dispersion_figures()
@@ -518,3 +544,4 @@ if __name__ == '__main__':
     embed_mirror_equation_solution()
     embed_mirror_height_solution()
     embed_mirror_position_figures()
+    embed_example_figures()

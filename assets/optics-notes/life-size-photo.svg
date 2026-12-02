@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" role="img" aria-labelledby="title desc">
+<title id="title">A life-size photograph: equal distances, equal heights</title><desc id="desc">An object and sensor are at twice the focal length on opposite sides of a converging lens. Two solid rays meet at an inverted image the same height as the object.</desc>
+<defs><style>
+text{font-family:Arial,Helvetica,sans-serif;font-size:21px;fill:#203440}
+.title{font-size:27px;font-weight:bold;fill:#075d64}
+.small{font-size:19px}.bold{font-weight:bold}
+</style>
+<marker id="light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#ad4b1b"/></marker>
+<marker id="out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#086b72"/></marker>
+<marker id="image" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a32d78"/></marker>
+<marker id="object" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#203440"/></marker>
+</defs>
+<rect width="960" height="470" rx="12" fill="white"/>
+<text x="28" y="40" class="title" text-anchor="start">A life-size photograph: equal distances, equal heights</text>
+<polyline points="40.00,225.00 920.00,225.00" fill="none" stroke="#83979f" stroke-width="2"/>
+<polyline points="480.00,120.00 480.00,330.00" fill="none" stroke="#075d64" stroke-width="4"/>
+<polyline points="468.00,138.00 480.00,120.00 492.00,138.00" fill="none" stroke="#075d64" stroke-width="3"/>
+<polyline points="468.00,312.00 480.00,330.00 492.00,312.00" fill="none" stroke="#075d64" stroke-width="3"/>
+<polyline points="360.00,220.00 360.00,230.00" fill="none" stroke="#203440" stroke-width="2"/>
+<text x="360" y="254" class="bold" text-anchor="middle">F</text>
+<polyline points="600.00,220.00 600.00,230.00" fill="none" stroke="#203440" stroke-width="2"/>
+<text x="600" y="254" class="bold" text-anchor="middle">F</text>
+<polyline points="240.00,225.00 240.00,175.00" fill="none" stroke="#203440" stroke-width="4" marker-end="url(#object)"/>
+<polyline points="720.00,225.00 720.00,275.00" fill="none" stroke="#a32d78" stroke-width="4" marker-end="url(#image)"/>
+<polyline points="727.00,135.00 727.00,287.00" fill="none" stroke="#637b85" stroke-width="4"/>
+<text x="720.0" y="117" class="small" text-anchor="middle">Sensor</text>
+<text x="240" y="151" class="small" text-anchor="middle">Object</text>
+<text x="720.0" y="305.0" class="small" text-anchor="middle">Inverted image</text>
+<polyline points="240.00,175.00 480.00,175.00" fill="none" stroke="#ad4b1b" stroke-width="3" marker-end="url(#light)"/>
+<polyline points="240.00,175.00 480.00,225.00" fill="none" stroke="#ad4b1b" stroke-width="3" marker-end="url(#light)"/>
+<polyline points="480.00,175.00 720.00,275.00" fill="none" stroke="#086b72" stroke-width="3" marker-end="url(#out)"/>
+<polyline points="480.00,225.00 720.00,275.00" fill="none" stroke="#086b72" stroke-width="3" marker-end="url(#out)"/>
+<polyline points="240.00,370.00 240.00,382.00 240.00,376.00 480.00,376.00 480.00,370.00 480.00,382.00" fill="none" stroke="#83979f" stroke-width="2"/>
+<text x="360.0" y="364" class="small" text-anchor="middle">dₒ = 2f</text>
+<polyline points="720.00,424.00 720.00,436.00 720.00,430.00 480.00,430.00 480.00,424.00 480.00,436.00" fill="none" stroke="#83979f" stroke-width="2"/>
+<text x="600.0" y="418" class="small" text-anchor="middle">dᵢ = 2f</text>
+<text x="32" y="82" class="small" text-anchor="start">Ideal thin lens. Solid arrows: light. Dashed: backward extensions.</text>
+</svg>

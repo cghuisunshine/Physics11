@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="title desc">
+<title id="title">Distant lamp: find the sharp screen image</title><desc id="desc">Nearly parallel rays from a very distant lamp reflect from a concave mirror and meet on a screen near F. The screen is 18 cm in front of the vertex V. C is approximately 36 cm from V.</desc>
+<defs><style>
+text{font-family:Arial,Helvetica,sans-serif;font-size:21px;fill:#203440}
+.title{font-size:27px;font-weight:bold;fill:#075d64}
+.small{font-size:19px}.bold{font-weight:bold}
+</style>
+<marker id="light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#ad4b1b"/></marker>
+<marker id="out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#086b72"/></marker>
+<marker id="image" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a32d78"/></marker>
+<marker id="object" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#203440"/></marker>
+</defs>
+<rect width="960" height="460" rx="12" fill="white"/>
+<text x="28" y="40" class="title" text-anchor="start">Distant lamp: find the sharp screen image</text>
+<text x="28" y="86" class="small" text-anchor="start">Nearly parallel light arrives from the distant lamp.</text>
+<polyline points="70.00,228.00 910.00,228.00" fill="none" stroke="#83979f" stroke-width="2"/>
+<polyline points="548.00,155.00 548.00,300.00" fill="none" stroke="#a32d78" stroke-width="7"/>
+<text x="420" y="135" class="bold" text-anchor="start">Screen near F</text>
+<polyline points="80.00,175.00 800.00,175.00" fill="none" stroke="#ad4b1b" stroke-width="3" marker-end="url(#light)"/>
+<polyline points="800.00,175.00 548.00,228.00 330.00,273.85" fill="none" stroke="#086b72" stroke-width="3" marker-end="url(#out)"/>
+<polyline points="80.00,281.00 800.00,281.00" fill="none" stroke="#ad4b1b" stroke-width="3" marker-end="url(#light)"/>
+<polyline points="800.00,281.00 548.00,228.00 330.00,182.15" fill="none" stroke="#086b72" stroke-width="3" marker-end="url(#out)"/>
+<path d="M780 120Q820 228 780 336" fill="none" stroke="#075d64" stroke-width="6"/>
+<text x="296" y="260" class="bold" text-anchor="middle">C</text>
+<text x="548" y="260" class="bold" text-anchor="middle">F</text>
+<text x="800" y="260" class="bold" text-anchor="middle">V</text>
+<polyline points="548.00,349.00 548.00,361.00 548.00,355.00 800.00,355.00 800.00,349.00 800.00,361.00" fill="none" stroke="#83979f" stroke-width="2"/>
+<text x="674.0" y="343" class="small" text-anchor="middle">18 cm ≈ f</text>
+<polyline points="296.00,407.00 296.00,419.00 296.00,413.00 800.00,413.00 800.00,407.00 800.00,419.00" fill="none" stroke="#83979f" stroke-width="2"/>
+<text x="548.0" y="401" class="small" text-anchor="middle">R ≈ 36 cm</text>
+</svg>

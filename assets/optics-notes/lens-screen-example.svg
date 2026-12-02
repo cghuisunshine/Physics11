@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="title desc">
+<title id="title">Screen position and image height</title><desc id="desc">An object 4.0 cm high is 30.0 cm to the left of a converging lens with focal length 20.0 cm. Two rays cross 60.0 cm to the right, at the tip of an inverted image 8.0 cm high on a screen.</desc>
+<defs><style>
+text{font-family:Arial,Helvetica,sans-serif;font-size:21px;fill:#203440}
+.title{font-size:27px;font-weight:bold;fill:#075d64}
+.small{font-size:19px}.bold{font-weight:bold}
+</style>
+<marker id="light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#ad4b1b"/></marker>
+<marker id="out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#086b72"/></marker>
+<marker id="image" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a32d78"/></marker>
+<marker id="object" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#203440"/></marker>
+</defs>
+<rect width="960" height="480" rx="12" fill="white"/>
+<text x="28" y="40" class="title" text-anchor="start">Screen position and image height</text>
+<polyline points="40.00,225.00 920.00,225.00" fill="none" stroke="#83979f" stroke-width="2"/>
+<polyline points="360.00,120.00 360.00,330.00" fill="none" stroke="#075d64" stroke-width="4"/>
+<polyline points="348.00,138.00 360.00,120.00 372.00,138.00" fill="none" stroke="#075d64" stroke-width="3"/>
+<polyline points="348.00,312.00 360.00,330.00 372.00,312.00" fill="none" stroke="#075d64" stroke-width="3"/>
+<polyline points="200.00,220.00 200.00,230.00" fill="none" stroke="#203440" stroke-width="2"/>
+<text x="200" y="254" class="bold" text-anchor="middle">F</text>
+<polyline points="520.00,220.00 520.00,230.00" fill="none" stroke="#203440" stroke-width="2"/>
+<text x="520" y="254" class="bold" text-anchor="middle">F</text>
+<polyline points="120.00,225.00 120.00,193.00" fill="none" stroke="#203440" stroke-width="4" marker-end="url(#object)"/>
+<polyline points="840.00,225.00 840.00,289.00" fill="none" stroke="#a32d78" stroke-width="4" marker-end="url(#image)"/>
+<polyline points="847.00,135.00 847.00,301.00" fill="none" stroke="#637b85" stroke-width="4"/>
+<text x="840.0" y="117" class="small" text-anchor="middle">Screen</text>
+<text x="120" y="169" class="small" text-anchor="middle">Object: 4.0 cm</text>
+<text x="840.0" y="319.0" class="small" text-anchor="middle">Image: −8.0 cm</text>
+<polyline points="120.00,193.00 360.00,193.00" fill="none" stroke="#ad4b1b" stroke-width="3" marker-end="url(#light)"/>
+<polyline points="120.00,193.00 360.00,225.00" fill="none" stroke="#ad4b1b" stroke-width="3" marker-end="url(#light)"/>
+<polyline points="360.00,193.00 840.00,289.00" fill="none" stroke="#086b72" stroke-width="3" marker-end="url(#out)"/>
+<polyline points="360.00,225.00 840.00,289.00" fill="none" stroke="#086b72" stroke-width="3" marker-end="url(#out)"/>
+<polyline points="120.00,370.00 120.00,382.00 120.00,376.00 360.00,376.00 360.00,370.00 360.00,382.00" fill="none" stroke="#83979f" stroke-width="2"/>
+<text x="240.0" y="364" class="small" text-anchor="middle">dₒ = 30.0 cm</text>
+<polyline points="840.00,424.00 840.00,436.00 840.00,430.00 360.00,430.00 360.00,424.00 360.00,436.00" fill="none" stroke="#83979f" stroke-width="2"/>
+<text x="600.0" y="418" class="small" text-anchor="middle">dᵢ = +60.0 cm</text>
+<text x="32" y="82" class="small" text-anchor="start">Converging lens: f = +20.0 cm. All distances start at the lens.</text>
+</svg>

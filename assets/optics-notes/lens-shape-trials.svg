@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="700" viewBox="0 0 960 700" role="img" aria-labelledby="title desc">
+<title id="title">Ray-box trials: converging, diverging, and in contact</title><desc id="desc">Three schematic ray-box trials. A converging lens brings parallel rays to a real focus; a diverging lens spreads them as if from a focus on the incoming side. Equal and opposite thin lenses in contact leave the bundle approximately parallel.</desc>
+<defs><style>
+text{font-family:Arial,Helvetica,sans-serif;font-size:21px;fill:#203440}
+.title{font-size:27px;font-weight:bold;fill:#075d64}
+.small{font-size:19px}.bold{font-weight:bold}
+</style>
+<marker id="light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#ad4b1b"/></marker>
+<marker id="out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#086b72"/></marker>
+<marker id="image" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a32d78"/></marker>
+<marker id="object" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#203440"/></marker>
+</defs>
+<rect width="960" height="700" rx="12" fill="white"/>
+<text x="28" y="40" class="title" text-anchor="start">Ray-box trials: converging, diverging, and in contact</text>
+<text x="28" y="95" class="bold" text-anchor="start">Convex cross-section: converging</text>
+<polyline points="65.00,190.00 900.00,190.00" fill="none" stroke="#83979f" stroke-width="2"/>
+<polyline points="480.00,120.00 480.00,260.00" fill="none" stroke="#075d64" stroke-width="4"/>
+<polyline points="468.00,138.00 480.00,120.00 492.00,138.00" fill="none" stroke="#075d64" stroke-width="3"/>
+<polyline points="468.00,242.00 480.00,260.00 492.00,242.00" fill="none" stroke="#075d64" stroke-width="3"/>
+<polyline points="80.00,150.00 480.00,150.00" fill="none" stroke="#ad4b1b" stroke-width="3" marker-end="url(#light)"/>
+<polyline points="480.00,150.00 720.00,190.00 840.00,210.00" fill="none" stroke="#086b72" stroke-width="3" marker-end="url(#out)"/>
+<polyline points="80.00,230.00 480.00,230.00" fill="none" stroke="#ad4b1b" stroke-width="3" marker-end="url(#light)"/>
+<polyline points="480.00,230.00 720.00,190.00 840.00,170.00" fill="none" stroke="#086b72" stroke-width="3" marker-end="url(#out)"/>
+<text x="720" y="221" class="bold" text-anchor="middle">F</text>
+<text x="28" y="305" class="bold" text-anchor="start">Concave cross-section: diverging</text>
+<polyline points="65.00,400.00 900.00,400.00" fill="none" stroke="#83979f" stroke-width="2"/>
+<polyline points="480.00,330.00 480.00,470.00" fill="none" stroke="#075d64" stroke-width="4"/>
+<polyline points="468.00,330.00 480.00,348.00 492.00,330.00" fill="none" stroke="#075d64" stroke-width="3"/>
+<polyline points="468.00,470.00 480.00,452.00 492.00,470.00" fill="none" stroke="#075d64" stroke-width="3"/>
+<polyline points="80.00,360.00 480.00,360.00" fill="none" stroke="#ad4b1b" stroke-width="3" marker-end="url(#light)"/>
+<polyline points="480.00,360.00 840.00,300.00" fill="none" stroke="#086b72" stroke-width="3" marker-end="url(#out)"/>
+<polyline points="480.00,360.00 240.00,400.00" fill="none" stroke="#086b72" stroke-width="3" stroke-dasharray="7 6"/>
+<polyline points="80.00,440.00 480.00,440.00" fill="none" stroke="#ad4b1b" stroke-width="3" marker-end="url(#light)"/>
+<polyline points="480.00,440.00 840.00,500.00" fill="none" stroke="#086b72" stroke-width="3" marker-end="url(#out)"/>
+<polyline points="480.00,440.00 240.00,400.00" fill="none" stroke="#086b72" stroke-width="3" stroke-dasharray="7 6"/>
+<text x="240" y="431" class="bold" text-anchor="middle">F</text>
+<text x="28" y="515" class="bold" text-anchor="start">Equal and opposite powers, in contact</text>
+<polyline points="65.00,610.00 900.00,610.00" fill="none" stroke="#83979f" stroke-width="2"/>
+<polyline points="480.00,540.00 480.00,680.00" fill="none" stroke="#075d64" stroke-width="4"/>
+<polyline points="468.00,558.00 480.00,540.00 492.00,558.00" fill="none" stroke="#075d64" stroke-width="3"/>
+<polyline points="468.00,662.00 480.00,680.00 492.00,662.00" fill="none" stroke="#075d64" stroke-width="3"/>
+<polyline points="495.00,540.00 495.00,680.00" fill="none" stroke="#075d64" stroke-width="4"/>
+<polyline points="483.00,540.00 495.00,558.00 507.00,540.00" fill="none" stroke="#075d64" stroke-width="3"/>
+<polyline points="483.00,680.00 495.00,662.00 507.00,680.00" fill="none" stroke="#075d64" stroke-width="3"/>
+<polyline points="80.00,570.00 480.00,570.00" fill="none" stroke="#ad4b1b" stroke-width="3" marker-end="url(#light)"/>
+<polyline points="495.00,570.00 870.00,570.00" fill="none" stroke="#086b72" stroke-width="3" marker-end="url(#out)"/>
+<polyline points="80.00,650.00 480.00,650.00" fill="none" stroke="#ad4b1b" stroke-width="3" marker-end="url(#light)"/>
+<polyline points="495.00,650.00 870.00,650.00" fill="none" stroke="#086b72" stroke-width="3" marker-end="url(#out)"/>
+</svg>
