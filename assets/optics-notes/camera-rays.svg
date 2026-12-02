@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="258" viewBox="0 0 680 258" role="img" aria-labelledby="title desc">
+  <title id="title">Camera lens and sensor</title>
+  <desc id="desc">Two rays from the top of an upright object meet at the tip of a smaller, inverted image on the sensor behind a converging lens.</desc>
+  <defs>
+    <marker id="ray-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+      <path d="M0 0L10 5 0 10Z" fill="#0870af"/>
+    </marker>
+    <marker id="object-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="3.8" markerHeight="3.8" orient="auto">
+      <path d="M0 0L10 5 0 10Z" fill="#ae4927"/>
+    </marker>
+    <style>
+      text{font:20px Arial,Helvetica,sans-serif;fill:#203440}
+      .axis{stroke:#73848c;stroke-width:1.6;stroke-dasharray:5 5}
+      .ray{fill:none;stroke:#0870af;stroke-width:3}
+      .direction{marker-end:url(#ray-arrow)}
+      .arrow{fill:none;stroke:#ae4927;stroke-width:4;marker-end:url(#object-arrow)}
+    </style>
+  </defs>
+  <rect x="1" y="1" width="678" height="256" rx="14" fill="#fff" stroke="#c9dadd" stroke-width="2"/>
+  <path d="M438 54H493L501 32H535L545 54H572Q595 54 595 77V191Q595 214 572 214H438Z"
+        fill="#eef5f6" stroke="#a4bfc4" stroke-width="2"/>
+  <path class="axis" d="M36 134H594"/>
+  <path d="M440 42Q409 134 440 213Q471 134 440 42Z" fill="#d5eef0" stroke="#086b72" stroke-width="2"/>
+  <path d="M560 85V190" stroke="#203440" stroke-width="4"/>
+  <!-- Object distance 360, focal length 90, image distance 120. -->
+  <path class="arrow" d="M80 134V62"/>
+  <path class="ray" d="M80 62H440L560 158 M80 62L560 158"/>
+  <g class="ray">
+    <path class="direction" d="M206 62H236"/>
+    <path class="direction" d="M221 90.2L251 96.2"/>
+    <path class="direction" d="M470 86L496 106.8"/>
+    <path class="direction" d="M480 142L506 147.2"/>
+  </g>
+  <path class="arrow" d="M560 134V158"/>
+  <circle cx="530" cy="134" r="4" fill="#203440"/>
+  <text x="516" y="128">F</text>
+  <text x="80" y="169" text-anchor="middle">Object</text>
+  <text x="440" y="241" text-anchor="middle">Converging lens</text>
+  <path d="M565 93L580 85" stroke="#73848c" stroke-width="1.5"/>
+  <text x="658" y="82" text-anchor="end">Sensor</text>
+  <path d="M566 160L604 215" stroke="#73848c" stroke-width="1.5"/>
+  <text x="605" y="240" text-anchor="middle">Real image</text>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+<title id="title">Nearsighted eye: move the focus back to the retina</title><desc id="desc">Two schematic eye models. Without correction, incoming parallel rays focus in front of the retina. With a diverging lens before the eye, rays enter the eye spreading apart, then meet farther back at the retina.</desc>
+<defs><style>
+text{font-family:Arial,Helvetica,sans-serif;font-size:21px;fill:#203440}
+.title{font-size:27px;font-weight:bold;fill:#075d64}
+.small{font-size:19px}.bold{font-weight:bold}
+</style>
+<marker id="light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#ad4b1b"/></marker>
+<marker id="out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#086b72"/></marker>
+<marker id="image" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a32d78"/></marker>
+<marker id="object" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#203440"/></marker>
+</defs>
+<rect width="960" height="620" rx="12" fill="white"/>
+<text x="28" y="40" class="title" text-anchor="start">Nearsighted eye: move the focus back to the retina</text>
+<text x="28" y="110" class="bold" text-anchor="start">Without correction</text>
+<polyline points="65.00,210.00 890.00,210.00" fill="none" stroke="#83979f" stroke-width="2"/>
+<polyline points="490.00,130.00 490.00,290.00" fill="none" stroke="#075d64" stroke-width="4"/>
+<polyline points="478.00,148.00 490.00,130.00 502.00,148.00" fill="none" stroke="#075d64" stroke-width="3"/>
+<polyline points="478.00,272.00 490.00,290.00 502.00,272.00" fill="none" stroke="#075d64" stroke-width="3"/>
+<polyline points="700.00,120.00 700.00,300.00" fill="none" stroke="#a32d78" stroke-width="4"/>
+<text x="490" y="319" class="small" text-anchor="middle">Eye (simplified)</text>
+<text x="700" y="107" class="bold" text-anchor="middle">Retina</text>
+<polyline points="65.00,174.00 490.00,174.00" fill="none" stroke="#ad4b1b" stroke-width="3" marker-end="url(#light)"/>
+<polyline points="490.00,174.00 630.00,210.00 700.00,228.00" fill="none" stroke="#086b72" stroke-width="3" marker-end="url(#out)"/>
+<polyline points="65.00,246.00 490.00,246.00" fill="none" stroke="#ad4b1b" stroke-width="3" marker-end="url(#light)"/>
+<polyline points="490.00,246.00 630.00,210.00 700.00,192.00" fill="none" stroke="#086b72" stroke-width="3" marker-end="url(#out)"/>
+<text x="800" y="265" class="small" text-anchor="middle">Too far forward</text>
+<polyline points="775.00,235.00 638.00,215.00" fill="none" stroke="#83979f" stroke-width="2"/>
+<text x="28" y="380" class="bold" text-anchor="start">With a diverging correction</text>
+<polyline points="65.00,480.00 890.00,480.00" fill="none" stroke="#83979f" stroke-width="2"/>
+<polyline points="490.00,400.00 490.00,560.00" fill="none" stroke="#075d64" stroke-width="4"/>
+<polyline points="478.00,418.00 490.00,400.00 502.00,418.00" fill="none" stroke="#075d64" stroke-width="3"/>
+<polyline points="478.00,542.00 490.00,560.00 502.00,542.00" fill="none" stroke="#075d64" stroke-width="3"/>
+<polyline points="700.00,390.00 700.00,570.00" fill="none" stroke="#a32d78" stroke-width="4"/>
+<text x="490" y="589" class="small" text-anchor="middle">Eye (simplified)</text>
+<text x="700" y="377" class="bold" text-anchor="middle">Retina</text>
+<polyline points="310.00,395.00 310.00,565.00" fill="none" stroke="#075d64" stroke-width="4"/>
+<polyline points="298.00,395.00 310.00,413.00 322.00,395.00" fill="none" stroke="#075d64" stroke-width="3"/>
+<polyline points="298.00,565.00 310.00,547.00 322.00,565.00" fill="none" stroke="#075d64" stroke-width="3"/>
+<text x="310" y="589" class="small" text-anchor="middle">Diverging lens</text>
+<polyline points="65.00,444.00 310.00,444.00" fill="none" stroke="#ad4b1b" stroke-width="3" marker-end="url(#light)"/>
+<polyline points="310.00,444.00 490.00,417.00" fill="none" stroke="#086b72" stroke-width="3" marker-end="url(#out)"/>
+<polyline points="490.00,417.00 700.00,480.00" fill="none" stroke="#086b72" stroke-width="3" marker-end="url(#out)"/>
+<polyline points="65.00,516.00 310.00,516.00" fill="none" stroke="#ad4b1b" stroke-width="3" marker-end="url(#light)"/>
+<polyline points="310.00,516.00 490.00,543.00" fill="none" stroke="#086b72" stroke-width="3" marker-end="url(#out)"/>
+<polyline points="490.00,543.00 700.00,480.00" fill="none" stroke="#086b72" stroke-width="3" marker-end="url(#out)"/>
+<text x="800" y="535" class="small" text-anchor="middle">On retina</text>
+</svg>

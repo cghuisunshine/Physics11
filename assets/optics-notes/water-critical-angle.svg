@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">Water to air: compare the critical angle with 55°</title><desc id="desc">Two water-to-air ray diagrams. At the critical angle 48.8 degrees, the transmitted ray is along the surface. At 55 degrees, only a reflected ray is drawn in water, also 55 degrees to the normal; no refracted ray propagates into air.</desc>
+<defs><style>
+text{font-family:Arial,Helvetica,sans-serif;font-size:21px;fill:#203440}
+.title{font-size:27px;font-weight:bold;fill:#075d64}
+.small{font-size:19px}.bold{font-weight:bold}
+</style>
+<marker id="light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#ad4b1b"/></marker>
+<marker id="out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#086b72"/></marker>
+<marker id="image" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a32d78"/></marker>
+<marker id="object" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#203440"/></marker>
+</defs>
+<rect width="960" height="500" rx="12" fill="white"/>
+<text x="28" y="40" class="title" text-anchor="start">Water to air: compare the critical angle with 55°</text>
+<text x="245" y="91" class="bold" text-anchor="middle">At θc ≈ 48.8°</text>
+<rect x="35" y="220" width="420" height="175" fill="#e9f5f6"/>
+<polyline points="35.00,220.00 455.00,220.00" fill="none" stroke="#075d64" stroke-width="2"/>
+<polyline points="245.00,130.00 245.00,390.00" fill="none" stroke="#83979f" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="45" y="153" class="small" text-anchor="start">Air: n ≈ 1.00</text>
+<text x="45" y="384" class="small" text-anchor="start">Water: n = 1.33</text>
+<polyline points="117.18,332.08 245.00,220.00" fill="none" stroke="#ad4b1b" stroke-width="3" marker-end="url(#light)"/>
+<polyline points="245.00,275.00 243.44,274.98 241.88,274.91 240.33,274.80 238.77,274.65 237.23,274.45 235.69,274.21 234.15,273.92 232.63,273.59 231.11,273.22 229.61,272.80 228.12,272.34 226.64,271.84 225.18,271.30 223.73,270.72 222.30,270.10 220.89,269.43 219.50,268.73 218.12,267.99 216.77,267.20 215.45,266.39 214.14,265.53 212.86,264.64 211.61,263.71 210.39,262.74 209.19,261.74 208.02,260.71 206.88,259.64 205.77,258.55 204.69,257.42 203.65,256.26" fill="none" stroke="#ad4b1b" stroke-width="2"/>
+<text x="175" y="331" class="small" text-anchor="start">48.8°</text>
+<polyline points="245.00,220.00 445.00,220.00" fill="none" stroke="#086b72" stroke-width="3" marker-end="url(#out)"/>
+<text x="265" y="193" class="small" text-anchor="start">90° to normal</text>
+<text x="715" y="91" class="bold" text-anchor="middle">Above θc: 55°</text>
+<rect x="505" y="220" width="420" height="175" fill="#e9f5f6"/>
+<polyline points="505.00,220.00 925.00,220.00" fill="none" stroke="#075d64" stroke-width="2"/>
+<polyline points="715.00,130.00 715.00,390.00" fill="none" stroke="#83979f" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="515" y="153" class="small" text-anchor="start">Air: n ≈ 1.00</text>
+<text x="515" y="384" class="small" text-anchor="start">Water: n = 1.33</text>
+<polyline points="575.74,317.51 715.00,220.00" fill="none" stroke="#ad4b1b" stroke-width="3" marker-end="url(#light)"/>
+<polyline points="715.00,275.00 713.24,274.97 711.48,274.89 709.73,274.75 707.98,274.55 706.24,274.30 704.51,273.99 702.78,273.63 701.07,273.21 699.38,272.74 697.70,272.21 696.04,271.63 694.40,271.00 692.78,270.31 691.18,269.57 689.60,268.79 688.06,267.95 686.54,267.06 685.04,266.13 683.58,265.14 682.16,264.12 680.76,263.04 679.40,261.93 678.08,260.77 676.79,259.56 675.55,258.32 674.34,257.04 673.18,255.72 672.06,254.36 670.98,252.97 669.95,251.55" fill="none" stroke="#ad4b1b" stroke-width="2"/>
+<text x="645" y="331" class="small" text-anchor="start">55°</text>
+<polyline points="715.00,220.00 854.26,317.51" fill="none" stroke="#086b72" stroke-width="3" marker-end="url(#out)"/>
+<text x="761" y="331" class="small" text-anchor="start">55°</text>
+<text x="715" y="120" class="small" text-anchor="middle">No refracted ray in air</text>
+<text x="28" y="450" class="small" text-anchor="start">Dashed: normals. Solid arrows: light. The 55° ray stays in water.</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="530" viewBox="0 0 960 530" role="img" aria-labelledby="title desc">
+<title id="title">Rotate the transmission axis to reduce glare</title><desc id="desc">Front views looking along the light direction compare horizontally polarized glare with a horizontal transmission axis, which passes it, and a vertical axis, which suppresses it. Field direction and transmission axis are labelled separately.</desc>
+<defs><style>
+text{font-family:Arial,Helvetica,sans-serif;font-size:21px;fill:#203440}
+.title{font-size:27px;font-weight:bold;fill:#075d64}
+.small{font-size:19px}.bold{font-weight:bold}
+</style>
+<marker id="light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#ad4b1b"/></marker>
+<marker id="out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#086b72"/></marker>
+<marker id="image" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a32d78"/></marker>
+<marker id="object" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#203440"/></marker>
+</defs>
+<rect width="960" height="530" rx="12" fill="white"/>
+<text x="28" y="40" class="title" text-anchor="start">Rotate the transmission axis to reduce glare</text>
+<text x="28" y="83" class="small" text-anchor="start">Front views: look along the direction the light travels.</text>
+<text x="245" y="130" class="bold" text-anchor="middle">Horizontal axis</text>
+<rect x="95" y="160" width="300" height="220" rx="12" fill="#f0f6f6" stroke="#86a9ad"/>
+<polyline points="125.00,270.00 365.00,270.00" fill="none" stroke="#086b72" stroke-width="9"/>
+<text x="245" y="414" class="small" text-anchor="middle">Horizontal glare transmitted</text>
+<polyline points="175.00,220.00 315.00,220.00" fill="none" stroke="#ad4b1b" stroke-width="3" marker-end="url(#light)"/>
+<text x="245" y="193" class="small" text-anchor="middle">Glare electric field ↔</text>
+<text x="715" y="130" class="bold" text-anchor="middle">Vertical axis</text>
+<rect x="565" y="160" width="300" height="220" rx="12" fill="#f0f6f6" stroke="#86a9ad"/>
+<polyline points="715.00,180.00 715.00,355.00" fill="none" stroke="#086b72" stroke-width="5"/>
+<text x="715" y="414" class="small" text-anchor="middle">Horizontal glare suppressed</text>
+<polyline points="645.00,220.00 785.00,220.00" fill="none" stroke="#ad4b1b" stroke-width="3" marker-end="url(#light)"/>
+<text x="715" y="193" class="small" text-anchor="middle">Glare electric field ↔</text>
+<text x="28" y="465" class="small" text-anchor="start">Orange: incoming field direction. Teal: filter transmission axis.</text>
+</svg>

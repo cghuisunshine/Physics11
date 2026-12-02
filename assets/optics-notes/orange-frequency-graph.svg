@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+<title id="title">Orange light: wavelength and vacuum frequency</title><desc id="desc">Vacuum frequency in units of 10¹⁴ Hz versus wavelength in nm. The calculated inverse curve passes through 600 nm and 5.00 × 10¹⁴ Hz; dashed guides connect that point to both axes.</desc>
+<defs><style>
+text{font-family:Arial,Helvetica,sans-serif;font-size:21px;fill:#203440}
+.title{font-size:27px;font-weight:bold;fill:#075d64}
+.small{font-size:19px}.bold{font-weight:bold}
+</style>
+<marker id="light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#ad4b1b"/></marker>
+<marker id="out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#086b72"/></marker>
+<marker id="image" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a32d78"/></marker>
+<marker id="object" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#203440"/></marker>
+</defs>
+<rect width="960" height="520" rx="12" fill="white"/>
+<text x="28" y="40" class="title" text-anchor="start">Orange light: wavelength and vacuum frequency</text>
+<polyline points="155.53,116.00 155.53,402.00" fill="none" stroke="#e1e9eb" stroke-width="2"/>
+<text x="155.5263157894737" y="432" class="small" text-anchor="middle">400</text>
+<polyline points="358.16,116.00 358.16,402.00" fill="none" stroke="#e1e9eb" stroke-width="2"/>
+<text x="358.1578947368421" y="432" class="small" text-anchor="middle">500</text>
+<polyline points="560.79,116.00 560.79,402.00" fill="none" stroke="#e1e9eb" stroke-width="2"/>
+<text x="560.7894736842105" y="432" class="small" text-anchor="middle">600</text>
+<polyline points="763.42,116.00 763.42,402.00" fill="none" stroke="#e1e9eb" stroke-width="2"/>
+<text x="763.421052631579" y="432" class="small" text-anchor="middle">700</text>
+<polyline points="885.00,116.00 885.00,402.00" fill="none" stroke="#e1e9eb" stroke-width="2"/>
+<text x="885.0" y="432" class="small" text-anchor="middle">760</text>
+<polyline points="115.00,402.00 885.00,402.00" fill="none" stroke="#e1e9eb" stroke-width="2"/>
+<text x="98" y="409.0" class="small" text-anchor="end">3</text>
+<polyline points="115.00,346.00 885.00,346.00" fill="none" stroke="#e1e9eb" stroke-width="2"/>
+<text x="98" y="353.0" class="small" text-anchor="end">4</text>
+<polyline points="115.00,290.00 885.00,290.00" fill="none" stroke="#e1e9eb" stroke-width="2"/>
+<text x="98" y="297.0" class="small" text-anchor="end">5</text>
+<polyline points="115.00,234.00 885.00,234.00" fill="none" stroke="#e1e9eb" stroke-width="2"/>
+<text x="98" y="241.0" class="small" text-anchor="end">6</text>
+<polyline points="115.00,178.00 885.00,178.00" fill="none" stroke="#e1e9eb" stroke-width="2"/>
+<text x="98" y="185.0" class="small" text-anchor="end">7</text>
+<polyline points="115.00,122.00 885.00,122.00" fill="none" stroke="#e1e9eb" stroke-width="2"/>
+<text x="98" y="129.0" class="small" text-anchor="end">8</text>
+<polyline points="115.00,116.00 115.00,402.00 885.00,402.00" fill="none" stroke="#203440" stroke-width="2"/>
+<polyline points="115.00,127.89 119.05,130.21 123.11,132.50 127.16,134.77 131.21,137.01 135.26,139.23 139.32,141.43 143.37,143.60 147.42,145.76 151.47,147.89 155.53,150.00 159.58,152.09 163.63,154.16 167.68,156.21 171.74,158.24 175.79,160.24 179.84,162.23 183.89,164.20 187.95,166.15 192.00,168.09 196.05,170.00 200.11,171.90 204.16,173.77 208.21,175.63 212.26,177.48 216.32,179.30 220.37,181.11 224.42,182.90 228.47,184.68 232.53,186.44 236.58,188.18 240.63,189.91 244.68,191.62 248.74,193.32 252.79,195.00 256.84,196.67 260.89,198.32 264.95,199.96 269.00,201.58 273.05,203.19 277.11,204.78 281.16,206.36 285.21,207.93 289.26,209.48 293.32,211.03 297.37,212.55 301.42,214.07 305.47,215.57 309.53,217.06 313.58,218.54 317.63,220.00 321.68,221.45 325.74,222.89 329.79,224.32 333.84,225.74 337.89,227.14 341.95,228.54 346.00,229.92 350.05,231.29 354.11,232.65 358.16,234.00 362.21,235.34 366.26,236.67 370.32,237.98 374.37,239.29 378.42,240.59 382.47,241.88 386.53,243.15 390.58,244.42 394.63,245.68 398.68,246.92 402.74,248.16 406.79,249.39 410.84,250.61 414.89,251.82 418.95,253.02 423.00,254.21 427.05,255.39 431.11,256.57 435.16,257.73 439.21,258.89 443.26,260.04 447.32,261.18 451.37,262.31 455.42,263.43 459.47,264.55 463.53,265.65 467.58,266.75 471.63,267.84 475.68,268.92 479.74,270.00 483.79,271.07 487.84,272.13 491.89,273.18 495.95,274.23 500.00,275.26 504.05,276.29 508.11,277.32 512.16,278.33 516.21,279.34 520.26,280.34 524.32,281.34 528.37,282.33 532.42,283.31 536.47,284.29 540.53,285.25 544.58,286.22 548.63,287.17 552.68,288.12 556.74,289.06 560.79,290.00 564.84,290.93 568.89,291.85 572.95,292.77 577.00,293.68 581.05,294.59 585.11,295.49 589.16,296.38 593.21,297.27 597.26,298.16 601.32,299.03 605.37,299.90 609.42,300.77 613.47,301.63 617.53,302.48 621.58,303.33 625.63,304.18 629.68,305.02 633.74,305.85 637.79,306.68 641.84,307.50 645.89,308.32 649.95,309.13 654.00,309.94 658.05,310.74 662.11,311.54 666.16,312.33 670.21,313.12 674.26,313.90 678.32,314.68 682.37,315.45 686.42,316.22 690.47,316.99 694.53,317.75 698.58,318.50 702.63,319.25 706.68,320.00 710.74,320.74 714.79,321.48 718.84,322.21 722.89,322.94 726.95,323.67 731.00,324.39 735.05,325.10 739.11,325.81 743.16,326.52 747.21,327.23 751.26,327.93 755.32,328.62 759.37,329.31 763.42,330.00 767.47,330.68 771.53,331.36 775.58,332.04 779.63,332.71 783.68,333.38 787.74,334.04 791.79,334.71 795.84,335.36 799.89,336.02 803.95,336.67 808.00,337.31 812.05,337.96 816.11,338.60 820.16,339.23 824.21,339.86 828.26,340.49 832.32,341.12 836.37,341.74 840.42,342.36 844.47,342.97 848.53,343.58 852.58,344.19 856.63,344.80 860.68,345.40 864.74,346.00 868.79,346.60 872.84,347.19 876.89,347.78 880.95,348.36 885.00,348.95" fill="none" stroke="#086b72" stroke-width="4"/>
+<polyline points="560.79,402.00 560.79,290.00 115.00,290.00" fill="none" stroke="#ad4b1b" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="560.7894736842105" cy="290.0" r="6" fill="#ad4b1b"/>
+<text x="460" y="169" class="bold" text-anchor="start">600 nm → 5.00 × 10¹⁴ Hz</text>
+<text x="115" y="90" class="" text-anchor="start">Frequency (×10¹⁴ Hz)</text>
+<text x="500" y="474" class="" text-anchor="middle">Vacuum wavelength (nm)</text>
+</svg>

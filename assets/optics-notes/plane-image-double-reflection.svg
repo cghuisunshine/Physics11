@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="490"
+ viewBox="0 0 1000 490" role="img" aria-labelledby="title desc">
+<title id="title">Why a second image? · Two reflecting surfaces</title><desc id="desc">Enlarged cross-section of a clear sheet. Some incident light reflects at the front surface. Another part enters the sheet, reflects at the back surface, and exits toward the observer along a slightly displaced path. This can give a faint second image.</desc>
+<defs>
+<marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#b24c20"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#086b72"/></marker>
+<marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#885491"/></marker>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;font-size:21px;fill:#203440}
+.title{font-size:27px;font-weight:700;fill:#075d64}.small{font-size:18px}
+.bold{font-weight:700}.dimension{stroke:#647a84;stroke-width:1.6;fill:none}
+.incoming{stroke:#b24c20;stroke-width:3;fill:none}
+.reflected{stroke:#086b72;stroke-width:3;fill:none}
+.secondary{stroke:#885491;stroke-width:2.5;fill:none}
+.extension{stroke:#086b72;stroke-width:2;stroke-dasharray:8 6;fill:none}
+</style></defs>
+<rect width="1000" height="490" rx="12" fill="white"/>
+<rect x="14" y="14" width="972" height="462" rx="12" fill="none" stroke="#cadbdd" stroke-width="2"/>
+<text x="36" y="54" class="title">Why a second image? · Two reflecting surfaces</text>
+<text x="36" y="88" class="small" text-anchor="start">Enlarged cross-section · Thickness exaggerated; paths are schematic.</text>
+<rect x="500" y="135" width="70" height="280" fill="#e1f0f2"/>
+<path d="M500 135V415M570 135V415" stroke="#40858c" stroke-width="3"/>
+<text x="480" y="122" class="small" text-anchor="end">Front</text>
+<text x="590" y="122" class="small" text-anchor="start">Back</text>
+<path d="M160 125L500 235" class="incoming" marker-end="url(#orange)"/>
+<text x="100" y="181" class="small" text-anchor="start">Incident light</text>
+<path d="M500 235L160 345" class="reflected" marker-end="url(#teal)"/>
+<path d="M500 235L570 250 500 265 160 375" class="secondary" marker-end="url(#purple)"/>
+<text x="650" y="210" class="bold" text-anchor="start">Front-surface reflection</text>
+<path d="M640 216L495 236" class="dimension"/>
+<text x="650" y="285" class="bold" text-anchor="start">Back-surface reflection</text>
+<path d="M640 292L575 252" class="dimension"/>
+<text x="650" y="332" class="small" text-anchor="start">A different path can make</text>
+<text x="650" y="360" class="small" text-anchor="start">a faint second image.</text>
+<text x="650" y="401" class="small" text-anchor="start">Other transmitted light omitted.</text>
+<text x="36" y="451" class="small" text-anchor="start">Both returning rays reach the lit-object side. Neither is a second physical object.</text>
+</svg>

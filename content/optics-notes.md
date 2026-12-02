@@ -21,6 +21,10 @@ Find the vacuum frequency of light with wavelength 600 nm.
 
 Convert 600 nm to 6.00 × 10⁻⁷ m. Divide c by λ to get **5.00 × 10¹⁴ Hz**. A longer vacuum wavelength would give a lower frequency.
 
+ORANGE_FREQUENCY_GRAPH_FIGURE
+
+Read from 600 nm on the horizontal axis to the curve, then left to the frequency axis. The axis numbers are multiples of 10¹⁴ Hz. The downward curve shows that increasing wavelength decreases frequency in vacuum.
+
 ### Chapter scope
 These notes follow BC Science Physics 11 Chapter 7, printed pp. 199–258. Sections 7.1 and 7.2 study reflection from flat and curved mirrors. Section 7.3 studies refraction, total internal reflection, dispersion, and polarization. Section 7.4 applies the ray model to lenses, vision, and optical instruments.
 
@@ -39,9 +43,19 @@ Reflected rays diverge in front of the mirror. Trace them backward in straight l
 ### Investigation 7-1A · Locating an image
 Place a lit object in front of a clear sheet and line up an identical unlit marker behind it. If the object is 20.0 cm in front of the sheet, where should the marker go? Why might you see a faint second image?
 
+PLANE_IMAGE_QUESTION_FIGURE
+
 **Worked answer**
 
-In the thin-sheet approximation place the marker **20.0 cm behind** the reflecting surface. Check it from more than one viewing position. A faint second reflection can come from the back surface of the sheet. The two surfaces give slightly different ray paths.
+For a plane reflecting surface, the virtual image lies the **same perpendicular distance behind** the surface as the object is in front. In the thin-sheet approximation, place the identical unlit marker **20.0 cm behind** the sheet, at the same height as the lit object.
+
+PLANE_IMAGE_ANSWER_FIGURE
+
+The solid rays carry light from the lit object to the sheet and then toward the observer. Their dashed backward extensions meet at the **virtual image**; these dashed lines are not paths travelled by the reflected light. You see the real marker through the clear sheet. Adjust its position until it overlaps the reflected image. Move your head sideways: the marker and image should stay aligned, with **no relative sideways shift (no parallax)**.
+
+PLANE_IMAGE_DOUBLE_REFLECTION_FIGURE
+
+A faint second image can come from reflection at the **back surface** as well as the front surface of the sheet. Some light enters the sheet, reflects at the back, and returns to the observer along a slightly different path. The thin-sheet approximation ignores this small separation; the sheet thickness is not given, so the second image's displacement cannot be calculated here.
 
 ## 3 Pinhole cameras and multiple reflections
 ### A pinhole produces a real image
@@ -132,6 +146,8 @@ Why use a distant lamp when finding the focal length of a concave mirror? What i
 1. A very distant lamp sends rays to the mirror that are almost parallel. A concave mirror brings those rays together near F.
 2. Move a screen in front of the mirror until the lamp's image is sharp. The screen is now approximately at F.
 3. Measure from **V to the screen**, not from C. Here VF = 18 cm, so **f ≈ +18 cm** for this concave mirror.
+
+DISTANT_LAMP_FOCUS_FIGURE
 
 The length unit is cm, as expected. As a model check, R ≈ 2f ≈ 36 cm, placing C twice as far from V as F. A closer lamp outside F forms its sharp image farther from the mirror than F, so using that screen distance as f would overestimate the focal length.
 
@@ -236,6 +252,8 @@ In this **ray diagram**, the upright object is 100 cm from V and the inverted im
 ### Sample 7.2.1 · Where does the image form?
 A concave mirror of focal length 20.0 cm is 1.00 m from an object. Find image distance and magnification.
 
+Use the ray diagram immediately above: it shows this same 100 cm object distance and 20.0 cm focal length. Its image position and arrow heights illustrate the results below.
+
 **Worked answer**
 
 **1. Choose the principle and assign signs.** The mirror equation applies to this concave mirror in the small-angle model. Its focal length is positive, and the real object distance is positive. Convert to a common unit before calculating:
@@ -311,6 +329,8 @@ The curve lies below the dashed equal-angle line: **θ₂ < θ₁**, so this air
 
 ### Example · Air into glass
 A ray enters glass of index 1.50 from air at 35.0° to the normal. Find its angle in glass.
+
+Use the air-to-glass panel and angle graph above: the incident angle is 35.0°, and the glass angle is measured from the same normal.
 
 **Worked answer**
 
@@ -413,6 +433,8 @@ Estimate θc for water with n = 1.33. A ray in water hits the surface at 55° to
 
 θc = sin⁻¹(1.00/1.33) ≈ **48.8°**. The ray at 55° is above the critical angle, so it undergoes total internal reflection.
 
+WATER_CRITICAL_ANGLE_FIGURE
+
 ## 10 Dispersion and rainbows
 ### Why a prism separates colours
 White light contains a continuous range of visible colours. In ordinary glass, the **refractive index depends on colour**: violet light generally has a slightly larger n than red light. This wavelength dependence is called **dispersion**.
@@ -454,6 +476,8 @@ WAVELENGTH_MEDIUM_GRAPH
 ### Example · Colour when light enters water
 A red laser has wavelength 650 nm in air. Find its wavelength in water of index 1.33. Does the light become blue-green?
 
+Compare the two red bars above. They represent the same beam in different media, with frequency held constant.
+
 **Worked answer**
 
 **1. Identify what stays fixed.** The air-water boundary is stationary, so the frequency is unchanged. Take n(air) ≈ 1.00; the light travels more slowly in water with n = 1.33.
@@ -479,6 +503,8 @@ Why can sunglasses with a vertical transmission axis reduce glare from a road? H
 
 Reflections from horizontal surfaces can be strongly **horizontally polarized**. A vertical transmission axis suppresses much of that glare. Rotate the camera filter while watching the surface. At the angle that dims the reflection, detail beneath the surface may become clearer.
 
+GLARE_POLARIZER_FIGURE
+
 ## 12 Thin lenses and principal rays
 ### Converging and diverging lenses
 For ordinary glass in air, a lens thicker in the centre is typically **converging**, and one thinner in the centre is typically **diverging**. A thin lens has a focus on each side. To draw a ray diagram, treat the ray as changing direction at the centre plane. The actual refraction occurs at both surfaces.
@@ -493,6 +519,8 @@ A ray box sends parallel rays through a convex cylindrical lens and then through
 **Worked answer**
 
 The convex lens converges rays in the curved cross-section. The concave lens diverges them. In contact, lens powers add. If the powers are equal and opposite, the combination has approximately zero net power. Separating the lenses changes the bundle entering the second one.
+
+LENS_SHAPE_TRIALS_FIGURE
 
 ## 13 Thin-lens equation and image size
 ### Same algebra, different image side
@@ -515,12 +543,22 @@ hᵢ = −8.0 cm
 ```
 The image is real and inverted, with a height of **8.0 cm**. The negative sign gives its orientation.
 
+LENS_SCREEN_EXAMPLE_FIGURE
+
+Measure both distances from the lens. The solid rays meet on the opposite side, so a screen can receive the image there. Compare the arrow heights: 8.0/4.0 = 2.0, while the inversion gives the minus sign in m = −2.00.
+
 ### Investigation 7-4B · Predict and test
 Focus a distant object on a screen to estimate f. Then place a nearby object at exactly 2f and find the sharp image. What changes when the object is moved inside f?
 
 **Worked answer**
 
 At 2f, expect a real, inverted, life-size image at 2f on the far side. Inside f, no screen position produces the virtual image. Look through the lens toward the object to see an upright magnified view. Compare measured distances with the lens equation.
+
+LENS_AT_TWO_F_FIGURE
+
+LENS_INSIDE_FOCUS_FIGURE
+
+The second diagram uses dₒ = 0.5f as an **illustrative position**, not a supplied measurement. At other positions inside f the virtual image distance and size change. In every inside-f case, the outgoing rays diverge and their backward extensions locate the image on the object side.
 
 ## 14 The eye and corrective lenses
 ### Accommodation and the retina
@@ -537,11 +575,22 @@ An uncorrected eye focuses parallel light in front of its retina. Which kind of 
 
 Use a **diverging lens** for the nearsighted eye. It spreads the parallel rays slightly before they enter the eye. The eye then brings them together farther back, at the retina when the correction is suitable.
 
-## 15 Cameras, projectors, microscopes, and telescopes
-### Match the instrument to the image
-A **camera** forms a real image on a sensor. For distant objects, the sensor is near the focal plane. To focus closer with a fixed focal length, increase the lens-to-sensor distance. A **projector** places a slide between f and 2f to form a larger real image on a distant screen. A **magnifying glass** holds the object inside f, producing a larger upright virtual image.
+MYOPIA_CORRECTION_FIGURE
 
-A **compound microscope** uses an objective to make a real, enlarged intermediate image. The eyepiece magnifies this image as a virtual image. An **astronomical telescope** uses its objective lens or mirror to form a real image of a distant object near its focal plane. The eyepiece increases the apparent angular size. Binoculars commonly use prisms to fold the light path and orient the image.
+## 15 Cameras, projectors, microscopes, and telescopes
+### Camera
+A camera forms a **real, inverted image** on its sensor. For distant objects, the sensor is near the focal plane. To focus on a closer object with a fixed focal length, increase the lens-to-sensor distance.
+
+### Slide projector
+A slide projector places the illuminated slide between f and 2f. Its lens forms an **enlarged, inverted real image** on the screen.
+
+### Compound microscope
+The objective makes a **real, enlarged intermediate image**. This image is the object for the eyepiece, which acts like a magnifying glass. A magnifying glass holds its object inside f and produces a larger, upright virtual image relative to that object. In the microscope, the final virtual image remains inverted relative to the original specimen.
+
+### Astronomical telescope
+The objective lens or mirror forms a real image of a distant object near its focal plane. The eyepiece increases the angle the image subtends at your eye, so the object appears larger. Binoculars commonly use prisms to fold the light path and orient the image.
+
+Further reading: [Four optical devices: properties and applications](optical-devices-comparison.html).
 
 ### Example · A life-size photograph
 With a simple convex lens, where must a small object and a sensor be placed to make an image the same size as the object?
@@ -549,3 +598,5 @@ With a simple convex lens, where must a small object and a sensor be placed to m
 **Worked answer**
 
 For a life-size real image, |m| = 1 and dᵢ = dₒ. Then 1/f = 2/dₒ. Place the object and sensor at **2f on opposite sides** of the lens. The image on the sensor is inverted.
+
+LIFE_SIZE_PHOTO_FIGURE

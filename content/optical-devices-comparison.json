@@ -1,0 +1,14 @@
+{
+  "caption": "Properties for a real object and one ideal mirror or thin lens",
+  "columns": ["Property", "Concave mirror", "Convex mirror", "Convex lens", "Concave lens"],
+  "rows": [
+    ["Chinese", "凹面镜", "凸面镜", "凸透镜", "凹透镜"],
+    ["Mechanism", "Reflection", "Reflection", "Refraction", "Refraction"],
+    ["Behaviour", "Converging", "Diverging", "Converging", "Diverging"],
+    ["Focal length", "+", "−", "+", "−"],
+    ["Real image possible", "Yes", "No", "Yes", "No"],
+    ["Virtual image possible", "Yes", "Yes", "Yes", "Yes"],
+    ["Enlargement possible (|M| > 1)", "Yes", "No", "Yes", "No"],
+    ["Wider field of view", "Not a general property", "Yes, versus a similar-size plane mirror", "Depends on the optical system", "Useful in some optical systems; not guaranteed alone"]
+  ]
+}
