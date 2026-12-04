@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Optional proofs of relativity equations, with assumptions, algebra, diagrams, and advanced momentum and energy derivations kept separate from the notes." name="description"/>
+<title>Why the relativity equations work | Physics 11</title>
+<style>
+:root{--ink:#182e3c;--muted:#526875;--paper:#faf9f5;--line:#dce4e7;--accent:#086b72;--soft:#edf6f4}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);text-underline-offset:4px}a:focus-visible,button:focus-visible{outline:3px solid #087cff;outline-offset:4px}.skip{position:absolute;top:-100px;left:16px;background:white;padding:10px}.skip:focus{top:10px}header,main,footer{max-width:960px;margin:auto;padding:24px 30px}header{border-bottom:1px solid var(--line)}nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}.eyebrow{color:var(--accent);text-transform:uppercase;font-size:12px;letter-spacing:.14em;font-weight:750;margin-top:36px}h1{font-size:clamp(32px,6vw,54px);line-height:1.15;letter-spacing:-.04em;margin:14px 0 20px}h2{font-size:25px;line-height:1.3;margin-top:0}section{background:white;border:1px solid var(--line);border-radius:14px;padding:30px 36px;margin:24px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border-left:3px solid var(--accent);padding:18px 20px;font-size:15px;line-height:1.8;border-radius:0 8px 8px 0}code{font-family:Consolas,monospace}figure{margin:24px 0}figure img{display:block;width:100%;height:auto}figcaption,footer{font-size:13px;color:var(--muted)}button{font:inherit;font-size:14px;background:white;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}button:hover{background:var(--soft)}footer{border-top:1px solid var(--line)}li{margin:8px 0}
+@media(max-width:600px){header,main,footer{padding:20px 16px}section{padding:24px 18px}pre{font-size:13px;padding:14px 12px}}
+@media print{body{background:white;font-size:11pt}header,.skip,button{display:none}main,footer{max-width:none;padding:0}h1{font-size:26pt}section{border:0;padding:14px 0;margin:0}h2{break-after:avoid}figure,pre{break-inside:avoid}a{color:inherit}}
+.proof-contents{padding:20px;border:1px solid var(--line);border-radius:10px;background:white;font-size:14px;gap:10px 20px}
+.proof-contents a{white-space:normal}html{scroll-padding-top:20px}.diagram{padding:14px;border:1px solid var(--line);border-radius:10px;background:white}.diagram img{max-width:680px;margin:auto}h3{font-size:19px;line-height:1.5}p,li{overflow-wrap:anywhere}pre{max-width:100%}
+@media print{.proof-contents{display:none}}
+
+.relativity-figure-scroll{overflow-x:auto}
+.relativity-figure-scroll img{min-width:560px}
+.relativity-figure-scroll:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.relativity-scroll-hint{display:none}
+@media(max-width:640px){.relativity-scroll-hint{display:block;margin-bottom:6px}}
+@media print{.relativity-scroll-hint{display:none}.relativity-figure-scroll{overflow:visible}.relativity-figure-scroll img{min-width:0;width:100%;max-height:210mm;object-fit:contain}.relativity-diagram{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to derivation</a>
+<header><nav aria-label="Page navigation"><a href="relativity-notes.html">← Special Relativity Notes</a><a href="content.html">All Physics 11 notes</a><button id="print" type="button">Print / Save PDF</button></nav></header>
+<main id="main">
+<p class="eyebrow">Optional textbook supplement · Equation proofs</p>
+<h1>Why the relativity equations work</h1>
+<p>Optional proofs of the equations in Special Relativity Notes, with explicit assumptions, geometry, algebra, and a separate advanced route to momentum and energy.</p>
+<nav aria-label="Proof sections" class="proof-contents">
+<a href="#start">Assumptions</a><a href="#ordinary-velocity">Ordinary velocities</a>
+<a href="#light-clock">Light clock and time</a><a href="#lorentz">Lorentz transformation</a>
+<a href="#simultaneity">Simultaneity</a><a href="#length">Lengths</a><a href="#muons">Muons</a>
+<a href="#round-trips">Round trips</a><a href="#velocity-addition">Velocity addition</a>
+<a href="#momentum">Momentum · advanced</a><a href="#energy">Energy · advanced</a><a href="#units">Units and coverage</a>
+</nav>
+<section aria-labelledby="heading-start" id="start">
+<h2 id="heading-start">1 Read this first: assumptions and prerequisites</h2>
+<h3>Notes</h3>
+<p>This is <strong>optional further reading</strong>, separate from the course notes and the eight-unit Physics 11 learning path. You can complete that path without this page. Sections 2–9 use signed velocity, algebra, the Pythagorean theorem, and the idea of synchronized clocks. <strong>Sections 10–11 are advanced</strong>: they additionally use differentiation and Lagrangian mechanics. These methods are not Physics 11 requirements.</p>
+<p>The explanations and diagrams are AI-authored, not publisher-verified solutions. These are derivations within stated physical models. Mathematical consistency does not replace experimental tests of those models.</p>
+<h3>What is assumed and what is proved?</h3>
+<p>We assume flat spacetime, inertial frames, identical physical laws in those frames, the same vacuum light speed c, and homogeneous space and time. Reciprocity means neither inertial frame is privileged. We use the same units in both frames. These assumptions lead to the Lorentz transformation; momentum and energy additionally need a model of dynamics, stated in Section 10.</p>
+<p>Einstein’s two postulates are physical starting assumptions, <strong>not equations proved from the other equations</strong>. The exact numerical value c = 299 792 458 m/s is fixed by the SI definition of the metre. The quantity β = v/c is a definition. Likewise, proper time is what one clock measures along its path, and proper length is a rest-frame length.</p>
+<h3>Frames, symbols, and units</h3>
+<p>Frame S′ moves at constant signed velocity +v along the x-axis of S; origins coincide at t = t′ = 0. A prime means measured in S′. An event has coordinates (x, t) or (x′, t′). Differences are event 2 minus event 1. Positions and lengths are in metres, times in seconds, v and c in m/s, invariant mass m in kg, momentum p in kg·m/s, and energy in joules. β and γ have no units. For the one-dimensional massive-particle formulas, |v| &lt; c. When solving for a speed rather than a signed velocity, take v ≥ 0.</p>
+<p>Each proof has a link back to the relevant notes section. <a href="relativity-notes.html">Return to Special Relativity Notes</a>.</p>
+</section>
+<section aria-labelledby="heading-ordinary-velocity" id="ordinary-velocity">
+<h2 id="heading-ordinary-velocity">2 Ordinary relative velocity and reversing a frame</h2>
+<p>At ordinary speeds, the Galilean model uses a shared elapsed time Δt for all frames. Positions measured along the same direction satisfy a geometric identity: A’s position from C equals A’s position from B plus B’s position from C.</p>
+<pre><code>x(A/C) = x(A/B) + x(B/C)
+Δx(A/C) = Δx(A/B) + Δx(B/C)
+
+Divide by the same nonzero Δt:
+v(A/C) = v(A/B) + v(B/C)</code></pre>
+<p>The separation from B to A is the negative of the separation from A to B. Taking differences and dividing by the same Δt proves the reversal rule.</p>
+<pre><code>x(A/B) = −x(B/A)
+v(A/B) = −v(B/A)</code></pre>
+<p>The position identity is geometric; the shared time is the classical assumption. Relativistic observers do not generally share that time. Section 9 shows precisely why the classical addition rule is only an approximation near light speed.</p>
+<p><a href="relativity-notes.html#topic-1">Return to notes · Reference frames</a>.</p>
+</section>
+<section aria-labelledby="heading-light-clock" id="light-clock">
+<h2 id="heading-light-clock">3 Light-clock proof of γ and time dilation</h2>
+<p>Use two mirrors separated by a perpendicular distance h. Assume this transverse separation is the same in the two inertial frames, as in the standard Lorentz model. The clock moves horizontally at constant v in S. One tick begins and ends at the bottom mirror, so its rest-frame duration Δτ is proper time. Each half-tick in that frame covers distance h at speed c.</p>
+<pre><code>cΔτ = 2h
+h = cΔτ/2</code></pre>
+<figure class="diagram relativity-diagram" id="figure-light-clock"><div class="relativity-figure-scroll" tabindex="0" role="region" aria-label="light clock diagram; scroll horizontally on narrow screens"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2ODAiIGhlaWdodD0iNTQyIiB2aWV3Qm94PSIwIDAgNjgwIDU0MiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPjx0aXRsZSBpZD0idGl0bGUiPlRoZSBzYW1lIHRpY2ssIHR3byBsaWdodCBwYXRoczwvdGl0bGU+PGRlc2MgaWQ9ImRlc2MiPkFuIGlsbHVzdHJhdGl2ZSBjbG9jayBoYXMgbWlycm9yIHNlcGFyYXRpb24gaCA9IDAuNDUgbSBhbmQgYSAzLjAgbnMgcmVzdC1mcmFtZSByb3VuZCB0cmlwLiBJbiB0aGUgb3V0c2lkZSBmcmFtZSBhdCAwLjgwYywgdGhyZWUgc25hcHNob3RzIHNob3cgYm90aCBtaXJyb3JzIHZlcnRpY2FsbHkgYWxpZ25lZCBhdCAwLCAyLjUsIGFuZCA1LjAgbnMuIFRoZSBsaWdodCBsZWF2ZXMgdGhlIGJvdHRvbSBtaXJyb3IsIHJlZmxlY3RzIGF0IHRoZSB0b3AsIGFuZCByZXR1cm5zIHRvIHRoZSBib3R0b20uIEVhY2ggZGlhZ29uYWwgbGVnIGlzIDAuNzUgbSwgd2l0aCBhIDAuNjAgbSBob3Jpem9udGFsIHNoaWZ0IGFuZCAwLjQ1IG0gdmVydGljYWwgc2VwYXJhdGlvbi4gQm90aCBmcmFtZXMgbWVhc3VyZSBjLjwvZGVzYz48ZGVmcz48bWFya2VyIGlkPSJhcnJvdyIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNiIgbWFya2VySGVpZ2h0PSI2IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAgMEwxMCA1TDAgMTBaIiBmaWxsPSIjMDg2YjcyIi8+PC9tYXJrZXI+PC9kZWZzPjxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIj48cmVjdCB3aWR0aD0iNjgwIiBoZWlnaHQ9IjU0MiIgZmlsbD0id2hpdGUiLz48dGV4dCB4PSIyNCIgeT0iMzUiIGZvbnQtc2l6ZT0iMjUiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzA4NmI3MiI+VGhlIHNhbWUgdGljaywgdHdvIGxpZ2h0IHBhdGhzPC90ZXh0Pjx0ZXh0IHg9IjI0IiB5PSI3NyIgZm9udC1zaXplPSIyMyIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjMTgyZTNjIj5DbG9jayByZXN0IGZyYW1lPC90ZXh0Pjx0ZXh0IHg9IjI4NiIgeT0iNzciIGZvbnQtc2l6ZT0iMjMiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzE4MmUzYyI+T3V0c2lkZSBmcmFtZSDCtyB2ID0gMC44MGM8L3RleHQ+PHRleHQgeD0iNDMwIiB5PSIxMTIiIGZvbnQtc2l6ZT0iMjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxODJlM2MiPkJvdGggbWlycm9ycyBhdCB0aHJlZSBjbG9jayBwb3NpdGlvbnM8L3RleHQ+PHBhdGggZD0iTTkwLjAwIDE1MC4wMEwxNjAuMDAgMTUwLjAwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxODJlM2MiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik05MC4wMCAzMDAuMDBMMTYwLjAwIDMwMC4wMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTgyZTNjIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMTE2LjAwIDI5OC4wMEwxMTYuMDAgMTU0LjAwIiBmaWxsPSJub25lIiBzdHJva2U9IiMwODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz48cGF0aCBkPSJNMTM2LjAwIDE1NC4wMEwxMzYuMDAgMjk4LjAwIiBmaWxsPSJub25lIiBzdHJva2U9IiMwODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz48dGV4dCB4PSIyNCIgeT0iMzU0IiBmb250LXNpemU9IjIxIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiMxODJlM2MiPmggPSAwLjQ1IG08L3RleHQ+PHRleHQgeD0iMjQiIHk9IjM3OCIgZm9udC1zaXplPSIxOCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjMTgyZTNjIj5VcCwgdGhlbiBkb3duPC90ZXh0PjxwYXRoIGQ9Ik0yMzAuMDAgMzAwLjAwTDYzMC4wMCAzMDAuMDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzUyNjg3NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSI3IDUiLz48cGF0aCBkPSJNMjMwLjAwIDE1MC4wMEwyMzAuMDAgMzAwLjAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM1MjY4NzUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iNyA1Ii8+PHJlY3QgeD0iMjA2IiB5PSIxNDciIHdpZHRoPSI0OCIgaGVpZ2h0PSI2IiBmaWxsPSIjMTgyZTNjIi8+PHJlY3QgeD0iMjA2IiB5PSIyOTciIHdpZHRoPSI0OCIgaGVpZ2h0PSI2IiBmaWxsPSIjMTgyZTNjIi8+PHRleHQgeD0iMjMwIiB5PSIzNTQiIGZvbnQtc2l6ZT0iMjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxODJlM2MiPjAgbnM8L3RleHQ+PHRleHQgeD0iMjMwIiB5PSIzNzgiIGZvbnQtc2l6ZT0iMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxODJlM2MiPkVtaXQ8L3RleHQ+PHBhdGggZD0iTTQzMC4wMCAxNTAuMDBMNDMwLjAwIDMwMC4wMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTI2ODc1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNSIvPjxyZWN0IHg9IjQwNiIgeT0iMTQ3IiB3aWR0aD0iNDgiIGhlaWdodD0iNiIgZmlsbD0iIzE4MmUzYyIvPjxyZWN0IHg9IjQwNiIgeT0iMjk3IiB3aWR0aD0iNDgiIGhlaWdodD0iNiIgZmlsbD0iIzE4MmUzYyIvPjx0ZXh0IHg9IjQzMCIgeT0iMzU0IiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTgyZTNjIj4yLjUgbnM8L3RleHQ+PHRleHQgeD0iNDMwIiB5PSIzNzgiIGZvbnQtc2l6ZT0iMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxODJlM2MiPlJlZmxlY3Q8L3RleHQ+PHBhdGggZD0iTTYzMC4wMCAxNTAuMDBMNjMwLjAwIDMwMC4wMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTI2ODc1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNSIvPjxyZWN0IHg9IjYwNiIgeT0iMTQ3IiB3aWR0aD0iNDgiIGhlaWdodD0iNiIgZmlsbD0iIzE4MmUzYyIvPjxyZWN0IHg9IjYwNiIgeT0iMjk3IiB3aWR0aD0iNDgiIGhlaWdodD0iNiIgZmlsbD0iIzE4MmUzYyIvPjx0ZXh0IHg9IjYzMCIgeT0iMzU0IiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTgyZTNjIj41LjAgbnM8L3RleHQ+PHRleHQgeD0iNjMwIiB5PSIzNzgiIGZvbnQtc2l6ZT0iMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxODJlM2MiPlJldHVybjwvdGV4dD48cGF0aCBkPSJNMjMwLjAwIDMwMC4wMEw0MzAuMDAgMTUwLjAwIiBmaWxsPSJub25lIiBzdHJva2U9IiMwODZiNzIiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik00MzAuMDAgMTUwLjAwTDYzMC4wMCAzMDAuMDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTMxMC4wMCAyNDAuMDBMMzMwLjAwIDIyNS4wMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+PHBhdGggZD0iTTUxMC4wMCAyMTAuMDBMNTMwLjAwIDIyNS4wMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+PGNpcmNsZSBjeD0iMjMwLjAwIiBjeT0iMzAwLjAwIiByPSI1IiBmaWxsPSIjMDg2YjcyIi8+PGNpcmNsZSBjeD0iNDMwLjAwIiBjeT0iMTUwLjAwIiByPSI1IiBmaWxsPSIjMDg2YjcyIi8+PGNpcmNsZSBjeD0iNjMwLjAwIiBjeT0iMzAwLjAwIiByPSI1IiBmaWxsPSIjMDg2YjcyIi8+PHRleHQgeD0iMzEwIiB5PSIxODciIGZvbnQtc2l6ZT0iMjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxODJlM2MiPjAuNzUgbTwvdGV4dD48dGV4dCB4PSI0NDciIHk9IjI1MSIgZm9udC1zaXplPSIxOSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjMTgyZTNjIj5oID0gMC40NSBtPC90ZXh0Pjx0ZXh0IHg9IjMzMCIgeT0iMzI2IiBmb250LXNpemU9IjE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTgyZTNjIj4wLjYwIG08L3RleHQ+PHRleHQgeD0iNTMwIiB5PSIzMjYiIGZvbnQtc2l6ZT0iMTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxODJlM2MiPjAuNjAgbTwvdGV4dD48dGV4dCB4PSIyNCIgeT0iNDE5IiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiMxODJlM2MiPkVhY2ggcGFpcjogdG9wIGFuZCBib3R0b20gbWlycm9ycyBhdCB0aGUgbGFiZWxsZWQgdGltZS48L3RleHQ+PHRleHQgeD0iMjQiIHk9IjQ1MyIgZm9udC1zaXplPSIyMSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjMTgyZTNjIj7OlM+EID0gMy4wIG5zPC90ZXh0Pjx0ZXh0IHg9IjI4NiIgeT0iNDUzIiBmb250LXNpemU9IjIxIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiMxODJlM2MiPs6UdCA9IDUuMCBuczwvdGV4dD48dGV4dCB4PSIyNCIgeT0iNDg5IiBmb250LXNpemU9IjIzIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiMxODJlM2MiPkVhY2ggbGVnOiAoY86UdC8yKcKyID0gaMKyICsgKHbOlHQvMinCsjwvdGV4dD48dGV4dCB4PSIyNCIgeT0iNTIzIiBmb250LXNpemU9IjIxIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiMxODJlM2MiPkxvbmdlciBwYXRoIGF0IHRoZSBzYW1lIGMg4oaSIGxvbmdlciBtZWFzdXJlZCB0aW1lLjwvdGV4dD48L2c+PC9zdmc+Cg==" alt="Light-clock rest tick 3.0 ns. The outside frame shows both mirrors aligned vertically, 0.45 m apart, at 0, 2.5, and 5.0 ns. The light goes from the bottom mirror to the top and back to the bottom, covering 0.75 m diagonally per leg as the clock moves 0.60 m right." loading="lazy"></div><figcaption><span class="relativity-scroll-hint">Scroll sideways to see the full diagram; keyboard users can focus it and use the arrow keys. </span>AI-authored instructional diagram. Three snapshots of one clock moving right at 0.80c. Each pair shows the top and bottom mirrors at the same outside-frame time. The teal path connects emission, reflection, and return across the snapshots.</figcaption></figure>
+<p>In S, the upper mirror moves sideways while light travels upward. A half-tick takes Δt/2. Its horizontal displacement is vΔt/2 and its light-path length is cΔt/2. The return leg takes the same time by the symmetry of the steadily moving clock. Apply the Pythagorean theorem to one leg.</p>
+<pre><code>(cΔt/2)² = h² + (vΔt/2)²
+c²Δt² = 4h² + v²Δt²
+(c² − v²)Δt² = 4h²
+
+Substitute 4h² = c²Δτ²:
+(1 − v²/c²)Δt² = Δτ²</code></pre>
+<p>Take the positive square root because both durations are positive. This gives time dilation and identifies the factor γ.</p>
+<pre><code>γ = 1/√(1 − v²/c²) = 1/√(1 − β²)
+Δt = γΔτ
+Δτ = Δt/γ</code></pre>
+<p>The relativity principle requires ideal clocks comoving with the light clock to agree with it; otherwise the difference could identify a preferred inertial frame. This extends the light-clock result to other ideal clocks. At v = 0, γ = 1. For nonzero sublight speed, γ &gt; 1. The derivation compares elapsed times assigned to the <strong>same two events</strong>, not uncorrected visual arrival times.</p>
+<p><a href="relativity-notes.html#topic-4">Return to notes · Light clock</a> · <a href="relativity-notes.html#topic-5">Time dilation</a>.</p>
+</section>
+<section aria-labelledby="heading-lorentz" id="lorentz">
+<h2 id="heading-lorentz">4 Derive the Lorentz coordinate transformation</h2>
+<p>Homogeneous space and time imply a linear transformation between inertial coordinates. Because the moving origin obeys x = vt, the spatial equation has the form x′ = a(x − vt), with a depending on v. Reciprocity and the symmetry of reversing the motion give the inverse spatial equation x = a(x′ + vt′), with the same factor a.</p>
+<p>Consider a light pulse travelling along +x from the shared origin. The light-speed postulate gives x = ct and x′ = ct′. Substituting these into the forward and inverse spatial equations determines a without assuming the answer.</p>
+<pre><code>ct′ = a(c − v)t
+ct  = a(c + v)t′
+
+Multiply and cancel c²tt′ for a later pulse event:
+1 = a²(1 − v²/c²)
+a = 1/√(1 − v²/c²) = γ</code></pre>
+<p>The positive root preserves orientation and tends to 1 at zero relative speed. Now solve the inverse spatial equation for t′ and substitute x′ = γ(x − vt).</p>
+<pre><code>x/γ = x′ + vt′
+vt′ = x/γ − γ(x − vt)
+     = (1/γ − γ)x + γvt
+
+Since 1/γ − γ = −γv²/c²:
+vt′ = γv(t − vx/c²)
+t′ = γ(t − vx/c²)</code></pre>
+<p>The algebra above divides by v when v ≠ 0. At v = 0 the continuous limit is simply x′ = x and t′ = t.</p>
+<p>For a transverse coordinate, spatial symmetry permits only a scale change y′ = b(v)y. Reversing the x direction cannot change that transverse scale, so b(v) = b(−v). Applying the transformation and then its inverse must restore y, giving b(v)b(−v) = 1. The positive, orientation-preserving solution is b = 1. The same argument applies to z. This justifies the unchanged transverse mirror spacing used in Section 3.</p>
+<p>The forward and inverse transformations are therefore:</p>
+<pre><code>x′ = γ(x − vt)              t′ = γ(t − vx/c²)
+x  = γ(x′ + vt′)            t  = γ(t′ + vx′/c²)</code></pre>
+<p>Subtracting the equation for event 1 from the equation for event 2 gives the same equations for Δx, Δt, Δx′, and Δt′. The inverse has +v because it describes the same pair of frames in the reverse direction.</p>
+<p><a href="relativity-notes.html#topic-3">Return to notes · Events and clocks</a>.</p>
+</section>
+<section aria-labelledby="heading-simultaneity" id="simultaneity">
+<h2 id="heading-simultaneity">5 Simultaneity and the proper-time condition</h2>
+<p>Apply the time transformation from Section 4 to two events.</p>
+<pre><code>Δt′ = γ(Δt − vΔx/c²)</code></pre>
+<p>If S assigns simultaneous events, Δt = 0. Their time separation in S′ is then:</p>
+<pre><code>Δt′ = −γvΔx/c²</code></pre>
+<p>For B minus A in the train question, v &gt; 0 and Δx &gt; 0, so Δt′ &lt; 0: B’s emission is assigned the earlier time in S′. If Δx = 0 as well as Δt = 0, the two events coincide and every frame agrees.</p>
+<p>For two ticks of one clock fixed in S′, <strong>Δx′ = 0</strong>. Its clock reading is Δt′ = Δτ. Use the inverse time transformation:</p>
+<pre><code>Δt = γ(Δt′ + vΔx′/c²)
+   = γ(Δτ + 0)
+   = γΔτ</code></pre>
+<p>This is a second proof of time dilation and states its condition explicitly. If two events occur at different locations in the supposed clock’s rest frame, you cannot simply treat their coordinate interval as that clock’s proper time.</p>
+<p><a href="relativity-notes.html#topic-3">Return to notes · Simultaneity</a> · <a href="relativity-notes.html#topic-5">Proper time</a>.</p>
+</section>
+<section aria-labelledby="heading-length" id="length">
+<h2 id="heading-length">6 Length contraction and its rearrangements</h2>
+<p>Let a rod rest in S′, with endpoint coordinates x′A and x′B. Its proper length is L₀ = x′B − x′A. To measure its moving length in S, record both endpoint positions <strong>at the same S time</strong>, so Δt = 0 and L = xB − xA. These are events at different endpoints, not two events on one clock.</p>
+<figure class="diagram relativity-diagram example-diagram" id="figure-example-metre-stick"><div class="relativity-figure-scroll" tabindex="0" role="region" aria-label="example metre stick diagram; scroll horizontally on narrow screens"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2ODAiIGhlaWdodD0iNDMwIiB2aWV3Qm94PSIwIDAgNjgwIDQzMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPjx0aXRsZSBpZD0idGl0bGUiPkEgbWV0cmUgc3RpY2sgcGFzc2luZyBsZW5ndGh3aXNlPC90aXRsZT48ZGVzYyBpZD0iZGVzYyI+QSBzdGljayBoYXMgcmVzdC1mcmFtZSBsZW5ndGggMS4wMCBtIGFuZCBtb3ZlcyBsZW5ndGh3aXNlIGF0IDAuOTk1YyByZWxhdGl2ZSB0byB0aGUgb2JzZXJ2ZXIuIFRoZSBtZWFzdXJlZCBtb3ZpbmcgbGVuZ3RoIGlzIHVua25vd24gYW5kIHJlcXVpcmVzIHNpbXVsdGFuZW91cyBlbmRwb2ludCBwb3NpdGlvbnMgaW4gdGhlIG9ic2VydmVyIGZyYW1lLjwvZGVzYz48ZGVmcz48bWFya2VyIGlkPSJhcnJvdyIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNiIgbWFya2VySGVpZ2h0PSI2IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAgMEwxMCA1TDAgMTBaIiBmaWxsPSIjMDg2YjcyIi8+PC9tYXJrZXI+PC9kZWZzPjxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIj48cmVjdCB3aWR0aD0iNjgwIiBoZWlnaHQ9IjQzMCIgZmlsbD0id2hpdGUiLz48dGV4dCB4PSIyNCIgeT0iMzUiIGZvbnQtc2l6ZT0iMjUiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzA4NmI3MiI+QSBtZXRyZSBzdGljayBwYXNzaW5nIGxlbmd0aHdpc2U8L3RleHQ+PHRleHQgeD0iMjQiIHk9IjgwIiBmb250LXNpemU9IjIxIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiMxODJlM2MiPlN0aWNrIHJlc3QgZnJhbWU6IHByb3BlciBsZW5ndGggTOKCgCA9IDEuMDAgbTwvdGV4dD48cmVjdCB4PSIxMDAiIHk9IjExMCIgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIzMCIgcng9IjMiIGZpbGw9IiNmZmY0ZDciIHN0cm9rZT0iIzUyNjg3NSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTEwMC4wMCAxMTAuMDBMMTAwLjAwIDEyNi4wMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTI2ODc1IiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMTQ4LjAwIDExMC4wMEwxNDguMDAgMTE4LjAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM1MjY4NzUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0xOTYuMDAgMTEwLjAwTDE5Ni4wMCAxMTguMDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzUyNjg3NSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTI0NC4wMCAxMTAuMDBMMjQ0LjAwIDExOC4wMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTI2ODc1IiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMjkyLjAwIDExMC4wMEwyOTIuMDAgMTE4LjAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM1MjY4NzUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zNDAuMDAgMTEwLjAwTDM0MC4wMCAxMjYuMDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzUyNjg3NSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTM4OC4wMCAxMTAuMDBMMzg4LjAwIDExOC4wMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTI2ODc1IiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNNDM2LjAwIDExMC4wMEw0MzYuMDAgMTE4LjAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM1MjY4NzUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik00ODQuMDAgMTEwLjAwTDQ4NC4wMCAxMTguMDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzUyNjg3NSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTUzMi4wMCAxMTAuMDBMNTMyLjAwIDExOC4wMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTI2ODc1IiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNNTgwLjAwIDExMC4wMEw1ODAuMDAgMTI2LjAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM1MjY4NzUiIHN0cm9rZS13aWR0aD0iMyIvPjx0ZXh0IHg9IjI0IiB5PSIyMDQiIGZvbnQtc2l6ZT0iMjEiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzE4MmUzYyI+WW91ciBmcmFtZTogc3RpY2sgbW92ZXMgYXQgMC45OTVjIOKGkjwvdGV4dD48cmVjdCB4PSIyMDUiIHk9IjIzNSIgd2lkdGg9IjI4MCIgaGVpZ2h0PSIzMCIgcng9IjMiIGZpbGw9IiNmZmY0ZDciIHN0cm9rZT0iIzUyNjg3NSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTIwNS4wMCAyMzUuMDBMMjA1LjAwIDI1MS4wMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTI2ODc1IiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMjMzLjAwIDIzNS4wMEwyMzMuMDAgMjQzLjAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM1MjY4NzUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0yNjEuMDAgMjM1LjAwTDI2MS4wMCAyNDMuMDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzUyNjg3NSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTI4OS4wMCAyMzUuMDBMMjg5LjAwIDI0My4wMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTI2ODc1IiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMzE3LjAwIDIzNS4wMEwzMTcuMDAgMjQzLjAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM1MjY4NzUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zNDUuMDAgMjM1LjAwTDM0NS4wMCAyNTEuMDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzUyNjg3NSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTM3My4wMCAyMzUuMDBMMzczLjAwIDI0My4wMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTI2ODc1IiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNNDAxLjAwIDIzNS4wMEw0MDEuMDAgMjQzLjAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM1MjY4NzUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik00MjkuMDAgMjM1LjAwTDQyOS4wMCAyNDMuMDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzUyNjg3NSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTQ1Ny4wMCAyMzUuMDBMNDU3LjAwIDI0My4wMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTI2ODc1IiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNNDg1LjAwIDIzNS4wMEw0ODUuMDAgMjUxLjAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM1MjY4NzUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0yMDUuMDAgMjgzLjAwTDIwNS4wMCAzMDMuMDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzUyNjg3NSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTQ4NS4wMCAyODMuMDBMNDg1LjAwIDMwMy4wMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTI2ODc1IiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMjA1LjAwIDI5My4wMEw0ODUuMDAgMjkzLjAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM1MjY4NzUiIHN0cm9rZS13aWR0aD0iMyIvPjx0ZXh0IHg9IjM0NS4wIiB5PSIzMjIiIGZvbnQtc2l6ZT0iMjEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxODJlM2MiPk1lYXN1cmVkIGxlbmd0aCBMID0gPzwvdGV4dD48cGF0aCBkPSJNNTE1LjAwIDI0OC4wMEw2MjAuMDAgMjQ4LjAwIiBmaWxsPSJub25lIiBzdHJva2U9IiMwODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz48dGV4dCB4PSIyNCIgeT0iMzY0IiBmb250LXNpemU9IjIxIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiMxODJlM2MiPlJlY29yZCBib3RoIGVuZHBvaW50cyBhdCB0aGUgc2FtZSB0aW1lIGluIHlvdXIgZnJhbWUuPC90ZXh0Pjx0ZXh0IHg9IjI0IiB5PSI0MDUiIGZvbnQtc2l6ZT0iMjAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzE4MmUzYyI+U2NoZW1hdGljIG9ubHk6IHRoZSBtb3Zpbmctc3RpY2sgZHJhd2luZyBkb2VzIG5vdCBzZXQgTC48L3RleHQ+PC9nPjwvc3ZnPgo=" alt="A stick has rest-frame length 1.00 m and moves lengthwise at 0.995c relative to the observer. The measured moving length is unknown and requires simultaneous endpoint positions in the observer frame." loading="lazy"></div><figcaption><span class="relativity-scroll-hint">Scroll sideways to see the full diagram; keyboard users can focus it and use the arrow keys. </span>AI-authored instructional diagram. Question setup. Stick drawings are schematic and not to scale; do not measure the drawing to calculate contraction. Schematic; not to scale.</figcaption></figure>
+<p>Use the spatial Lorentz transformation for the two endpoint measurements.</p>
+<pre><code>Δx′ = γ(Δx − vΔt)
+L₀ = γ(L − v × 0) = γL
+
+L = L₀/γ = L₀√(1 − β²)
+L₀ = γL</code></pre>
+<p>The simultaneous measurements in S need not be simultaneous in S′, but the rod is stationary there, so each endpoint’s fixed coordinate is well defined. Transverse coordinates do not change under this boost, explaining why only the component along motion contracts.</p>
+<p>To infer speed from a length ratio, assume 0 &lt; L/L₀ ≤ 1 and square the positive ratio.</p>
+<pre><code>(L/L₀)² = 1 − β²
+β² = 1 − (L/L₀)²
+Speed fraction |v|/c = √(1 − (L/L₀)²)</code></pre>
+<p>Lengths alone do not determine which direction the rod is travelling. The notes use β ≥ 0 for this speed calculation. At rest, L = L₀; for nonzero sublight speed, L &lt; L₀. This concerns simultaneous positions, not the appearance in a photograph.</p>
+<p><a href="relativity-notes.html#topic-7">Return to notes · Length contraction</a> · <a href="relativity-notes.html#topic-12">Mixed measurements</a>.</p>
+</section>
+<section aria-labelledby="heading-muons" id="muons">
+<h2 id="heading-muons">7 Muon mean lifetime and travel distance</h2>
+<p>Let τ₀ be the proper <strong>mean</strong> lifetime of a population of muons moving with a common speed v in Earth’s frame. Time dilation multiplies each individual proper lifetime by the same γ. Therefore averaging the lifetimes multiplies their mean by that same factor.</p>
+<pre><code>Earth mean lifetime T = γτ₀
+Earth mean distance d = vT = vγτ₀</code></pre>
+<p>The distance relation uses constant speed and distance = speed × elapsed time. It is a mean distance, not a fixed distance at which every muon must decay.</p>
+<p>Let H be the Earth-frame separation between two Earth-fixed altitude levels. Its contracted length in the muon frame is H′ = H/γ. When the muon passes the upper level, use simultaneous muon-frame endpoint positions to assign the gap to the lower level. Earth’s ground moves toward the stationary muon with speed magnitude v.</p>
+<pre><code>Earth travel time between levels: t = H/v
+Muon proper travel time: τ = t/γ = H/(γv)
+Muon-frame ground approach time: H′/v = (H/γ)/v = H/(γv)</code></pre>
+<p>Both frames give the same muon-clock duration for reaching the ground. No survival fraction or exponential decay law is needed for the mean-lifetime example in the notes.</p>
+<p><a href="relativity-notes.html#topic-6">Return to notes · Muons</a>.</p>
+</section>
+<section aria-labelledby="heading-round-trips" id="round-trips">
+<h2 id="heading-round-trips">8 Round-trip ageing: add proper times by leg</h2>
+<p>For cruise leg i, let Δti be its Earth-frame duration and vi its speed. The traveller’s proper time on that inertial leg is Δτi = Δti/γi. Clock readings add along consecutive parts of the trip.</p>
+<pre><code>Traveller total proper time = Σi Δτi
+                           = Σi Δti/γi</code></pre>
+<p>The symbol Σ means add the contributions of the individual legs. If both speed magnitudes are the same, their γ values are equal even though their velocity directions differ.</p>
+<pre><code>Traveller cruise time = (Δt_out + Δt_back)/γ
+                     = Earth cruise time/γ</code></pre>
+<p>This proves the shortcut used for the notes’ brief-turnaround model. A finite turnaround contributes its own proper time and cannot automatically be ignored. Earth and the traveller follow different paths and can compare accumulated clock readings directly at reunion. The traveller switches cruising frames, so one traveller inertial frame does not cover the whole trip.</p>
+<p><a href="relativity-notes.html#topic-8">Return to notes · Round trips</a>.</p>
+</section>
+<section aria-labelledby="heading-velocity-addition" id="velocity-addition">
+<h2 id="heading-velocity-addition">9 Relativistic addition of signed velocities</h2>
+<p>An object moves at constant velocity u′ = Δx′/Δt′ along x′. Use the <strong>inverse</strong> Lorentz transformation because the notes give the object’s ship-frame motion and ask for its Earth-frame motion. Divide its displacement by its elapsed time in S.</p>
+<figure class="diagram relativity-diagram example-diagram" id="figure-example-probe"><div class="relativity-figure-scroll" tabindex="0" role="region" aria-label="example probe diagram; scroll horizontally on narrow screens"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2ODAiIGhlaWdodD0iNDQwIiB2aWV3Qm94PSIwIDAgNjgwIDQ0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPjx0aXRsZSBpZD0idGl0bGUiPkEgcHJvYmUgbGF1bmNoZWQgZnJvbSBhIG1vdmluZyBzaGlwPC90aXRsZT48ZGVzYyBpZD0iZGVzYyI+RWFydGggc2VlcyBhIHNoaXAgbW92aW5nIGZvcndhcmQgYXQgMC43MGMuIEEgcHJvYmUgaXMgbGF1bmNoZWQgZm9yd2FyZCBhdCAwLjUwYyByZWxhdGl2ZSB0byB0aGF0IHNoaXAuIEZpbmQgdGhlIHByb2JlIHZlbG9jaXR5IHJlbGF0aXZlIHRvIEVhcnRoIHVzaW5nIHRob3NlIHR3byBkaWZmZXJlbnQgZnJhbWUgbWVhc3VyZW1lbnRzLjwvZGVzYz48ZGVmcz48bWFya2VyIGlkPSJhcnJvdyIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNiIgbWFya2VySGVpZ2h0PSI2IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAgMEwxMCA1TDAgMTBaIiBmaWxsPSIjMDg2YjcyIi8+PC9tYXJrZXI+PC9kZWZzPjxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIj48cmVjdCB3aWR0aD0iNjgwIiBoZWlnaHQ9IjQ0MCIgZmlsbD0id2hpdGUiLz48dGV4dCB4PSIyNCIgeT0iMzUiIGZvbnQtc2l6ZT0iMjUiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzA4NmI3MiI+QSBwcm9iZSBsYXVuY2hlZCBmcm9tIGEgbW92aW5nIHNoaXA8L3RleHQ+PHRleHQgeD0iMjQiIHk9Ijc4IiBmb250LXNpemU9IjIxIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiMxODJlM2MiPkVhcnRoIGZyYW1lIMK3IGZvcndhcmQgaXMgK3gg4oaSPC90ZXh0PjxjaXJjbGUgY3g9IjY1IiBjeT0iMTg1IiByPSIyOSIgZmlsbD0iI2U5ZjJmZiIgc3Ryb2tlPSIjMTg1YmI1IiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNNDQuNyAxNzYuM3EyMC4yOTk5OTk5OTk5OTk5OTcgLTE0LjUgMjYuMSA1LjgwMDAwMDAwMDAwMDAwMWwtMTAuMTQ5OTk5OTk5OTk5OTk5IDEzLjA1bDExLjYwMDAwMDAwMDAwMDAwMSAxMS42MDAwMDAwMDAwMDAwMDEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA4NmI3MiIgc3Ryb2tlLXdpZHRoPSI2Ii8+PHRleHQgeD0iNjUiIHk9IjI0MCIgZm9udC1zaXplPSIyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE4MmUzYyI+RWFydGg8L3RleHQ+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTgwIDE1MCkgc2NhbGUoMS4wKSI+PHBhdGggZD0iTTAgMTJIMTE1UTE0MCAxMiAxNzAgMzhRMTQwIDY0IDExNSA2NEgwTDE0IDM4WiIgZmlsbD0iI2VkZjZmNCIgc3Ryb2tlPSIjMDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMjUgMTIgMTAgMEg2MEw4MCAxMk0yNSA2NCAxMCA3Nkg2MEw4MCA2NCIgZmlsbD0iI2VkZjZmNCIgc3Ryb2tlPSIjMDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIxMTUiIGN5PSIzOCIgcj0iMTMiIGZpbGw9IndoaXRlIiBzdHJva2U9IiMwODZiNzIiIHN0cm9rZS13aWR0aD0iMyIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NzAgMTY0KSBzY2FsZSgwLjU4ODIzNTI5NDExNzY0NzEpIj48cGF0aCBkPSJNMCAxMkgxMTVRMTQwIDEyIDE3MCAzOFExNDAgNjQgMTE1IDY0SDBMMTQgMzhaIiBmaWxsPSIjZWRmNmY0IiBzdHJva2U9IiMwODZiNzIiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0yNSAxMiAxMCAwSDYwTDgwIDEyTTI1IDY0IDEwIDc2SDYwTDgwIDY0IiBmaWxsPSIjZWRmNmY0IiBzdHJva2U9IiMwODZiNzIiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjExNSIgY3k9IjM4IiByPSIxMyIgZmlsbD0id2hpdGUiIHN0cm9rZT0iIzA4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9nPjxwYXRoIGQ9Ik0xOTAuMDAgMTI1LjAwTDM1MC4wMCAxMjUuMDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPjx0ZXh0IHg9IjE2MCIgeT0iMTAwIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiMxODJlM2MiPlNoaXAgLyBFYXJ0aDogKzAuNzBjPC90ZXh0PjxwYXRoIGQ9Ik00NTAuMDAgMTI1LjAwTDYxMC4wMCAxMjUuMDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPjx0ZXh0IHg9IjM5NSIgeT0iMjc1IiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiMxODJlM2MiPlByb2JlIC8gc2hpcDogKzAuNTBjPC90ZXh0Pjx0ZXh0IHg9IjI0IiB5PSIzMzMiIGZvbnQtc2l6ZT0iMjEiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzE4MmUzYyI+RmluZDogcHJvYmUgLyBFYXJ0aCB2ZWxvY2l0eSA9ID88L3RleHQ+PHRleHQgeD0iMjQiIHk9IjM4NSIgZm9udC1zaXplPSIyMSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjMTgyZTNjIj5UaGUgdHdvIGdpdmVuIHNwZWVkcyBiZWxvbmcgdG8gZGlmZmVyZW50IGZyYW1lcy48L3RleHQ+PHRleHQgeD0iMjQiIHk9IjQxOSIgZm9udC1zaXplPSIyMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjMTgyZTNjIj5Vc2UgcmVsYXRpdmlzdGljIHZlbG9jaXR5IGFkZGl0aW9uIGFsb25nIHRoZSBzYW1lIGxpbmUuPC90ZXh0PjwvZz48L3N2Zz4K" alt="Earth sees a ship moving forward at 0.70c. A probe is launched forward at 0.50c relative to that ship. Find the probe velocity relative to Earth using those two different frame measurements." loading="lazy"></div><figcaption><span class="relativity-scroll-hint">Scroll sideways to see the full diagram; keyboard users can focus it and use the arrow keys. </span>AI-authored instructional diagram. Question setup. Both velocities point along +x, but the probe’s given launch velocity is relative to the ship. Schematic; not to scale.</figcaption></figure>
+<pre><code>u = Δx/Δt
+  = γ(Δx′ + vΔt′) / [γ(Δt′ + vΔx′/c²)]
+
+Divide numerator and denominator by γΔt′:
+u = (u′ + v)/(1 + u′v/c²)</code></pre>
+<p>The denominator changes because the time interval changes between frames. A backward launch has negative u′. If |u′v|/c² is very small, the denominator is close to 1, giving u ≈ u′ + v as the ordinary-speed limit.</p>
+<p>For a forward light pulse, substitute u′ = c.</p>
+<pre><code>u = (c + v)/(1 + v/c) = c</code></pre>
+<p>For u′ = −c, the same algebra gives u = −c. For two sublight inputs, a direct expansion gives an additional check:</p>
+<pre><code>1 − u²/c² = [(1 − u′²/c²)(1 − v²/c²)] / (1 + u′v/c²)² &gt; 0</code></pre>
+<p>Each numerator factor is positive and the denominator is nonzero, so |u| &lt; c. Adding two sublight collinear velocities cannot produce a light-speed or faster massive object.</p>
+<p><a href="relativity-notes.html#topic-9">Return to notes · Velocity addition</a> · <a href="relativity-notes.html#topic-2">Headlight</a>.</p>
+</section>
+<section aria-labelledby="heading-momentum" id="momentum">
+<h2 id="heading-momentum">10 Advanced proof of relativistic momentum</h2>
+<h3>Notes</h3>
+<p><strong>Additional prerequisites: differentiation, the action principle, and Lagrangian mechanics.</strong> Momentum and energy are dynamical quantities. Einstein’s two postulates alone do not supply a law of momentum conservation or a definition of mass. This proof additionally uses the standard free, structureless, massive-particle action model and matches it to Newtonian mechanics at low speed.</p>
+<p>In this model the action is proportional to proper elapsed time: I = −a ∫dτ, where a is a positive constant with energy units. The integral means adding infinitesimal proper-time contributions along the path. This form is Lorentz invariant because proper time is the same clock reading in every frame. The action principle and this choice of free-particle model are assumptions of the derivation.</p>
+<h3>Determine the constant from the ordinary-speed limit</h3>
+<p>Write I = ∫ℒ dt, where ℒ is the Lagrangian; the script ℒ is unrelated to the length L. Since dτ/dt = √(1 − v²/c²),</p>
+<pre><code>ℒ(v) = −a√(1 − v²/c²)
+
+ℒ(v) − ℒ(0) = a[1 − √(1 − v²/c²)]
+              = a(v²/c²) / [1 + √(1 − v²/c²)]</code></pre>
+<p>At small v/c, this tends to av²/(2c²). To recover the free Newtonian Lagrangian’s velocity-dependent term ½mv², we must choose a = mc². Thus the invariant mass m is fixed by ordinary inertial measurements, rather than assumed to increase with speed.</p>
+<pre><code>ℒ(v) = −mc²√(1 − v²/c²)</code></pre>
+<h3>Differentiate to obtain momentum</h3>
+<p>The canonical momentum in one-dimensional Lagrangian mechanics is p = ∂ℒ/∂v. For a free particle, the Euler–Lagrange equation is dp/dt = ∂ℒ/∂x = 0, so this momentum is conserved. Differentiating with the chain rule gives:</p>
+<pre><code>p = −mc² × ½(1 − v²/c²)^(−1/2) × (−2v/c²)
+  = mv/√(1 − v²/c²)
+  = γmv</code></pre>
+<p>This establishes the formula within the stated dynamics model. The vector version has the same factor γ multiplying each velocity component. Dividing by mc proves the dimensionless version used in the notes.</p>
+<pre><code>p/(mc) = γmv/(mc) = γ(v/c) = γβ</code></pre>
+<p>At low speed γ tends to 1, so p tends to mv. This proof applies to m &gt; 0 and sublight speed; substituting m = 0 and v = c into γmv is not a valid derivation for photons.</p>
+<p><a href="relativity-notes.html#topic-10">Return to notes · Momentum</a>.</p>
+</section>
+<section aria-labelledby="heading-energy" id="energy">
+<h2 id="heading-energy">11 Advanced proof of total, rest, and kinetic energy</h2>
+<h3>Notes</h3>
+<p>Continue with the same free-particle action model from Section 10. In Lagrangian mechanics the energy is E = vp − ℒ. The reason this is an energy conservation quantity is the Euler–Lagrange equation: along the motion,</p>
+<pre><code>d(vp − ℒ)/dt = v(dp/dt − ∂ℒ/∂x) − ∂ℒ/∂t
+             = −∂ℒ/∂t</code></pre>
+<p>When the Lagrangian has no explicit time dependence, the last expression is zero. This is the standard time-translation conservation rule used here; it is not an additional consequence of light-clock geometry alone.</p>
+<h3>Calculate the total energy</h3>
+<p>Substitute ℒ = −mc²/γ and p = γmv. Use 1/γ² = 1 − v²/c² to simplify.</p>
+<pre><code>E = γmv² + mc²/γ
+  = γm[v² + c²/γ²]
+  = γm[v² + c²(1 − v²/c²)]
+  = γmc²</code></pre>
+<p>At rest v = 0 and γ = 1. Rest energy E₀ is the total energy in that rest frame, so the result is E₀ = mc². Define kinetic energy as the excess above this rest value.</p>
+<pre><code>E₀ = mc²
+K = E − E₀ = (γ − 1)mc²</code></pre>
+<p>These are results of the same dynamics model, not a proof that starts by assuming E₀ = mc². Their shared normalization is the Newtonian low-speed mass matching in Section 10. A free isolated system’s invariant mass similarly corresponds to its total energy in its centre-of-momentum rest frame; internal motion and stored energy contribute to that system mass.</p>
+<h3>Check the ordinary kinetic-energy limit</h3>
+<p>Let s = √(1 − v²/c²) = 1/γ and rationalize γ − 1. Then:</p>
+<pre><code>K = mc²(1/s − 1)
+  = mc²(1 − s)/s
+  = mc²(1 − s²)/[s(1 + s)]
+  = mv²/[s(1 + s)]</code></pre>
+<p>As v/c tends to zero, s tends to 1, so K tends to ½mv². Also, for m &gt; 0, E = γmc² grows without bound as |v| approaches c from below. This proves the finite-energy speed-limit statement in the notes under this model.</p>
+<h3>Explain ΔE = Δmc² and its sign</h3>
+<p>Compare a system’s rest energies before and after a change. Use the same system boundary and include internal energy consistently.</p>
+<pre><code>ΔE_rest = E_rest,final − E_rest,initial
+        = (M_final − M_initial)c²
+        = ΔM c²</code></pre>
+<p>If the remaining system loses rest mass, ΔM &lt; 0 and its rest energy decreases. The positive released energy equivalent is (M_initial − M_final)c². When products recoil or move, conservation includes their kinetic energy and any radiation. A system’s invariant mass is not generally just the sum of its constituents’ individual rest masses. The notes’ 1.00 mg example assumes complete conversion into usable energy; the formula does not establish that such conversion is feasible for an arbitrary sample.</p>
+<p><a href="relativity-notes.html#topic-11">Return to notes · Energy</a> · <a href="relativity-notes.html#topic-10">Speed limit</a>.</p>
+</section>
+<section aria-labelledby="heading-units" id="units">
+<h2 id="heading-units">12 Force, unit conversions, and a coverage guide</h2>
+<h3>Notes</h3>
+<p>The average net force formula in a chosen inertial frame uses the momentum-change definition of force. Integrating F = dp/dt over an interval and dividing by its duration gives the average; for constant force it is also the instantaneous value.</p>
+<pre><code>F_average = Δp/Δt
+Unit: (kg·m/s)/s = kg·m/s² = N</code></pre>
+<p>The energy conversion is a unit identity. One watt is one joule per second, kilo means 1000, and one hour is 3600 seconds.</p>
+<pre><code>1 kWh = (1000 J/s)(3600 s) = 3.6 × 10⁶ J
+1 mg = 10⁻³ g = 10⁻⁶ kg</code></pre>
+<p>Dimensions provide checks: vΔx/c² is a time, γmv has momentum units, and mc² has energy units. No value of γ, β, or a length/time ratio carries units.</p>
+<h3>Where each notes equation is justified</h3>
+<ul>
+<li><strong>Relative-velocity addition and reversal:</strong> Section 2, within the ordinary-speed model.</li>
+<li><strong>c and β:</strong> Section 1 identifies the light-speed postulate, the SI value, and the definition.</li>
+<li><strong>γ, mirror spacing, the light-clock triangle, and time dilation:</strong> Section 3; a second time proof is in Section 5.</li>
+<li><strong>Δt′ = γ(Δt − vΔx/c²) and simultaneity:</strong> Sections 4–5.</li>
+<li><strong>Muon mean lifetime, mean distance, and contracted altitude:</strong> Section 7, using Sections 3 and 6.</li>
+<li><strong>Length contraction, proper length, and speed from a length ratio:</strong> Section 6.</li>
+<li><strong>Traveller time summed over cruise legs:</strong> Section 8.</li>
+<li><strong>Relativistic velocity addition and the unchanged light speed:</strong> Section 9.</li>
+<li><strong>p = γmv and p/(mc) = γβ:</strong> advanced Section 10.</li>
+<li><strong>E₀, E, K, mass–energy changes, and the massive-particle speed limit:</strong> advanced Section 11.</li>
+<li><strong>Average force and unit conversions:</strong> this section identifies their definitions and derivations.</li>
+</ul>
+<h3>Primary references</h3>
+<p>The derivations above are independently written. These references document the underlying theories and the advanced mechanics method; following them is optional and requires internet access.</p>
+<ul>
+<li><a href="https://www.fourmilab.ch/etexts/einstein/specrel/www/">Einstein, On the Electrodynamics of Moving Bodies (1905), English translation</a>: original treatment of inertial coordinates, clocks, and relativistic kinematics.</li>
+<li><a href="https://galileoandeinstein.phys.virginia.edu/Elec_Mag/2022_Lectures/EM_72_Particle_in_Field.html">University of Virginia, Dynamics of a Relativistic Particle</a>: advanced action and Lagrangian route to momentum and energy.</li>
+<li><a href="https://physics.nist.gov/cuu/Constants/Value/c.html">NIST, speed of light in vacuum</a>: the exact SI value of c.</li>
+</ul>
+<p><a href="relativity-notes.html">Return to Special Relativity Notes</a>.</p>
+</section>
+<p><a href="relativity-notes.html">Return to Special Relativity Notes →</a></p>
+</main>
+<footer>This optional page supplements the course notes and works offline.</footer>
+<script>document.getElementById('print').addEventListener('click',()=>window.print());</script>
+</body>
+</html>

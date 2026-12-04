@@ -2,7 +2,9 @@
 """Build the Chapter 8 study notes and printable Quick Review."""
 from bc_relativity_inventory import LIGHT_CLOCK, RIVER, VAN
 from bc_study_pages import Chapter, build_study_pages
-from relativity_figures import ROOT, build_figures, embed_figures
+from relativity_figures import FIGURES as CONCEPT_FIGURES, ROOT, build_figures, embed_figures
+from relativity_example_figures import EXAMPLE_FIGURES, build_example_figures
+from build_relativity_proofs import build_proofs, resolve_links
 
 REFERENCES = [
     ('260–263', 265), ('262–265, 273', 269), ('265–267', 270),
@@ -48,6 +50,8 @@ CHAPTER = Chapter(
 
 if __name__ == '__main__':
     build_figures()
+    build_example_figures()
+    build_proofs()
     build_study_pages(CHAPTER)
     notes = ROOT / 'relativity-notes.html'
-    notes.write_text(embed_figures(notes.read_text()))
+    notes.write_text(resolve_links(embed_figures(notes.read_text(), CONCEPT_FIGURES + EXAMPLE_FIGURES)))

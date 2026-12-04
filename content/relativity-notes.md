@@ -11,12 +11,16 @@ A **reference frame** gives positions and times using coordinates and clocks. Th
 v(A relative to C) = v(A relative to B) + v(B relative to C)
 v(A relative to B) = −v(B relative to A)
 ```
+Further reading: [Proof of ordinary relative-velocity rules](relativity-equation-proofs.html#ordinary-velocity).
+
 An **inertial frame** is one in which a free object moves at constant velocity. A vehicle cruising straight at steady speed is a useful approximation. A ball tossed straight up in the vehicle also moves forward in the road frame, where its path is a parabola.
 
 RELATIVITY_FIGURE_FRAMES
 
 ### Example · A boat in a current
 Take downstream as positive. A boat moves 10 km/h downstream relative to the water. The water moves 5.0 km/h downstream relative to Earth. Find the boat’s Earth-frame velocity and the riverbank’s velocity relative to the boat.
+
+RELATIVITY_FIGURE_EXAMPLE_BOAT
 
 **Worked answer**
 
@@ -29,13 +33,30 @@ Add the two velocities to get **+15 km/h** for the boat relative to Earth. Rever
 ```
 c = 299 792 458 m/s ≈ 3.00 × 10⁸ m/s
 ```
+Further reading: [Which statements are postulates or definitions?](relativity-equation-proofs.html#start)
+
 A wave’s frequency can depend on the observer’s motion. The vacuum speed c stays the same. Light also travels more slowly through materials such as water or glass.
 
 ### The interferometer test
-Michelson and Morley’s 1887 experiment split light from a laboratory lamp into perpendicular round trips. Rotating the apparatus tested whether their relative travel times changed with orientation. The measured fringe shift was far smaller than the stationary-ether model predicted. The textbook’s star diagram illustrates an idea about motion and light speed. The historical setup is described in the original paper linked at the end of these notes.
+**What were they trying to find out?** In 1887, Michelson and Morley tested whether Earth’s motion through space affected light’s travel time in different directions. Many physicists then thought light travelled through an invisible medium called the **ether**, just as sound travels through air. In the stationary-ether model they tested, Earth moved through this medium, so turning a light experiment could change its results.
+
+**Follow the light in the diagram:**
+
+1. Light from one lamp reaches a **beam splitter**: a partly reflecting glass plate that sends some light straight ahead and reflects some sideways.
+2. The two beams travel along paths at **90° to each other**. Each beam goes to a mirror and comes back to the splitter. These paths are called the two **arms** of the interferometer.
+3. Parts of the returning beams overlap on their way to the viewing telescope. Their light waves reinforce one another in some places and cancel in others, producing **bright and dark bands**, called **interference fringes**.
+4. If the difference between the two round-trip travel times changes, the waves line up differently and the bands move. This makes a very small change in travel time detectable.
+
+**Why turn the apparatus?** Turning the whole instrument changes the directions of both arms relative to Earth’s motion. The stationary-ether model predicted that this would change the difference between the two travel times and produce a measurable movement of the bands, called a **fringe shift**.
+
+**What happened?** The measured shift was far smaller than that model predicted. The experiment therefore did not support the stationary-ether model. Its result is consistent with the same vacuum light speed c for inertial observers.
+
+RELATIVITY_FIGURE_INTERFEROMETER
 
 ### Example · A headlight in vacuum
 A spaceship moves at 0.50c and shines light forward. What speed does the pilot measure for the beam? What speed does an inertial observer outside measure?
+
+RELATIVITY_FIGURE_EXAMPLE_HEADLIGHT
 
 **Worked answer**
 
@@ -52,10 +73,14 @@ Two events that are simultaneous at different positions in one frame can occur a
 ```
 For events simultaneous in the unprimed frame, Δt = 0. The second term can still give Δt′ ≠ 0 when the locations differ along the motion.
 
+Further reading: [Proof of the time transformation and simultaneity result](relativity-equation-proofs.html#simultaneity).
+
 RELATIVITY_FIGURE_SIMULTANEITY
 
 ### Example · Two flashes beside a passing train
 Two platform lamps flash simultaneously in the platform frame. Lamp B is farther forward along the train’s direction than lamp A. Which emission occurs first in the train frame?
+
+RELATIVITY_FIGURE_EXAMPLE_FLASHES
 
 **Worked answer**
 
@@ -69,16 +94,18 @@ Define β = v/c. The **Lorentz factor γ** is 1 at rest and grows as speed appro
 ```
 Imagine a clock with two mirrors separated by height h, perpendicular to the ship’s motion. A tick starts when light leaves the bottom mirror and ends when it returns to the same mirror. In the ship, each leg is vertical. In the outside frame, the mirrors move sideways during each leg, giving a diagonal path. Both frames use c.
 ```
-h = cΔτ/2
-(cΔt/2)² = h² + (vΔt/2)²
-Δt = Δτ/√(1 − β²) = γΔτ
+Δt = γΔτ
 ```
 Here Δτ is the **proper time** measured by one clock present at both events. The textbook writes it as t₀.
+
+Further reading: [Light-clock proof of γ and time dilation](relativity-equation-proofs.html#light-clock).
 
 RELATIVITY_FIGURE_LIGHT_CLOCK
 
 ### Example · Work with β directly
 Find γ for v = 0.80c. If one light-clock tick lasts 3.0 ns in the ship, how long does it take in the outside frame?
+
+RELATIVITY_FIGURE_EXAMPLE_LIGHT_TICK
 
 **Worked answer**
 ```
@@ -93,10 +120,14 @@ A clock travelling with an object can measure the proper interval between two ti
 
 For two inertial observers in uniform relative motion, either one can describe the other’s moving clock as slow. Each comparison uses its own frame’s simultaneous times.
 
+Further reading: [Proof of the proper-time relation and its conditions](relativity-equation-proofs.html#simultaneity).
+
 RELATIVITY_FIGURE_TIME_DILATION
 
 ### Sample 8.1.1 · One hour aboard
 A clock moving at 0.500c records one hour between two ticks. Find the outside interval and the difference between them.
+
+RELATIVITY_FIGURE_EXAMPLE_ONE_HOUR
 
 **Worked answer**
 
@@ -106,8 +137,14 @@ A clock moving at 0.500c records one hour between two ticks. Find the outside in
 ### One decay, two descriptions
 A muon is an unstable particle. An average lifetime describes a population. Individual muons can decay earlier or later. In the Earth frame, time dilation increases the mean lifetime of fast-moving muons. In a frame moving with a particular muon, the atmosphere is length-contracted along the motion. The two descriptions agree about whether that muon reaches the ground.
 
+RELATIVITY_FIGURE_MUON_FRAMES
+
+Further reading: [Derive the mean lifetime and distance equations](relativity-equation-proofs.html#muons).
+
 ### Example · A muon moving at 0.998c
 Use the textbook’s illustrative proper mean lifetime of 2.0 μs. Find the Earth-frame mean lifetime and mean distance at 0.998c. How far away is the ground in the muon frame when the Earth-frame altitude is 7.0 km?
+
+RELATIVITY_FIGURE_EXAMPLE_MUON
 
 **Worked answer**
 ```
@@ -125,12 +162,16 @@ The **proper length L₀** is the length measured in the object’s rest frame. 
 L = L₀/γ = L₀√(1 − β²)
 β = √(1 − (L/L₀)²)
 ```
+Further reading: [Proof of length contraction and its rearrangements](relativity-equation-proofs.html#length).
+
 Only the component parallel to the motion contracts. A photograph also depends on when light from different parts arrives at the camera. Use simultaneous positions for the length calculation.
 
 RELATIVITY_FIGURE_LENGTH
 
 ### Sample 8.1.2 · The moving metre stick
 A metre stick passes you lengthwise at 0.995c. What length do you measure?
+
+RELATIVITY_FIGURE_EXAMPLE_METRE_STICK
 
 **Worked answer**
 
@@ -142,8 +183,14 @@ In a round trip the traveller changes direction and switches between inertial cr
 
 For a simplified trip with a brief turnaround, calculate the traveller’s proper time on each cruise leg using its Earth-frame duration divided by γ. Add the proper times. If the speed has the same magnitude on both legs, one γ applies to their combined cruise time.
 
+RELATIVITY_FIGURE_ROUND_TRIP_CLOCKS
+
+Further reading: [Proof of the round-trip time calculation](relativity-equation-proofs.html#round-trips).
+
 ### Example · An out-and-back journey
 Earth measures 10.0 years for an out-and-back trip at a cruising speed of 0.80c. Ignore the time spent turning around. How much does the traveller age?
+
+RELATIVITY_FIGURE_EXAMPLE_ROUND_TRIP
 
 **Worked answer**
 
@@ -155,10 +202,14 @@ For a ship moving at v relative to Earth and an object launched at u′ relative
 ```
 u = (u′ + v)/(1 + u′v/c²)
 ```
+Further reading: [Proof of relativistic velocity addition](relativity-equation-proofs.html#velocity-addition).
+
 Use a negative u′ for a launch in the opposite direction. At low speeds the denominator is close to 1. For a forward light pulse, u′ = c gives u = c. This rule is needed for the last Extra Practice question.
 
 ### Example · A probe launched forward
 A ship moves at 0.70c relative to Earth and launches a probe forward at 0.50c relative to itself. Find the probe speed in the Earth frame.
+
+RELATIVITY_FIGURE_EXAMPLE_PROBE
 
 **Worked answer**
 
@@ -172,10 +223,14 @@ p = γmv
 p/(mc) = γβ
 Average net force = Δp/Δt in the chosen frame
 ```
+Further reading: [Momentum proof (advanced)](relativity-equation-proofs.html#momentum) and [average-force definition](relativity-equation-proofs.html#units).
+
 At low speed, γ ≈ 1 and p ≈ mv. As v approaches c from below, γ grows without bound. A massive particle cannot reach c with finite energy.
 
 ### Example · Compare two momentum models
 Find p in units of mc for a particle moving at 0.87c. Compare the Newtonian and relativistic results.
+
+RELATIVITY_FIGURE_EXAMPLE_MOMENTUM
 
 **Worked answer**
 
@@ -189,10 +244,14 @@ E₀ = mc²           E = γmc²
 K = E − E₀ = (γ − 1)mc²
 1 kWh = 3.6 × 10⁶ J
 ```
+Further reading: [Energy proofs (advanced)](relativity-equation-proofs.html#energy) and [unit conversions](relativity-equation-proofs.html#units).
+
 When a system loses rest mass, the associated energy difference is ΔE = Δmc². For example, a reaction can release energy as radiation and kinetic energy while conserving total energy.
 
 ### Example · Mass equivalent and electricity
 If 1.00 mg of mass could be fully converted into usable energy, how many joules and kilowatt-hours would it provide?
+
+RELATIVITY_FIGURE_EXAMPLE_MASS_ENERGY
 
 **Worked answer**
 ```
@@ -209,10 +268,14 @@ This is an energy equivalent under the stated complete-conversion assumption.
 3. Compute β and γ. Check that a massive object has |β| < 1.
 4. Compare directions and units. Moving-clock coordinate time is larger than proper time, and longitudinal moving length is smaller than proper length.
 
+Further reading: [Guide to all equation proofs](relativity-equation-proofs.html#units).
+
 Special relativity describes clocks and motion in flat spacetime, including accelerated paths. General relativity accounts for gravity through curved spacetime. A clock comparison in a gravitational field can depend on the paths or heights of the clocks.
 
 ### Example · Identify the frame before calculating
 A 60 m ship passes Earth at 0.80c. The 60 m length comes from an Earth-frame measurement. During a separate clock test the ship records 12 s between two ticks. Find the proper length and the Earth-frame interval.
+
+RELATIVITY_FIGURE_EXAMPLE_MEASUREMENTS
 
 **Worked answer**
 
