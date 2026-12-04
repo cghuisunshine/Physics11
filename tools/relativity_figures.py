@@ -340,7 +340,7 @@ def embed_figures(page, figures=FIGURES):
                   f'<div class="relativity-figure-scroll" tabindex="0" role="region" '
                   f'aria-label="{escape(name.replace("-", " "))} diagram; scroll horizontally on narrow screens">'
                   f'<img src="data:image/svg+xml;base64,{data}" alt="{escape(alt, quote=True)}" loading="lazy">'
-                  '</div><figcaption><span class="relativity-scroll-hint">Scroll sideways to see the full diagram; keyboard users can focus it and use the arrow keys. </span>AI-authored instructional diagram. '
+                  '</div><figcaption><span class="relativity-scroll-hint">Scroll sideways to see the full diagram; keyboard users can focus it and use the arrow keys. </span>'
                   f'{escape(caption)}</figcaption></figure>')
         page = page.replace(token, figure)
         # The shared builder indexes manuscript text before embedding figures.
