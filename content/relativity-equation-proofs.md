@@ -62,6 +62,8 @@ The relativity principle requires ideal clocks comoving with the light clock to 
 [Return to notes · Light clock](relativity-notes.html#topic-4) · [Time dilation](relativity-notes.html#topic-5).
 
 ## 4 Derive the Lorentz coordinate transformation
+Another version of the proof: [Lorentz transformation, step by step](lorentz-transform-proof.html), using light rays in both directions and additional diagrams.
+
 Homogeneous space and time imply a linear transformation between inertial coordinates. Because the moving origin obeys x = vt, the spatial equation has the form x′ = a(x − vt), with a depending on v. Reciprocity and the symmetry of reversing the motion give the inverse spatial equation x = a(x′ + vt′), with the same factor a.
 
 Consider a light pulse travelling along +x from the shared origin. The light-speed postulate gives x = ct and x′ = ct′. Substituting these into the forward and inverse spatial equations determines a without assuming the answer.
