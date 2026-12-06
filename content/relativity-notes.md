@@ -53,6 +53,8 @@ A wave’s frequency can depend on the observer’s motion. The vacuum speed c s
 
 RELATIVITY_FIGURE_INTERFEROMETER
 
+Further reading: [Michelson–Morley experiment: diagrams and interactive explanation (optional)](michelson-morley-experiment.html).
+
 ### Example · A headlight in vacuum
 A spaceship moves at 0.50c and shines light forward. What speed does the pilot measure for the beam? What speed does an inertial observer outside measure?
 
