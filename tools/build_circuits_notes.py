@@ -236,6 +236,12 @@ def build(slug, pages_by_topic, figures, *, optional=False):
                     .replace('Try “parallel”', 'Try “shunt”')
                     .replace('href="content.html#electricity">All Electricity notes',
                              'href="circuits-notes.html#topic-4">Return to Circuits Notes'))
+    else:
+        template = template.replace(
+            '<button class="print-button"',
+            '<a class="source-link" href="halliday-circuits-questions.html">Circuits textbook problems</a>'
+            '<a class="source-link" href="physics-practice.html">Practice Studio</a>'
+            '<button class="print-button"', 1)
     hero = (f'<svg class="hero-art" viewBox="0 0 260 210" aria-hidden="true">'
             f'{wire("M42 71H105 M169 71H223V153H137 M125 153H42V71")}'
             f'{resistor(105, 71)}{cell(125, 153)}{label(137, 42, "R")}</svg>')
@@ -300,6 +306,7 @@ def build(slug, pages_by_topic, figures, *, optional=False):
     navigation = (
         '<a href="circuits-notes.html#topic-4">Return to circuit instruments</a>'
         if optional else
+        '<a href="halliday-circuits-questions.html">Circuits textbook problems</a> · '
         '<a href="tutorials/unit-07-electricity.html">Unit 7 · Electricity</a> · '
         '<a href="content.html#electricity">All Electricity notes</a>'
     )

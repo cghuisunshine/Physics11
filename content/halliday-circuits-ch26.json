@@ -1,0 +1,92 @@
+{
+  "question_count": 11,
+  "groups": [
+    {
+      "id": "ch-26-charge",
+      "topic": "charge",
+      "kind": "Textbook problem",
+      "title": "Voltage, current and charge",
+      "questions": [
+        {
+          "id": "q-26-1",
+          "label": "Halliday 26.1",
+          "answer_html": "<p>Use Q = IΔt = (5.0 A)(240 s) = <strong>1.2 × 10³ C</strong>. Each electron carries charge of magnitude 1.602 × 10⁻¹⁹ C, so N = Q/e = <strong>7.5 × 10²¹ electrons</strong>.</p>"
+        },
+        {
+          "id": "q-26-42",
+          "label": "Halliday 26.42",
+          "answer_html": "<p>Conventional current leaves the top positive terminal and passes down through the strip. (a) An electron drifts <strong>upward</strong>. Its potential increases by 12 V, while its potential energy decreases because q = −e. (b) The field does W = −qΔV = (1.602 × 10⁻¹⁹ C)(12 V) ≈ <strong>1.9 × 10⁻¹⁸ J (12 eV)</strong> of work. (c) In steady drift the same <strong>1.9 × 10⁻¹⁸ J</strong> goes to thermal energy on average.</p>"
+        },
+        {
+          "id": "q-26-44",
+          "label": "Halliday 26.44",
+          "answer_html": "<p>The current is I = P/V = 7.0 W/9.0 V. The elapsed time is 5.0 h = 18,000 s. Q = IΔt = <strong>1.4 × 10⁴ C</strong>.</p>"
+        }
+      ]
+    },
+    {
+      "id": "ch-26-resistance",
+      "topic": "resistance",
+      "kind": "Textbook problem",
+      "title": "Resistance and resistivity",
+      "questions": [
+        {
+          "id": "q-26-19",
+          "label": "Halliday 26.19",
+          "answer_html": "<p>The radius is 5.0 × 10⁻⁴ m, so A = πr² ≈ 7.85 × 10⁻⁷ m². From R = ρL/A, ρ = RA/L = (0.050 Ω)(7.85 × 10⁻⁷ m²)/(2.0 m) ≈ <strong>2.0 × 10⁻⁸ Ω·m</strong>.</p>"
+        },
+        {
+          "id": "q-26-20",
+          "label": "Halliday 26.20",
+          "answer_html": "<p>Halving the diameter quarters the cross-sectional area. Since R = ρL/A, the ratio R_new/R = (1/2)/(1/4) = 2. The second wire has resistance <strong>2R</strong>.</p>"
+        },
+        {
+          "id": "q-26-25",
+          "label": "Halliday 26.25",
+          "answer_html": "<p>Drawing the same wire conserves mass. With unchanged density, volume AL also stays fixed. Tripling L therefore divides A by 3. Resistance scales by 3/(1/3) = 9, so R_new = 9(6.0 Ω) = <strong>54 Ω</strong>.</p>"
+        }
+      ]
+    },
+    {
+      "id": "ch-26-parallel",
+      "topic": "parallel",
+      "kind": "Textbook problem",
+      "title": "Parallel and combination circuits",
+      "questions": [
+        {
+          "id": "q-26-31",
+          "label": "Halliday 26.31",
+          "answer_html": "<p>Identical parallel branches split the total current equally. (a) I_strand = 0.750 A/125 = <strong>6.00 mA</strong>. (b) V = (6.00 mA)(2.65 μΩ) = <strong>15.9 nV</strong>. (c) R_eq = V/I_total = (2.65 μΩ)/125 = <strong>21.2 nΩ</strong>.</p>"
+        }
+      ]
+    },
+    {
+      "id": "ch-26-power",
+      "topic": "power",
+      "kind": "Textbook problem",
+      "title": "Electric power and energy",
+      "questions": [
+        {
+          "id": "q-26-38",
+          "label": "Halliday 26.38",
+          "answer_html": "<p>The graph slope is power. The final plotted point is at 5.0 s (one division beyond the 4.0 s marker) and 2.50 mJ. Thus P = ΔE/Δt = 5.0 × 10⁻⁴ W. For the resistor, V = √(PR) = √[(5.0 × 10⁻⁴ W)(20 Ω)] = <strong>0.10 V</strong>.</p>"
+        },
+        {
+          "id": "q-26-40",
+          "label": "Halliday 26.40",
+          "answer_html": "<p>Use P = I²R and divide by I². R = (100 W)/(3.00 A)² ≈ <strong>11.1 Ω</strong>.</p>"
+        },
+        {
+          "id": "q-26-43",
+          "label": "Halliday 26.43",
+          "answer_html": "<p>For the same resistance, P = V²/R. Halving the voltage quarters the power, giving <strong>0.135 W</strong>. Equivalently, R = (3.00 V)²/(0.540 W) ≈ 16.67 Ω and P = (1.50 V)²/R.</p>"
+        },
+        {
+          "id": "q-26-45",
+          "label": "Halliday 26.45",
+          "answer_html": "<p>(a) I = P/V = <strong>10.9 A</strong>. (b) R = V²/P = <strong>10.6 Ω</strong>. (c) E = PΔt = (1250 W)(3600 s) = <strong>4.5 × 10⁶ J</strong>, or 1.25 kW·h before rounding.</p>"
+        }
+      ]
+    }
+  ]
+}

@@ -63,16 +63,17 @@ function review(verdict='correct',confidence='high'){return {verdict,confidence,
 (async()=>{
   const p=page();await pause();assert.deepEqual(p.errors,[]);assert.equal(p.$('login-overlay').hidden,false);
   const bank=JSON.parse(p.$('question-bank').textContent),P=p.w.Practice;
-  assert.equal(bank.length,824);assert.equal(new Set(bank.map(q=>q.id)).size,824);
+  assert.equal(bank.length,849);assert.equal(new Set(bank.map(q=>q.id)).size,849);
   const kinematics=bank.filter(q=>q.chapter==='bc-ch2'),forces=bank.filter(q=>q.chapter==='bc-ch3'),newtons=bank.filter(q=>q.chapter==='bc-ch4'),energy=bank.filter(q=>q.chapter==='bc-ch5');
   assert.equal(kinematics.length,101);assert.equal(forces.length,79);assert.equal(newtons.length,121);assert.equal(energy.length,144);assert.equal(bank.filter(q=>q.chapter==='bc-ch6').length,97);assert.equal(bank.filter(q=>q.chapter==='bc-ch7').length,173);assert.equal(bank.filter(q=>q.chapter==='bc-ch8').length,39);assert.equal(bank.filter(q=>q.chapter==='bc-ch9').length,70);
+  assert.equal(bank.filter(q=>q.chapter==='halliday-ch26').length,11);assert.equal(bank.filter(q=>q.chapter==='halliday-ch27').length,14);
   assert.equal(p.d.querySelectorAll('script[src]').length,0,'No external assets on startup');
   assert.ok(bank.every(q=>q.solution&&q.html.includes('data:image/')));
   assert.ok(bank.some(q=>q.solution.includes('<svg')),'Worked-answer graphs retained');
   assert.ok(topicInputs(p).some(o=>o.parentElement.textContent==='Ch 3 · 3.2 Friction'));
   assert.ok(topicInputs(p).some(o=>o.parentElement.textContent==="Ch 4 · 4.2 Newton's second law"));
   assert.ok(topicInputs(p).some(o=>o.parentElement.textContent==='Ch 5 · 5.4 Thermal energy and efficiency'));
-  assert.equal(p.$('topic-list').querySelectorAll('.topic-group').length,8,'All-chapter topics are grouped by chapter');
+  assert.equal(p.$('topic-list').querySelectorAll('.topic-group').length,10,'All-chapter topics are grouped by chapter');
   login(p,'Ada');change(p,'practice-chapter','bc-ch2');change(p,'mode','chapter');await pause();
   assert.equal(p.$('chapter-grid').children.length,101);assert.equal(p.$('chapter-question').options.length,102);
   assert.ok(p.$('solution').hidden);assert.equal(p.$('solution').open,false);assert.equal(p.$('solution-body').childElementCount,0);
@@ -180,7 +181,7 @@ function review(verdict='correct',confidence='high'){return {verdict,confidence,
   }
   change(scoped,'practice-chapter','bc-ch3');change(scoped,'topic','Ch 3 · 3.2');change(scoped,'practice-chapter','bc-ch4');
   assert.deepEqual(checkedTopics(scoped),[...new Set(newtons.map(q=>q.topic))],'Switching chapters selects the new chapter when no previous section matches');
-  change(scoped,'practice-chapter','');assert.equal(scoped.$('topic-list').querySelectorAll('.topic-group').length,8);
+  change(scoped,'practice-chapter','');assert.equal(scoped.$('topic-list').querySelectorAll('.topic-group').length,10);
   change(scoped,'topic','Ch 4 · 4.4');change(scoped,'mode','chapter');
   assert.equal(scoped.$('practice-chapter').value,'bc-ch4','Chapter mode preserves a selected section from All chapters');
   assert.deepEqual(checkedTopics(scoped),['Ch 4 · 4.4']);
@@ -211,7 +212,7 @@ function review(verdict='correct',confidence='high'){return {verdict,confidence,
   assert.equal(wholeForces.indeterminate,true,'Partially selected chapters have a mixed checkbox state');
   wholeForces.click();assert.equal(wholeForces.checked,true);assert.equal(scoped.$('chapter-grid').children.length,79);
   wholeForces.click();assert.equal(scoped.$('source').hidden,true);
-  scoped.$('topic-all').click();assert.equal(scoped.$('chapter-grid').children.length,824);change(scoped,'mode','random');change(scoped,'mode','chapter');assert.equal(scoped.$('chapter-grid').children.length,824,'Changing modes preserves All chapters and all selected topics');
+  scoped.$('topic-all').click();assert.equal(scoped.$('chapter-grid').children.length,849);change(scoped,'mode','random');change(scoped,'mode','chapter');assert.equal(scoped.$('chapter-grid').children.length,849,'Changing modes preserves All chapters and all selected topics');
   change(scoped,'practice-chapter','bc-ch3');chooseTopics(scoped,['Ch 3 · 3.1','Ch 3 · 3.3']);
   assert.deepEqual([...scoped.$('chapter-question').options].slice(1).map(o=>o.value),forces.filter(q=>q.topic!=='Ch 3 · 3.2'&&['Ch 3 · 3.1','Ch 3 · 3.3'].includes(q.topic)).map(q=>q.id),'Multiple sections form a union within a chapter');
   scoped.$('topic-picker').open=true;scoped.$('topic-clear').click();assert.equal(scoped.$('topic-picker').open,true,'Changing topics keeps the picker open');
@@ -342,5 +343,5 @@ function review(verdict='correct',confidence='high'){return {verdict,confidence,
   await require('./test_physics_preferences.cjs')({page,html,bank,login,change,chooseTopics,checkedTopics,history,storageOf,until,pause,fakeFirebase});
   await require('./test_physics_follow_up.cjs')({page,html,bank,login,change,response,history,storageOf,until,pause,fakeFirebase});
   for(const instance of [p,restored,shared,forcesShared,newtonsShared,f,host,follower,invalidFollower,ink,inkReload,auto,autoReload,timed,m]){assert.deepEqual(instance.errors,[]);instance.w.close();}
-  console.log('Passed: multiple topic and whole-chapter selection across all modes, 824 question/answer pairs including 70 Nuclear Fission and Fusion entries, graphs, navigation, student storage, future chapters, handwriting tools/backups, automatic model-answer verification, typed/handwritten submissions, correct/incorrect/partial verdicts, immutable submissions, uncertain/offline/error fallback, retries, cancellation/navigation/student isolation, timeout, read-only monitor, and offline startup.');
+  console.log('Passed: multiple topic and whole-chapter selection across all modes, 849 question/answer pairs including 70 Nuclear Fission and Fusion entries, graphs, navigation, student storage, future chapters, handwriting tools/backups, automatic model-answer verification, typed/handwritten submissions, correct/incorrect/partial verdicts, immutable submissions, uncertain/offline/error fallback, retries, cancellation/navigation/student isolation, timeout, read-only monitor, and offline startup.');
 })().catch(error=>{console.error(error);process.exit(1);});

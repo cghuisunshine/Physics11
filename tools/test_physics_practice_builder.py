@@ -20,8 +20,8 @@ class PracticeBuilderTests(unittest.TestCase):
     def test_source_fidelity(self):
         bank = load_bank(ROOT/'content/physics-practice-chapters.json')
         registry = json.loads((ROOT/'content/physics-practice-chapters.json').read_text())
-        self.assertEqual(len(bank), 824)
-        self.assertEqual(len({q['id'] for q in bank}), 824)
+        self.assertEqual(len(bank), 849)
+        self.assertEqual(len({q['id'] for q in bank}), 849)
         self.assertEqual(next(q['topicTitle'] for q in bank if q['topic'] == 'Ch 3 · 3.3'), "3.3 Hooke's law")
         by_id = {q['id']: q for q in bank}
         for chapter in registry['chapters']:
@@ -44,7 +44,20 @@ class PracticeBuilderTests(unittest.TestCase):
                     for cls in ['shared', 'context']:
                         if group.get(cls):
                             self.assertIsNotNone(tree.root.find(cls=cls))
-            self.assertTrue(any('<svg' in q['solution'] for q in questions))
+            if chapter['id'].startswith('bc-'):
+                self.assertTrue(any('<svg' in q['solution'] for q in questions))
+
+    def test_halliday_circuits_reference_context(self):
+        bank = load_bank(ROOT/'content/physics-practice-chapters.json')
+        circuits = {q['sourceId']: q for q in bank if q['chapter'].startswith('halliday-')}
+        self.assertEqual(len(circuits), 25)
+        self.assertEqual(sum(q['chapterNumber'] == 26 for q in circuits.values()), 11)
+        self.assertEqual(sum(q['chapterNumber'] == 27 for q in circuits.values()), 14)
+        for q in circuits.values():
+            self.assertEqual(q['kind'], 'textbook')
+            self.assertEqual(q['url'], 'halliday-circuits-questions.html#' + q['sourceId'])
+        self.assertIn('15.9 nV', circuits['q-26-31']['solution'])
+        self.assertEqual(circuits['q-27-49']['html'].count('<img'), 2)
 
     def test_energy_reference_context(self):
         bank = load_bank(ROOT/'content/physics-practice-chapters.json')

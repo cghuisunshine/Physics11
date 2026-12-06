@@ -55,6 +55,20 @@
       "title": "Nuclear Fission and Fusion",
       "html": "bc-nuclear-questions.html",
       "inventory": "content/bc-nuclear-questions.json"
+    },
+    {
+      "id": "halliday-ch26",
+      "number": 26,
+      "title": "Current and Resistance (Halliday)",
+      "html": "halliday-circuits-questions.html",
+      "inventory": "content/halliday-circuits-ch26.json"
+    },
+    {
+      "id": "halliday-ch27",
+      "number": 27,
+      "title": "Circuits (Halliday)",
+      "html": "halliday-circuits-questions.html",
+      "inventory": "content/halliday-circuits-ch27.json"
     }
   ]
 }

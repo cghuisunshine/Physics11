@@ -1,0 +1,123 @@
+{
+  "question_count": 14,
+  "groups": [
+    {
+      "id": "ch-27-kirchhoff",
+      "topic": "kirchhoff",
+      "kind": "Textbook problem",
+      "title": "Kirchhoff’s junction and loop rules",
+      "questions": [
+        {
+          "id": "q-27-1",
+          "label": "Halliday 27.1",
+          "answer_html": "<p>Counterclockwise traversal gains 12 V in bottom battery 1 and drops 6.0 V in left battery 2. The loop rule gives I = (12 − 6.0) V/(4.0 + 8.0) Ω = <strong>0.50 A counterclockwise</strong>. The resistor powers I²R are <strong>1.0 W</strong> and <strong>2.0 W</strong>. Battery 1 <strong>supplies 6.0 W</strong> because current leaves its positive terminal. Battery 2 <strong>absorbs 3.0 W</strong> because current enters its positive terminal. Check: 6.0 W supplied equals 3.0 W absorbed plus 3.0 W dissipated.</p>"
+        },
+        {
+          "id": "q-27-30",
+          "label": "Halliday 27.30",
+          "answer_html": "<p>Let V be the top junction potential with the bottom wire at 0 V. The junction rule gives (10.0 − V)/4.00 + (5.00 − V)/4.00 = V/4.00, with voltages in V and currents in A. Thus 15.0 = 3V and V = 5.00 V. (a) The two ends of R₂ are at the same potential, so <strong>I₂ = 0 A</strong>. (b) I₃ = 5.00 V/4.00 Ω = <strong>1.25 A downward</strong>.</p>"
+        }
+      ]
+    },
+    {
+      "id": "ch-27-battery",
+      "topic": "battery",
+      "kind": "Textbook problem",
+      "title": "EMF and terminal voltage",
+      "questions": [
+        {
+          "id": "q-27-3",
+          "label": "Halliday 27.3",
+          "answer_html": "<p>Charging sends current into the positive terminal. (a) V_terminal = ε + Ir = 12 + (50)(0.040) = <strong>14 V</strong>. (b) Internal heating I²r = <strong>100 W</strong>. (c) Chemical storage εI = <strong>600 W</strong>. The incoming 700 W splits between these rates. On discharge, current leaves the positive terminal. (d) V_terminal = ε − Ir = <strong>10 V</strong>. (e) Heating still depends on I² and is <strong>100 W</strong>.</p>"
+        },
+        {
+          "id": "q-27-7",
+          "label": "Halliday 27.7",
+          "answer_html": "<p>I = ε/(R + r) = 2.0 V/(6.0 Ω) = 1/3 A and Δt = 120 s. (a) Chemical energy converted is εIΔt = <strong>80 J</strong>. (b) Wire heating I²RΔt ≈ <strong>67 J</strong>. (c) Internal heating I²rΔt ≈ <strong>13 J</strong>. Their sum is 80 J.</p>"
+        }
+      ]
+    },
+    {
+      "id": "ch-27-power",
+      "topic": "power",
+      "kind": "Textbook problem",
+      "title": "Electric power and energy",
+      "questions": [
+        {
+          "id": "q-27-8",
+          "label": "Halliday 27.8",
+          "answer_html": "<p>The battery supplies a total energy of VQ = (12.0 V)(120 A·h) = 1440 W·h. At 100 W, Δt = E/P = <strong>14.4 h</strong>. This uses the stated constant-voltage model.</p>"
+        }
+      ]
+    },
+    {
+      "id": "ch-27-series",
+      "topic": "series",
+      "kind": "Textbook problem",
+      "title": "Series circuits",
+      "questions": [
+        {
+          "id": "q-27-15",
+          "label": "Halliday 27.15",
+          "answer_html": "<p>With the same source voltage, (5.0 A)R = (4.0 A)(R + 2.0 Ω). Subtract (4.0 A)R to obtain (1.0 A)R = 8.0 V, hence <strong>R = 8.0 Ω</strong>. R is the original effective loop resistance in the stated model.</p>"
+        },
+        {
+          "id": "q-27-20",
+          "label": "Halliday 27.20",
+          "answer_html": "<p>The series sum is 16.0 Ω. The parallel expression R₁R₂/(R₁+R₂) gives a product of 48 Ω². Taking x as a resistance in ohms gives x² − 16x + 48 = (x − 4)(x − 12) = 0. The smaller is <strong>4.0 Ω</strong> and the larger is <strong>12 Ω</strong>.</p>"
+        }
+      ]
+    },
+    {
+      "id": "ch-27-parallel",
+      "topic": "parallel",
+      "kind": "Textbook problem",
+      "title": "Parallel and combination circuits",
+      "questions": [
+        {
+          "id": "q-27-19",
+          "label": "Halliday 27.19",
+          "answer_html": "<p>The required equivalent resistance is less than 12.0 Ω, so use <strong>parallel</strong>. Solve 1/R = 1/(3.00 Ω) − 1/(12.0 Ω) = 1/(4.00 Ω). The second resistor is <strong>4.00 Ω</strong>.</p>"
+        },
+        {
+          "id": "q-27-21",
+          "label": "Halliday 27.21",
+          "answer_html": "<p>Four equal parallel resistances give R_eq = 18.0 Ω/4 = 4.50 Ω. The battery current is (25.0 V)/(4.50 Ω) = <strong>5.56 A</strong>. Equivalently, add the four equal branch currents.</p>"
+        },
+        {
+          "id": "q-27-24",
+          "label": "Halliday 27.24",
+          "answer_html": "<p>R₁ and R₂ share both nodes, so their equivalent is (4.00 Ω)/2 = 2.00 Ω. The current then passes through R₃. The sum is <strong>4.50 Ω</strong>.</p>"
+        },
+        {
+          "id": "q-27-29",
+          "label": "Halliday 27.29",
+          "answer_html": "<p>The parallel group is 18.0 Ω/3 = 6.00 Ω, so the full resistance is 12.00 Ω and the source current is 1.00 A. (a) The three equal branches each take <strong>0.333 A</strong>. (b) The left junction is connected to the positive terminal, so i₁ goes <strong>right</strong>. (c) The source supplies (12.0 V)(1.00 A)(60.0 s) = <strong>720 J</strong>, all dissipated in the four resistors.</p>"
+        },
+        {
+          "id": "q-27-44",
+          "label": "Halliday 27.44",
+          "answer_html": "<p>The three branches share both nodes. Their equivalent is 1/(1/50.0 + 1/50.0 + 1/75.0) Ω = 18.75 Ω. (a) Including R₁ gives <strong>118.75 Ω</strong> before rounding. (b) I₁ = 6.00/118.75 A = <strong>50.5 mA</strong>. The branch voltage is I₁(18.75 Ω) ≈ 0.947 V. (c) I₂ = <strong>18.9 mA</strong>, (d) I₃ = <strong>18.9 mA</strong>, and (e) I₄ = <strong>12.6 mA</strong>. The branch currents sum to I₁ before rounding.</p>"
+        }
+      ]
+    },
+    {
+      "id": "ch-27-meters",
+      "topic": "meters",
+      "kind": "Textbook problem",
+      "title": "Ammeters and voltmeters",
+      "questions": [
+        {
+          "id": "q-27-49",
+          "label": "Halliday 27.49",
+          "answer_html": "<p>(a) The 4.0 Ω and 6.0 Ω branches give 2.4 Ω in parallel. The source current is 5.0/4.4 A. Current division gives I_A = (5.0/4.4)(4.0/10.0) A = <strong>0.45 A</strong>. (b) After the exchange, the source drives R₃ in series with R₁ ∥ R₂ = 4/3 Ω. The meter now reads the R₁ branch: I_A = [5.0/(6.0 + 4/3)](4.0/6.0) A = <strong>0.45 A</strong> again.</p>"
+        },
+        {
+          "id": "q-27-54",
+          "label": "Halliday 27.54",
+          "answer_html": "<p>(a) With only the lights operating, ε = V_terminal + Ir = 12.0 V + (10.0 A)(0.0500 Ω) = <strong>12.5 V</strong>. (b) Treat the lights as a fixed R = 12.0 V/10.0 A = 1.20 Ω. When the starter is on, their terminal voltage is (8.00 A)(1.20 Ω) = 9.60 V. The total current is (12.5 − 9.60) V/(0.0500 Ω) = 58.0 A. Subtract the lights’ 8.00 A to get <strong>50.0 A through the starter</strong>.</p>"
+        }
+      ]
+    }
+  ]
+}
