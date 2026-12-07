@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
-<title id="title">A prism separates colours already in white light</title><desc id="desc">White light enters a triangular glass prism. Representative red and violet paths are traced with Snell law using illustrative indices 1.51 and 1.53. Violet is deflected farther toward the base. Intermediate colours are omitted.</desc>
+<title id="title">A prism separates colours already in white light</title><desc id="desc">White light enters a triangular glass prism. Representative red and violet paths are traced with Snell’s law using illustrative indices 1.51 and 1.53. An inset exaggerates the small split as the rays enter at the same point. Violet bends farther toward the base. Intermediate colours are omitted.</desc>
 <defs><marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#bf3434"/></marker><marker id="violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#7040ad"/></marker><marker id="orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#b24c20"/></marker><marker id="teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#086b72"/></marker><style>text{font-family:Arial,Helvetica,sans-serif;font-size:20px;fill:#203440}.title{font-size:26px;font-weight:700;fill:#075d64}.small{font-size:17px}.label{font-weight:700}</style></defs>
 <rect width="960" height="560" fill="#fff"/>
 <text x="26" y="42" class="title">A prism separates colours already in white light</text>
@@ -15,6 +15,21 @@
 <path d="M650.555 319.106L731.971 348.440" stroke="#7040ad" stroke-width="2.7" fill="none" marker-end="url(#violet)"/>
 <path d="M770.000 295.000L800.000 362.059" stroke="#bf3434" stroke-width="1.2" fill="none"/>
 <path d="M770.000 425.000L800.000 372.951" stroke="#7040ad" stroke-width="1.2" fill="none"/>
+<path d="M320.000 236.000L343.000 257.000" stroke="#647a84" stroke-width="1.5" fill="none"/>
+<circle cx="350.000" cy="268.564" r="13" fill="none" stroke="#647a84" stroke-width="1.5"/>
+<rect x="35" y="76" width="327" height="160" rx="10" fill="#fff" stroke="#cadbdd" stroke-width="2"/>
+<path d="M176.8 133H348V209H132.9Z" fill="#edf6f8"/>
+<path d="M176.8 133L132.9 209" stroke="#086b72" stroke-width="2"/>
+<text x="51" y="106" class="label">First surface</text>
+<text x="51" y="226" class="small">Ray separation exaggerated</text>
+<path d="M80.000 196.662L156.000 169.000" stroke="#647a84" stroke-width="9" fill="none"/>
+<path d="M80.000 196.662L156.000 169.000" stroke="#fff" stroke-width="5" fill="none"/>
+<path d="M156.000 169.000L276.000 153.702" stroke="#bf3434" stroke-width="2.7" fill="none"/>
+<path d="M201.600 163.187L228.000 159.821" stroke="#bf3434" stroke-width="2.7" fill="none" marker-end="url(#red)"/>
+<text x="286" y="159.7" class="small label" style="fill:#bf3434">Red</text>
+<path d="M156.000 169.000L276.000 183.187" stroke="#7040ad" stroke-width="2.7" fill="none"/>
+<path d="M201.600 174.391L228.000 177.512" stroke="#7040ad" stroke-width="2.7" fill="none" marker-end="url(#violet)"/>
+<text x="286" y="189.2" class="small label" style="fill:#7040ad">Violet</text>
 <text x="670" y="284" style="fill:#bf3434">Red: less deflection</text>
 <text x="670" y="444" style="fill:#7040ad">Violet: more deflection</text>
 <text x="40" y="488" class="small">Only two representative colours are shown; white light contains the colours between them.</text>

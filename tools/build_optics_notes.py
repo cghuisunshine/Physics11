@@ -34,10 +34,13 @@ def embed_example_figures():
                   f'On narrow screens, scroll horizontally to read the labels.</figcaption></figure>')
         page = page.replace(marker, figure)
     page = page.replace('</style>', '''
-.example-visual{overflow-x:auto}
-.example-visual img{min-width:600px;max-width:960px}
-.example-visual:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-@media print{.example-visual{overflow:visible}.example-visual img{min-width:0;max-width:100%}}
+:is(.example-visual,.prism-dispersion-rays,.rainbow-ray-view){overflow-x:auto}
+:is(.example-visual,.prism-dispersion-rays,.rainbow-ray-view) img{min-width:600px;max-width:960px}
+:is(.example-visual,.prism-dispersion-rays,.rainbow-ray-view):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media print{
+  :is(.example-visual,.prism-dispersion-rays,.rainbow-ray-view){overflow:visible}
+  :is(.example-visual,.prism-dispersion-rays,.rainbow-ray-view) img{min-width:0;max-width:100%}
+}
 </style>''', 1)
     path.write_text(page)
 
@@ -98,24 +101,24 @@ def embed_dispersion_figures():
     page = path.read_text()
     for marker, filename, width, height, alt, caption in (
         ('PRISM_DISPERSION_FIGURE', 'prism-dispersion-rays.svg', 960, 560,
-         'White light enters a triangular glass prism. Red and violet rays refract '
-         'at both nonparallel faces and leave in different directions. Violet is '
-         'deflected more toward the base than red. These representative Snell-law '
-         'paths use illustrative refractive indices 1.51 and 1.53; other colours '
-         'and partial reflections are omitted.',
-         'Prism dispersion · The two shown colours were already in the white beam. '
-         'Illustrative glass has a slightly larger refractive index for violet '
-         'than red, so the outgoing directions differ.'),
-        ('RAINBOW_PATHS_FIGURE', 'rainbow-reflection-paths.svg', 1000, 600,
-         'Two numbered ray paths through spherical water drops. Primary: '
-         '1 enter and refract, 2 reflect internally, 3 exit and refract. '
-         'Secondary: 1 enter, 2 and 3 reflect internally, 4 exit. The primary '
-         'bow has red outside and violet inside; the secondary has violet '
-         'outside and red inside. Colour splitting and other escaping light '
-         'are omitted from the representative paths.',
-         'Count the internal reflections · One for the primary bow; two for the '
-         'secondary. These representative paths use water index 1.33. The edge '
-         'colour labels describe the bows seen in the sky, not the orange ray paths.'),
+         'White light enters a triangular glass prism. An inset exaggerates the '
+         'small separation between the red and violet rays as they enter at the same '
+         'point. Violet bends slightly more toward the normal. At the second face '
+         'the rays refract again and spread farther apart, with violet deflected '
+         'more toward the base. The main diagram uses illustrative refractive '
+         'indices of 1.51 for red and 1.53 for violet.',
+         'Prism dispersion · Red and violet begin to separate at the first surface. '
+         'The inset exaggerates the small difference in direction. The second '
+         'surface spreads the colours farther apart.'),
+        ('RAINBOW_PATHS_FIGURE', 'rainbow-reflection-paths.svg', 1000, 628,
+         'In both raindrops, red and violet enter together in white sunlight, then '
+         'take slightly different paths and exit in different directions. Both '
+         'colours reflect once inside the primary drop and twice inside the '
+         'secondary drop. The primary bow has red on the outside and violet on '
+         'the inside. The secondary bow has violet on the outside and red on the inside.',
+         'Follow the red and violet rays through each drop. Both colours refract '
+         'on entry and again on exit. The primary paths reflect once inside the '
+         'drop and the secondary paths reflect twice.'),
         ('WAVELENGTH_MEDIUM_GRAPH', 'wavelength-in-media.svg', 960, 520,
          'Two red bars compare the wavelength of the same red laser beam: '
          '650 nm in air and approximately 489 nm in water of index 1.33. '
@@ -128,10 +131,16 @@ def embed_dispersion_figures():
         token = f'<p>{marker}</p>'
         assert page.count(token) == 1
         data = base64.b64encode((ROOT / 'assets/optics-notes' / filename).read_bytes()).decode()
-        figure = (f'<figure class="diagram {filename.removesuffix(".svg")}">'
-                  f'<img src="data:image/svg+xml;base64,{data}" width="{width}" height="{height}" '
-                  f'alt="{escape(alt, quote=True)}" loading="lazy">'
-                  f'<figcaption>{escape(caption)}</figcaption></figure>')
+        scroll = (' tabindex="0" aria-label="Prism dispersion diagram. Scroll horizontally on narrow screens."'
+                  if marker == 'PRISM_DISPERSION_FIGURE' else '')
+        image = (f'<img src="data:image/svg+xml;base64,{data}" width="{width}" height="{height}" '
+                 f'alt="{escape(alt, quote=True)}" loading="lazy">')
+        if marker == 'RAINBOW_PATHS_FIGURE':
+            image = ('<div class="rainbow-ray-view" tabindex="0" role="group" '
+                     'aria-label="Raindrop ray diagram. Scroll horizontally on narrow screens.">'
+                     f'{image}</div>')
+        figure = (f'<figure class="diagram {filename.removesuffix(".svg")}"{scroll}>'
+                  f'{image}<figcaption>{escape(caption)}</figcaption></figure>')
         page = page.replace(token, figure)
     path.write_text(page)
 
@@ -472,7 +481,9 @@ CHAPTER = Chapter(
     sources=(('Rainbow background · Met Office',
               'https://weather.metoffice.gov.uk/learn-about/weather/optical-effects/rainbows'),
              ('Rainbow light paths · NOAA',
-              'https://www.nesdis.noaa.gov/about/k-12-education/optical-phenomena/what-causes-rainbow')),
+              'https://www.nesdis.noaa.gov/about/k-12-education/optical-phenomena/what-causes-rainbow'),
+             ('Water refractive indices · OpenStax Table 1.2',
+              'https://openstax.org/books/university-physics-volume-3/pages/1-5-dispersion')),
     worked_answers=16, review_labels=['Plane mirrors', 'Curved mirrors', 'Mirror equation', 'Refraction',
                                      'Critical angle and colour', 'Lenses', 'Optical instruments'],
     illustrations=((3, 'Small pinhole versus large pinhole',
