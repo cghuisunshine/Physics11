@@ -310,10 +310,9 @@ def build(slug, pages_by_topic, figures, *, optional=False):
         '<a href="tutorials/unit-07-electricity.html">Unit 7 · Electricity</a> · '
         '<a href="content.html#electricity">All Electricity notes</a>'
     )
-    attribution = '' if optional else 'The worked answers on this page are AI-authored study aids. '
+    attribution = f'Adapted from <a href="{SOURCE}">Circuits Notes by M. Lam</a>. ' if optional else ''
     footer = BeautifulSoup(
-        f'<footer>Adapted from <a href="{SOURCE}">Circuits Notes by M. Lam</a>. '
-        f'{attribution}{navigation}</footer>', 'html.parser')
+        f'<footer>{attribution}{navigation}</footer>', 'html.parser')
     soup.body.append(footer.footer)
     answers = len(soup.select('.answer-disclosure'))
     assert not figures and answers == (0 if optional else 7)
