@@ -170,6 +170,8 @@ Each relativity topic links to the separate optional [equation proofs](relativit
 
 Section 4 also links to [Lorentz transformation, step by step](lorentz-transform-proof.html) as an optional alternative proof using light rays in both directions. This standalone HTML page includes embedded diagrams, prerequisites, and links back to Section 4 and the notes. Edit `lorentz-transform-proof.html` directly; it has no build step or external assets and works offline.
 
+The optional [Ladder and House Problem](ladder-and-house-problem.html) and [Twin Travel Problem](twin-travel-problem.html) provide worked relativity problems with spacetime diagrams. Both are listed with the equation proofs and Lorentz proof in the Special relativity section of `content.html`, state prerequisites, and link back to the relevant notes. Edit these standalone HTML files directly; their styling and SVG diagrams are embedded, and no build step is required.
+
 [Chapter 8 Questions](bc-relativity-questions.html) contains 39 entries in 11 sets. The collection includes the original shared figures, practice setups, and worked solutions. Rebuild with `python tools/build_bc_relativity_questions.py` using Pillow and Poppler. The collection is registered as `bc-ch8` in Practice Studio.
 
 [Nuclear Fission and Fusion Notes](nuclear-notes.html) covers twelve topics from BC Science Physics 11 Chapter 9, printed pp. 279–306. The [Quick Review](nuclear-review.html) has seven topic pages, 21 questions, and two answer pages. Edit the manuscripts in `content/` and rebuild both with `python tools/build_nuclear_notes.py` using Pillow, BeautifulSoup, Poppler, and the chapter tutorial generator.

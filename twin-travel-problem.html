@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A worked twin paradox problem at 0.6c, with a spacetime diagram and a step-by-step derivation of the 3.6-year change in simultaneity.">
+  <title>The Twin Travel Problem</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f5ee;
+      --card: #fffdf7;
+      --ink: #202d2c;
+      --muted: #4c615f;
+      --line: #d6ded6;
+      --outbound: #12685f;
+      --inbound: #9c422b;
+      --green-wash: #e9f3ed;
+      --rust-wash: #f9ebe4;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1.0625rem/1.6 system-ui, sans-serif;
+    }
+    .shell { width: min(72rem, calc(100% - 3rem)); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--line); }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: .625rem 1.5rem; padding-block: 1rem;
+      font-size: .875rem;
+    }
+    .subject { color: var(--outbound); font-weight: 700; }
+    nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    a { color: var(--outbound); text-underline-offset: .22em; }
+    a:hover { color: var(--inbound); }
+    a:focus-visible { outline: 2px solid var(--outbound); outline-offset: 4px; }
+    h1, h2, h3 {
+      font-family: var(--serif); line-height: 1.13;
+      font-weight: 700; letter-spacing: -.025em;
+    }
+    h1 { margin: 0 0 1rem; font-size: clamp(2.65rem, 6.5vw, 5.125rem); }
+    h2 { margin: 0 0 1.1rem; font-size: clamp(1.75rem, 3.4vw, 2.65rem); }
+    h3 { margin: 0 0 .7rem; font-size: clamp(1.35rem, 2.4vw, 1.75rem); }
+    p { margin: 0 0 .9rem; }
+    p:last-child { margin-bottom: 0; }
+    .problem {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      gap: clamp(1.5rem, 4vw, 4rem); align-items: start;
+      padding-block: clamp(2rem, 6vw, 4.75rem);
+    }
+    .problem h2 { font-size: 1.45rem; margin-top: 1.4rem; margin-bottom: .65rem; }
+    .lead { color: var(--muted); font-size: 1.125rem; }
+    ol { padding-left: 1.35rem; margin: 0; }
+    li + li { margin-top: .4rem; }
+    figure {
+      min-width: 0; margin: 0; padding: clamp(.8rem, 2.5vw, 1.5rem);
+      background: var(--card); border: 1px solid var(--line); border-radius: 1rem;
+    }
+    figure h2 { font-size: 1.45rem; margin: 0 0 .45rem; }
+    svg { display: block; width: 100%; height: auto; }
+    svg text { fill: var(--ink); font: 16px system-ui, sans-serif; }
+    .grid { stroke: #dce4dc; stroke-width: 1; }
+    .axis { stroke: #6b7e7a; stroke-width: 1.5; }
+    .worldline { stroke: var(--ink); stroke-width: 3.5; }
+    .outbound-line { stroke: var(--outbound); stroke-width: 2.8; stroke-dasharray: 9 5; }
+    .inbound-line { stroke: var(--inbound); stroke-width: 2.8; stroke-dasharray: 3 5; }
+    .outbound-label { fill: var(--outbound); font-weight: 700; }
+    .inbound-label { fill: var(--inbound); font-weight: 700; }
+    .event-label { font-weight: 650; }
+    .legend {
+      display: flex; flex-wrap: wrap; gap: .25rem 1.1rem;
+      padding: 0; margin: .35rem 0 .6rem;
+      list-style: none; font-size: .83rem; color: var(--muted);
+    }
+    .legend li { margin: 0; }
+    .legend span {
+      display: inline-block; width: 1.35rem; margin-right: .32rem;
+      border-top: 3px solid var(--ink); vertical-align: .22em;
+    }
+    .legend .outbound-key { border-top: 3px dashed var(--outbound); }
+    .legend .inbound-key { border-top: 3px dotted var(--inbound); }
+    figcaption { color: var(--muted); font-size: .9rem; }
+    .solution {
+      background: var(--card); padding-block: clamp(2rem, 5vw, 4rem);
+      border-top: 1px solid var(--line);
+    }
+    .reading { width: min(100%, 51rem); margin-inline: auto; }
+    .step { border-top: 1px solid var(--line); padding-block: 1.45rem; }
+    .equation {
+      margin: .8rem 0 1rem; padding: .75rem 1rem;
+      background: var(--paper); border-left: 3px solid #8fa9a1;
+      border-radius: 0 .35rem .35rem 0;
+      font: clamp(1.025rem, 2.45vw, 1.22rem)/1.9 var(--serif);
+      overflow-x: auto;
+    }
+    .equation p { margin: 0; }
+    .equation span { white-space: nowrap; }
+    .equation strong { color: var(--outbound); }
+    .note {
+      padding: .85rem 1rem; margin-block: .65rem 1rem;
+      background: var(--green-wash); border-radius: .45rem;
+    }
+    table { width: 100%; border-collapse: collapse; margin-block: 1rem; }
+    caption { text-align: left; font-weight: 700; margin-bottom: .35rem; }
+    th, td { text-align: left; padding: .55rem .65rem; border-bottom: 1px solid var(--line); }
+    thead th { font-size: .88rem; color: var(--muted); }
+    tbody th { font-weight: 650; }
+    .results {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .7rem; margin: .8rem 0 1.15rem;
+    }
+    .results div { background: var(--green-wash); border-radius: .55rem; padding: .7rem .85rem; }
+    .results div:last-child { background: var(--rust-wash); }
+    .results dt { font-size: .9rem; color: var(--muted); }
+    .results dd { margin: 0; font: 700 clamp(1.3rem, 3vw, 1.85rem)/1.3 var(--serif); }
+    @media (max-width: 53rem) {
+      .problem { grid-template-columns: 1fr; }
+      figure { max-width: 39rem; }
+    }
+    @media (max-width: 31rem) {
+      .shell { width: calc(100% - 1.75rem); }
+      nav { gap: .8rem; }
+      th, td { padding-inline: .35rem; }
+      .results { grid-template-columns: 1fr; gap: .4rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      body, .solution { background: white; font-size: 10.5pt; }
+      .shell { width: 100%; }
+      nav { display: none; }
+      .problem { grid-template-columns: 1fr 1.1fr; gap: 1rem; padding-block: 1rem; }
+      h1 { font-size: 32pt; }
+      figure, .equation, .results, table { break-inside: avoid; }
+      h2, h3 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell topbar">
+      <span class="subject">Special relativity</span>
+      <nav aria-label="Page sections">
+        <a href="#problem">Problem</a>
+        <a href="#diagram">Diagram</a>
+        <a href="#solution">Solution</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="shell problem">
+      <section aria-labelledby="problem">
+        <h1 id="problem">The Twin Travel Problem</h1>
+        <p class="note"><strong>Optional relativity practice.</strong> This page goes beyond the required eight-unit Physics 11 course. Prerequisites: algebra, time dilation, relativity of simultaneity, and Lorentz transformations. <a href="relativity-notes.html#topic-8">Return to the round-trip notes</a> · <a href="content.html#relativity">All relativity resources</a>.</p>
+        <p class="lead">One twin stays on Earth. The other travels 3 light-years away at <strong>0.6<i>c</i></strong>, turns around, and returns at the same speed.</p>
+        <h2>Find the elapsed times</h2>
+        <p>Both twins set their clocks to zero at departure. Treat the turnaround as instantaneous and use Earth’s frame for distances and speeds.</p>
+        <ol>
+          <li>How much time elapses on each clock before they reunite?</li>
+          <li>Which reading on Earth’s clock is simultaneous with the turnaround in each of the ship’s two inertial frames?</li>
+          <li>Why do the two frames assign Earth readings that differ by 3.6 years?</li>
+        </ol>
+      </section>
+
+      <figure id="diagram" aria-labelledby="diagram-title">
+        <h2 id="diagram-title">Spacetime diagram</h2>
+        <svg viewBox="0 0 530 420" role="img" aria-labelledby="plot-title plot-desc">
+          <title id="plot-title">The twins’ worldlines and the two lines of simultaneity</title>
+          <desc id="plot-desc">In Earth’s coordinates, Earth stays at x equals zero. The ship leaves at year zero, turns at x equals 3 light-years in year 5, and returns at year 10. Through the turnaround, the outbound simultaneity line intersects Earth at year 3.2, and the inbound simultaneity line intersects Earth at year 6.8.</desc>
+          <g class="grid">
+            <path d="M96 39H432 M96 204H432 M96 369H432 M208 39V369 M320 39V369 M432 39V369"/>
+          </g>
+          <path class="axis" fill="none" d="M96 21V369H477 M91 28L96 21L101 28 M470 364L477 369L470 374"/>
+          <path class="worldline" fill="none" d="M96 39V369 M96 369L432 204L96 39"/>
+          <path class="outbound-line" fill="none" d="M96 263.4L432 204"/>
+          <path class="inbound-line" fill="none" d="M96 144.6L432 204"/>
+          <g fill="#202d2c">
+            <circle cx="96" cy="39" r="4.5"/>
+            <circle cx="96" cy="369" r="4.5"/>
+            <circle cx="432" cy="204" r="5.5"/>
+          </g>
+          <circle cx="96" cy="263.4" r="4.5" fill="#12685f"/>
+          <circle cx="96" cy="144.6" r="4.5" fill="#9c422b"/>
+          <g text-anchor="end">
+            <text x="82" y="45">10</text>
+            <text class="inbound-label" x="82" y="150">6.8</text>
+            <text x="82" y="210">5</text>
+            <text class="outbound-label" x="82" y="269">3.2</text>
+            <text x="82" y="375">0</text>
+          </g>
+          <g text-anchor="middle">
+            <text x="96" y="394">0</text>
+            <text x="208" y="394">1</text>
+            <text x="320" y="394">2</text>
+            <text x="432" y="394">3</text>
+          </g>
+          <text x="10" y="19"><tspan font-style="italic">t</tspan> (yr)</text>
+          <text x="473" y="398"><tspan font-style="italic">x</tspan> (ly)</text>
+          <text class="event-label" x="109" y="30">Reunion</text>
+          <text class="event-label" x="109" y="360">Departure</text>
+          <text class="event-label" x="517" y="192" text-anchor="end">Turnaround</text>
+        </svg>
+        <ul class="legend" aria-label="Diagram legend">
+          <li><span></span>Earth and ship worldlines</li>
+          <li><span class="outbound-key"></span>Outbound simultaneity</li>
+          <li><span class="inbound-key"></span>Inbound simultaneity</li>
+        </ul>
+        <figcaption>Follow each dashed line from the turnaround back to Earth’s vertical worldline. Its intersection gives the Earth clock reading assigned by that ship frame.</figcaption>
+      </figure>
+    </div>
+
+    <section class="solution" aria-labelledby="solution">
+      <div class="shell">
+        <div class="reading">
+          <h2 id="solution">Worked solution</h2>
+
+          <section class="step" aria-labelledby="ages-title">
+            <h3 id="ages-title">1. Find how much each twin ages</h3>
+            <p>In Earth’s frame, each leg takes distance divided by speed. Since <i>c</i> is 1 light-year per year, each leg takes <strong>5 years</strong>.</p>
+            <div class="equation">
+              <p><span>3 ly / (0.6<i>c</i>)</span> = <span>5 yr</span></p>
+              <p><span>γ = 1 / √(1 − 0.6²)</span> = <span>1.25</span></p>
+            </div>
+            <p>The Earth twin’s clock measures 5 years per leg, or <strong>10 years</strong> total. The ship’s clock measures its own <em>proper time</em>. Each leg lasts 5 yr / 1.25 = 4 yr on that clock, for a total of <strong>8 years</strong>.</p>
+          </section>
+
+          <section class="step" aria-labelledby="events-title">
+            <h3 id="events-title">2. Identify the two events</h3>
+            <p>We compare the ship’s turnaround with an event on Earth’s worldline. The unknown <i>t</i><sub>Earth</sub> is the Earth clock reading at that second event.</p>
+            <table>
+              <caption>Event coordinates in Earth’s frame</caption>
+              <thead><tr><th scope="col">Event</th><th scope="col">Time <i>t</i></th><th scope="col">Position <i>x</i></th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Ship turns around</th><td>5 yr</td><td>3 ly</td></tr>
+                <tr><th scope="row">Earth clock shows the sought reading</th><td><i>t</i><sub>Earth</sub></td><td>0</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="step" aria-labelledby="zero-title">
+            <h3 id="zero-title">3. Set the ship-frame time difference to zero</h3>
+            <p>Choose one ship frame and use its signed velocity <i>v</i> for both events. A prime denotes time in that frame. The Lorentz transformation gives <i>t</i>′ = γ(<i>t</i> − <i>vx</i>/<i>c</i><sup>2</sup>), up to the choice of clock origin.</p>
+            <div class="equation">
+              <p><i>t</i>′<sub>turn</sub> = γ(<span>5 yr − <i>v</i>(3 ly)/<i>c</i><sup>2</sup></span>)</p>
+              <p><i>t</i>′<sub>Earth</sub> = γ(<span><i>t</i><sub>Earth</sub> − <i>v</i>(0)/<i>c</i><sup>2</sup></span>)</p>
+            </div>
+            <p>Simultaneous events share a time coordinate in the chosen frame. We require <i>t</i>′<sub>Earth</sub> = <i>t</i>′<sub>turn</sub>. Subtracting the turnaround time gives</p>
+            <div class="equation">
+              <p><strong>0</strong> = <span><i>t</i>′<sub>Earth</sub> − <i>t</i>′<sub>turn</sub></span></p>
+              <p>= γ[<span>(<i>t</i><sub>Earth</sub> − 5 yr)</span> <span>− <i>v</i>(0 − 3 ly)/<i>c</i><sup>2</sup></span>].</p>
+            </div>
+            <aside class="note">
+              <strong>Why zero?</strong> The left side is a difference between two clock labels in the same frame. In the outbound frame those labels are both 4 years, so their difference is 4 − 4 = 0. Choosing a different clock origin shifts both labels equally. The separate zero in <strong>0 − 3 ly</strong> is Earth’s position.
+            </aside>
+          </section>
+
+          <section class="step" aria-labelledby="change-title">
+            <h3 id="change-title">4. Compute the two Earth readings</h3>
+            <p>Cancel γ and solve for <i>t</i><sub>Earth</sub>. Because (3 ly)/<i>c</i> = 3 yr, the sign of <i>v</i> controls the sign of the correction.</p>
+            <div class="equation">
+              <p><i>t</i><sub>Earth</sub> = <span>5 yr − <i>v</i>(3 ly)/<i>c</i><sup>2</sup></span> = <span>5 yr − (<i>v</i>/<i>c</i>)(3 yr).</span></p>
+            </div>
+            <table>
+              <caption>Earth time simultaneous with the turnaround</caption>
+              <thead><tr><th scope="col">Ship frame</th><th scope="col">Velocity</th><th scope="col">Earth clock reading</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Outbound</th><td>+0.6<i>c</i></td><td>5 − 1.8 = <strong>3.2 yr</strong></td></tr>
+                <tr><th scope="row">Inbound</th><td>−0.6<i>c</i></td><td>5 + 1.8 = <strong>6.8 yr</strong></td></tr>
+              </tbody>
+            </table>
+            <p>The two assigned Earth readings are <strong>6.8 − 3.2 = 3.6 years apart</strong>. In the diagram, both dashed lines pass through the same turnaround event. Reversing <i>v</i> reverses their slope because a constant ship-frame time satisfies Δ<i>t</i> = (<i>v</i>/<i>c</i><sup>2</sup>)Δ<i>x</i>.</p>
+          </section>
+
+          <section class="step" aria-labelledby="reunion-title">
+            <h3 id="reunion-title">5. Compare the clocks at reunion</h3>
+            <dl class="results">
+              <div><dt>Earth twin ages</dt><dd>10 years</dd></div>
+              <div><dt>Traveling twin ages</dt><dd>8 years</dd></div>
+              <div><dt>Age difference</dt><dd>2 years</dd></div>
+            </dl>
+            <p>Earth’s clock ticks continuously through all 10 years. The 3.6 years measure how much the ship’s assignment of <em>which distant Earth event is happening now</em> changes when it switches frames. At reunion the twins are together and can compare their clocks directly.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

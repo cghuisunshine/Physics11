@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The ladder-and-house paradox explained through snapshots, a spacetime diagram, and a worked Lorentz transformation.">
+  <title>The Ladder and House Problem</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f5ee;
+      --card: #fffdf7;
+      --ink: #202d2c;
+      --muted: #4c615f;
+      --line: #d6ded6;
+      --outbound: #12685f;
+      --inbound: #9c422b;
+      --green-wash: #e9f3ed;
+      --rust-wash: #f9ebe4;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1.0625rem/1.6 system-ui, sans-serif;
+    }
+    .shell { width: min(72rem, calc(100% - 3rem)); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--line); }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: .625rem 1.5rem; padding-block: 1rem;
+      font-size: .875rem;
+    }
+    .subject { color: var(--outbound); font-weight: 700; }
+    nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    a { color: var(--outbound); text-underline-offset: .22em; }
+    a:hover { color: var(--inbound); }
+    a:focus-visible { outline: 2px solid var(--outbound); outline-offset: 4px; }
+    h1, h2, h3 {
+      font-family: var(--serif); line-height: 1.13;
+      font-weight: 700; letter-spacing: -.025em;
+    }
+    h1 { margin: 0 0 1rem; font-size: clamp(2.65rem, 6.5vw, 5.125rem); }
+    h2 { margin: 0 0 1.1rem; font-size: clamp(1.75rem, 3.4vw, 2.65rem); }
+    h3 { margin: 0 0 .7rem; font-size: clamp(1.35rem, 2.4vw, 1.75rem); }
+    p { margin: 0 0 .9rem; }
+    p:last-child { margin-bottom: 0; }
+    .problem {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      gap: clamp(1.5rem, 4vw, 4rem); align-items: start;
+      padding-block: clamp(2rem, 6vw, 4.75rem);
+    }
+    .problem h2 { font-size: 1.45rem; margin-top: 1.4rem; margin-bottom: .65rem; }
+    .lead { color: var(--muted); font-size: 1.125rem; }
+    ol { padding-left: 1.35rem; margin: 0; }
+    li + li { margin-top: .4rem; }
+    figure {
+      min-width: 0; margin: 0; padding: clamp(.8rem, 2.5vw, 1.5rem);
+      background: var(--card); border: 1px solid var(--line); border-radius: 1rem;
+    }
+    figure h2 { font-size: 1.45rem; margin: 0 0 .45rem; }
+    svg { display: block; width: 100%; height: auto; }
+    svg text { fill: var(--ink); font: 16px system-ui, sans-serif; }
+    .grid { stroke: #dce4dc; stroke-width: 1; }
+    .axis { stroke: #6b7e7a; stroke-width: 1.5; }
+    .worldline { stroke: var(--ink); stroke-width: 3.5; }
+    .outbound-line { stroke: var(--outbound); stroke-width: 2.8; stroke-dasharray: 9 5; }
+    .inbound-line { stroke: var(--inbound); stroke-width: 2.8; stroke-dasharray: 3 5; }
+    .outbound-label { fill: var(--outbound); font-weight: 700; }
+    .inbound-label { fill: var(--inbound); font-weight: 700; }
+    .event-label { font-weight: 650; }
+    .legend {
+      display: flex; flex-wrap: wrap; gap: .25rem 1.1rem;
+      padding: 0; margin: .35rem 0 .6rem;
+      list-style: none; font-size: .83rem; color: var(--muted);
+    }
+    .legend li { margin: 0; }
+    .legend span {
+      display: inline-block; width: 1.35rem; margin-right: .32rem;
+      border-top: 3px solid var(--ink); vertical-align: .22em;
+    }
+    .legend .outbound-key { border-top: 3px dashed var(--outbound); }
+    .legend .inbound-key { border-top: 3px dotted var(--inbound); }
+    figcaption { color: var(--muted); font-size: .9rem; }
+    .solution {
+      background: var(--card); padding-block: clamp(2rem, 5vw, 4rem);
+      border-top: 1px solid var(--line);
+    }
+    .reading { width: min(100%, 51rem); margin-inline: auto; }
+    .step { border-top: 1px solid var(--line); padding-block: 1.45rem; }
+    .equation {
+      margin: .8rem 0 1rem; padding: .75rem 1rem;
+      background: var(--paper); border-left: 3px solid #8fa9a1;
+      border-radius: 0 .35rem .35rem 0;
+      font: clamp(1.025rem, 2.45vw, 1.22rem)/1.9 var(--serif);
+      overflow-x: auto;
+    }
+    .equation p { margin: 0; }
+    .equation span { white-space: nowrap; }
+    .equation strong { color: var(--outbound); }
+    .note {
+      padding: .85rem 1rem; margin-block: .65rem 1rem;
+      background: var(--green-wash); border-radius: .45rem;
+    }
+    table { width: 100%; border-collapse: collapse; margin-block: 1rem; }
+    caption { text-align: left; font-weight: 700; margin-bottom: .35rem; }
+    th, td { text-align: left; padding: .55rem .65rem; border-bottom: 1px solid var(--line); }
+    thead th { font-size: .88rem; color: var(--muted); }
+    tbody th { font-weight: 650; }
+    .results {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .7rem; margin: .8rem 0 1.15rem;
+    }
+    .results div { background: var(--green-wash); border-radius: .55rem; padding: .7rem .85rem; }
+    .results div:last-child { background: var(--rust-wash); }
+    .results dt { font-size: .9rem; color: var(--muted); }
+    .results dd { margin: 0; font: 700 clamp(1.3rem, 3vw, 1.85rem)/1.3 var(--serif); }
+    @media (max-width: 53rem) {
+      .problem { grid-template-columns: 1fr; }
+      figure { max-width: 39rem; }
+    }
+    @media (max-width: 31rem) {
+      .shell { width: calc(100% - 1.75rem); }
+      nav { gap: .8rem; }
+      th, td { padding-inline: .35rem; }
+      .results { grid-template-columns: 1fr; gap: .4rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      body, .solution { background: white; font-size: 10.5pt; }
+      .shell { width: 100%; }
+      nav { display: none; }
+      .problem { grid-template-columns: 1fr 1.1fr; gap: 1rem; padding-block: 1rem; }
+      h1 { font-size: 32pt; }
+      figure, .equation, .results, table { break-inside: avoid; }
+      h2, h3 { break-after: avoid; }
+    }
+  
+    .snapshot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
+    .snapshot-grid figure { padding: 1rem; }
+    .snapshot-grid h3 { font-size: 1.35rem; }
+    .snapshot .house { fill: #e9f3ed; }
+    .snapshot .house-outline { fill: none; stroke: #718984; stroke-width: 1.8; }
+    .snapshot .ladder { fill: #f1cf9b; stroke: #715125; stroke-width: 2; stroke-linejoin: round; }
+    .snapshot .door { fill: none; stroke: #556e69; stroke-width: 3; }
+    .snapshot .door.closed { stroke: var(--inbound); stroke-width: 4; }
+    .snapshot text { font-size: 18px; }
+    .intro { max-width: 45rem; margin-bottom: 1.4rem; }
+    .plot-layout {
+      display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      gap: clamp(1.5rem, 4vw, 4rem); align-items: center;
+      padding-block: clamp(2rem, 5vw, 4rem);
+    }
+    .plot-key { padding-left: 0; list-style: none; margin-block: 1rem; }
+    .plot-key li + li { margin-top: .7rem; }
+    .plot-key li::before { content: ""; display: inline-block; width: 1.4rem; margin-right: .4rem; vertical-align: .25em; }
+    .plot-key .house-key::before { border-top: 3px solid var(--inbound); }
+    .plot-key .ladder-key::before { border-top: 3px dashed var(--outbound); }
+    .house-time { stroke: var(--inbound); stroke-width: 2.8; }
+    .ladder-time { stroke: var(--outbound); stroke-width: 2.8; stroke-dasharray: 8 5; }
+    .tip-worldline { stroke: #596779; stroke-width: 3; }
+    .tip-label { fill: #425269; }
+    @media (max-width: 53rem) {
+      .plot-layout { grid-template-columns: 1fr; }
+      .snapshot-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .plot-layout { grid-template-columns: 1fr 1.15fr; padding-block: 1rem; }
+      .snapshot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .snapshot-grid figure { padding: .45rem; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="shell topbar">
+    <span class="subject">Special relativity</span>
+    <nav aria-label="Page sections">
+      <a href="#problem">Problem</a>
+      <a href="#snapshots">Snapshots</a>
+      <a href="#diagram">Spacetime diagram</a>
+      <a href="#solution">Solution</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="shell problem">
+    <section aria-labelledby="problem">
+      <h1 id="problem">The Ladder and House Problem</h1>
+      <p class="note"><strong>Optional relativity practice.</strong> This page goes beyond the required eight-unit Physics 11 course. Prerequisites: algebra, length contraction, relativity of simultaneity, and Lorentz transformations. <a href="relativity-notes.html#topic-7">Return to the length-contraction notes</a> · <a href="content.html#relativity">All relativity resources</a>.</p>
+      <p class="lead">A 12 m ladder moves to the right at 0.8<i>c</i> through a 10 m house with a door at each end. Each length is measured in the object’s own rest frame.</p>
+      <h2>Can the house enclose the ladder?</h2>
+      <p>In the house frame, both doors briefly close and immediately reopen when the moving ladder is centered inside. Treat the doors as thin and the closure as instantaneous.</p>
+      <ol>
+        <li>What lengths do the house and ladder frames measure?</li>
+        <li>Which door closes first in the ladder frame?</li>
+        <li>How does the ladder pass through without hitting either door?</li>
+      </ol>
+    </section>
+    <figure aria-labelledby="house-view">
+      <h2 id="house-view">One instant in the house frame</h2>
+      <svg class="snapshot" viewBox="0 0 460 148" aria-hidden="true">
+      <path class="house" d="M130 119V51L230 16L330 51V119Z"/>
+      <path class="house-outline" d="M130 51L230 16L330 51 M130 119H330"/>
+      <path class="ladder" d="M158 79H302V98H158Z M176 79V98 M194 79V98 M212 79V98 M230 79V98 M248 79V98 M266 79V98 M284 79V98"/>
+      <path class="door closed" d="M130 51V119"/><text x="130" y="139" text-anchor="middle">Entry</text><path class="door closed" d="M330 51V119"/><text x="330" y="139" text-anchor="middle">Exit</text>
+    </svg>
+      <figcaption>Both doors close together while the entire moving ladder is inside. The house is 10 m long and the ladder is 7.2 m long in this frame.</figcaption>
+    </figure>
+  </div>
+
+  <section class="solution" aria-labelledby="snapshots">
+    <div class="shell">
+      <h2 id="snapshots">Three instants in the ladder frame</h2>
+      <p class="intro">The ladder stays fixed. The contracted house slides from right to left. Read the panels in order of increasing ladder-frame time.</p>
+      <div class="snapshot-grid">
+        <figure aria-labelledby="exit-first">
+          <h3 id="exit-first">1. Exit door closes</h3>
+          <svg class="snapshot" viewBox="0 0 460 148" aria-hidden="true">
+      <path class="house" d="M276.667 119V51L336.667 16L396.667 51V119Z"/>
+      <path class="house-outline" d="M276.667 51L336.667 16L396.667 51 M276.667 119H396.667"/>
+      <path class="ladder" d="M110 79H350V98H110Z M140 79V98 M170 79V98 M200 79V98 M230 79V98 M260 79V98 M290 79V98 M320 79V98"/>
+      <path class="door" d="M276.667 51V65 M276.667 109V119"/><text x="276.667" y="139" text-anchor="middle">Entry</text><path class="door closed" d="M396.667 51V119"/><text x="396.667" y="139" text-anchor="middle">Exit</text>
+    </svg>
+          <figcaption>The front tip is still inside the house. The exit door is ahead of the tip and reopens before the tip reaches it.</figcaption>
+        </figure>
+        <figure aria-labelledby="in-between">
+          <h3 id="in-between">2. Both doors are open</h3>
+          <svg class="snapshot" viewBox="0 0 460 148" aria-hidden="true">
+      <path class="house" d="M170 119V51L230 16L290 51V119Z"/>
+      <path class="house-outline" d="M170 51L230 16L290 51 M170 119H290"/>
+      <path class="ladder" d="M110 79H350V98H110Z M140 79V98 M170 79V98 M200 79V98 M230 79V98 M260 79V98 M290 79V98 M320 79V98"/>
+      <path class="door" d="M170 51V65 M170 109V119"/><text x="170" y="139" text-anchor="middle">Entry</text><path class="door" d="M290 51V65 M290 109V119"/><text x="290" y="139" text-anchor="middle">Exit</text>
+    </svg>
+          <figcaption>The 6 m house is centered on the 12 m ladder. The ladder sticks out at both ends.</figcaption>
+        </figure>
+        <figure aria-labelledby="entry-later">
+          <h3 id="entry-later">3. Entry door closes</h3>
+          <svg class="snapshot" viewBox="0 0 460 148" aria-hidden="true">
+      <path class="house" d="M63.3333 119V51L123.333 16L183.333 51V119Z"/>
+      <path class="house-outline" d="M63.3333 51L123.333 16L183.333 51 M63.3333 119H183.333"/>
+      <path class="ladder" d="M110 79H350V98H110Z M140 79V98 M170 79V98 M200 79V98 M230 79V98 M260 79V98 M290 79V98 M320 79V98"/>
+      <path class="door closed" d="M63.3333 51V119"/><text x="63.3333" y="139" text-anchor="middle">Entry</text><path class="door" d="M183.333 51V65 M183.333 109V119"/><text x="183.333" y="139" text-anchor="middle">Exit</text>
+    </svg>
+          <figcaption>The rear tip has already passed the entry door. The front tip is beyond the house.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell plot-layout" aria-labelledby="diagram">
+    <div>
+      <h2 id="diagram">Spacetime diagram</h2>
+      <p>Time runs upward. The vertical lines are the two doors, which stay at fixed positions in the house frame. The rising diagonal lines track the rear and front tips of the moving ladder.</p>
+      <ul class="plot-key">
+        <li class="house-key"><strong>Horizontal</strong> &middot; A single house-frame time passes through both closure events.</li>
+        <li class="ladder-key"><strong>Tilted</strong> &middot; Each dashed line is a different ladder-frame time. The lower one passes through the exit closure, so the ladder frame puts it first.</li>
+      </ul>
+      <p>Following your sketch, the diagram uses vertical lines for the doors and parallel diagonals for the ladder tips. The time slices show how each frame pairs up distant events.</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 560 510" role="img" aria-label="Worldlines and lines of simultaneity for the ladder and house" aria-describedby="plot-desc">
+        <title>Worldlines and lines of simultaneity for the ladder and house</title>
+        <desc id="plot-desc">The horizontal axis is position in metres and the vertical axis is c times time in metres. The entry door is vertical at minus five metres and the exit door at plus five metres. At house time zero the moving ladder endpoints are at minus 3.6 metres and plus 3.6 metres. Both closures lie on the same horizontal line. In the ladder frame, the exit closure lies on a lower tilted time slice than the entry closure.</desc>
+        <g class="grid">
+          <path d="M40 45H520 M40 145H520 M40 345H520 M40 445H520"/>
+          <path d="M80 45V445 M180 45V445 M380 45V445 M480 45V445"/>
+        </g>
+        <path class="axis" fill="none" d="M40 245H520 M280 445V45 M512 240L520 245L512 250 M275 53L280 45L285 53"/>
+        <path class="worldline" fill="none" d="M180 45V445 M380 45V445"/>
+        <path class="tip-worldline" fill="none" d="M48 445L368 45 M192 445L512 45"/>
+        <path class="house-time" fill="none" d="M180 245H380"/>
+        <path class="ladder-time" fill="none" d="M180 245L380 85 M180 405L380 245"/>
+        <g fill="#9c422b">
+          <circle cx="180" cy="245" r="5.5"/>
+          <circle cx="380" cy="245" r="5.5"/>
+        </g>
+        <g class="event-label">
+          <text x="164" y="272" text-anchor="end">Entry closes</text>
+          <text x="395" y="272">Exit closes</text>
+          <text x="180" y="32" text-anchor="middle">Entry door</text>
+          <text x="380" y="32" text-anchor="middle">Exit door</text>
+          <text x="67" y="434" text-anchor="start" class="tip-label">Rear tip</text>
+          <text x="216" y="434" text-anchor="start" class="tip-label">Front tip</text>
+        </g>
+        <text x="302" y="64"><tspan font-style="italic">ct</tspan> (m)</text>
+        <text x="495" y="229"><tspan font-style="italic">x</tspan> (m)</text>
+        <text x="180" y="472" text-anchor="middle">−5</text>
+        <text x="280" y="472" text-anchor="middle">0</text>
+        <text x="380" y="472" text-anchor="middle">+5</text>
+        <text x="264" y="150" text-anchor="end">+5</text>
+        <text x="240" y="350" text-anchor="end">−5</text>
+      </svg>
+      <figcaption>The rust dots mark the two physical closure events. Their horizontal alignment gives equal house times. Their different dashed time slices give different ladder times.</figcaption>
+    </figure>
+  </section>
+
+  <section class="solution" aria-labelledby="solution">
+    <div class="shell">
+      <div class="reading">
+        <h2 id="solution">Worked solution</h2>
+        <section class="step" aria-labelledby="lengths">
+          <h3 id="lengths">1. Find the lengths in each frame</h3>
+          <p>Each frame measures a moving object’s length by taking both endpoint positions at the same time in that frame. Divide the moving object’s rest length by γ.</p>
+          <div class="equation"><p>γ = <span>1 / √(1 − 0.8²)</span> = <span>5 / 3.</span></p></div>
+          <table>
+            <caption>Lengths measured along the direction of motion</caption>
+            <thead><tr><th scope="col">Frame</th><th scope="col">Ladder</th><th scope="col">House</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">House</th><td>12 m / γ = 7.2 m</td><td>10 m</td></tr>
+              <tr><th scope="row">Ladder</th><td>12 m</td><td>10 m / γ = 6.0 m</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="step" aria-labelledby="closures">
+          <h3 id="closures">2. Identify the same two door-closing events</h3>
+          <p>Put the house midpoint at <i>x</i> = 0 and choose <i>t</i> = 0 when the doors close. In house coordinates, the entry closure is at (<i>t</i>, <i>x</i>) = (0, −5 m) and the exit closure is at (0, +5 m). We will subtract <strong>exit minus entry</strong>.</p>
+          <div class="equation">
+            <p>Δ<i>t</i> = <span>0 − 0 = 0,</span></p>
+            <p>Δ<i>x</i> = <span>(+5 m) − (−5 m) = 10 m.</span></p>
+          </div>
+          <aside class="note"><strong>Why is Δ<i>t</i> zero here?</strong> The problem specifies simultaneous closing in the <em>house</em> frame. So the two house clocks assign the same time to the closures. The ladder-frame difference Δ<i>t</i>′ is what we calculate next.</aside>
+        </section>
+
+        <section class="step" aria-labelledby="order">
+          <h3 id="order">3. Transform the time difference</h3>
+          <p>Use the ladder frame moving at <i>v</i> = +0.8<i>c</i> relative to the house. The spatial separation contributes to the transformed time difference.</p>
+          <div class="equation">
+            <p>Δ<i>t</i>′ = γ(<span>Δ<i>t</i> − <i>v</i>Δ<i>x</i>/<i>c</i><sup>2</sup></span>)</p>
+            <p>= (5/3)[<span>0 − (0.8<i>c</i>)(10 m)/<i>c</i><sup>2</sup></span>]</p>
+            <p>= <span>−(13⅓ m)/<i>c</i></span> ≈ <strong>−44.5 ns.</strong></p>
+          </div>
+          <p>Since Δ<i>t</i>′ is exit time minus entry time, the negative sign means the <strong>exit door closes about 44.5 ns before the entry door</strong> in the ladder frame.</p>
+        </section>
+
+        <section class="step" aria-labelledby="collision">
+          <h3 id="collision">4. Check what happens at each door</h3>
+          <p>In the house frame, the 7.2 m ladder is centered in a 10 m house at closure, leaving a 1.4 m gap at each end. Both doors can briefly close and reopen before either touches the ladder.</p>
+          <p>In the ladder frame, the exit door closes and reopens while it is still ahead of the front tip. The entry door closes after passing the rear tip. Both frames agree that the ladder passes through without touching a door.</p>
+          <aside class="note"><strong>Connection to the twin travel problem</strong><br>Both problems use the spatial term in Δ<i>t</i>′ = γ(Δ<i>t</i> − <i>v</i>Δ<i>x</i>/<i>c</i><sup>2</sup>). For the twins, you set the chosen ship-frame time difference to zero to find a distant Earth event. Here, the house-frame difference is given as zero and you calculate the ladder-frame difference.</aside>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
