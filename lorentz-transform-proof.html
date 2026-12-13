@@ -91,6 +91,26 @@ We want to find the spaceship coordinates
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>′</mi><mo>,</mo><mi>t</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x&#39;,t&#39;)</annotation></semantics></math>
 of the <strong>same event</strong> whose Earth coordinates are
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x,t)</annotation></semantics></math>.</p>
+<section aria-labelledby="sync">
+<h2 id="sync">Why does time depend on position?</h2>
+<p>Imagine a clock at the rear of the spaceship and another at the front. How can the crew check that the clocks agree when they are too far apart to compare side by side?</p>
+<p>The rear clock sends a flash at 0 μs. A mirror at the front reflects it immediately, and the flash returns to the rear at 8 μs. Since the mirror is at rest in the ship and light travels at the same speed in both directions, each leg takes 4 μs in the ship’s frame. <strong>The front clock should read 4 μs at reflection.</strong> This is Einstein’s rule for synchronizing distant clocks.</p>
+<p>Now follow those same three events from Earth. Suppose the ship moves at 0.6<var>c</var>. On the way out, the light gains on the front at 0.4<var>c</var>. On the way back, the rear and the light approach each other at 1.6<var>c</var>. These are rates of change of the gap. Earth measures the light’s speed as <var>c</var> both ways.</p>
+<figure style="margin:1em 0">
+<svg viewBox="0 0 360 158" role="img" aria-label="Reflection occurs halfway through the round trip by ship time and four fifths of the way through by Earth time." style="display:block;width:100%;max-width:34rem;margin:auto;background:#f4f7fa;border-radius:12px;font:13px system-ui;fill:#12263f">
+<text x="20" y="21" font-weight="bold">Ship time</text><text x="20" y="97" font-weight="bold">Earth time</text>
+<path d="M20 40H180 M20 116H276" stroke="#086557" stroke-width="9"/>
+<path d="M180 40H340 M276 116H340" stroke="#ad5424" stroke-width="9"/>
+<path d="M180 31V49 M276 107V125" stroke="#12263f" stroke-width="3"/>
+<text x="20" y="63">Send</text><text x="180" y="63" text-anchor="middle">Reflect</text><text x="340" y="63" text-anchor="end">Return</text>
+<text x="20" y="140">Send</text><text x="276" y="140" text-anchor="middle">Reflect</text><text x="340" y="140" text-anchor="end">Return</text>
+</svg>
+<figcaption>Each bar shows the fraction of the round trip elapsed in that frame. Earth’s outbound leg takes 1.6 ÷ 0.4 = 4 times as long as the return leg, so reflection occurs at 4/5 of the trip.</figcaption>
+</figure>
+<p>When the front clock reads 4 μs at reflection, the crew says the rear clock also reads 4 μs. Earth places that rear-clock reading <em>before</em> reflection, halfway through the trip. Both frames agree on what each clock reads at each local event. They disagree about which distant events happen together.</p>
+<p>Simply multiplying all Earth times by a constant would keep the midpoint at the midpoint. To move it, the time conversion must also account for <strong>where</strong> the event happens. Step 2 finds the exact position term.</p>
+<p><small>Adapted from <a href="https://www.fourmilab.ch/etexts/einstein/specrel/www/">Einstein’s 1905 paper, §§1–3</a>. The algebra below uses two light rays to derive the same result.</small></p>
+</section>
 <h2 id="use-the-spaceships-motion-to-find-the-form-of-x">1. Use the
 spaceship’s motion to find the form of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">x&#39;</annotation></semantics></math></h2>
@@ -171,16 +191,10 @@ t&#39;=A\left(t-\frac{vx}{c^2}\right).
 <h2 id="reverse-the-transformation-to-find-a">3. Reverse the
 transformation to find
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math></h2>
-<p>From the spaceship, Earth moves at speed
+<p>From the spaceship, Earth moves at velocity
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">-v</annotation></semantics></math>.
-By the symmetry of the two inertial frames, reversing the transformation
-replaces
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
-with
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">-v</annotation></semantics></math>
-and uses the same scale factor
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>,
-which depends on the speed. Thus</p>
+The principle of relativity gives the inverse transformation the same form, with velocity −<var>v</var> and scale factor <var>A</var>(−<var>v</var>).</p>
+<p>Why use the same factor in both directions? Imagine turning the entire experiment around. Space has no preferred direction (isotropy), so the scale factor cannot change. Hence <var>A</var>(−<var>v</var>) = <var>A</var>(<var>v</var>), and we can write</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>′</mi><mo>+</mo><mi>v</mi><mi>t</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
 x=A(x&#39;+vt&#39;).
 </annotation></semantics></math></p>
