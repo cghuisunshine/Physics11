@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A worked twin paradox problem at 0.6c, with a spacetime diagram and a step-by-step derivation of the 3.6-year change in simultaneity.">
-  <title>The Twin Travel Problem</title>
+  <title>The Twin Paradox</title>
   <style>
     :root {
       color-scheme: light;
@@ -109,6 +109,7 @@
     caption { text-align: left; font-weight: 700; margin-bottom: .35rem; }
     th, td { text-align: left; padding: .55rem .65rem; border-bottom: 1px solid var(--line); }
     thead th { font-size: .88rem; color: var(--muted); }
+    th { overflow-wrap: anywhere; }
     tbody th { font-weight: 650; }
     .results {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -133,6 +134,9 @@
       body, .solution { background: white; font-size: 10.5pt; }
       .shell { width: 100%; }
       nav { display: none; }
+      .step, .solution { padding-block: .45rem; }
+      .equation, .note, table { margin-block: .5rem; }
+      th, td { padding-block: .3rem; }
       .problem { grid-template-columns: 1fr 1.1fr; gap: 1rem; padding-block: 1rem; }
       h1 { font-size: 32pt; }
       figure, .equation, .results, table { break-inside: avoid; }
@@ -155,15 +159,15 @@
   <main>
     <div class="shell problem">
       <section aria-labelledby="problem">
-        <h1 id="problem">The Twin Travel Problem</h1>
-        <p class="note"><strong>Optional relativity practice.</strong> This page goes beyond the required eight-unit Physics 11 course. Prerequisites: algebra, time dilation, relativity of simultaneity, and Lorentz transformations. <a href="relativity-notes.html#topic-8">Return to the round-trip notes</a> · <a href="content.html#relativity">All relativity resources</a>.</p>
-        <p class="lead">One twin stays on Earth. The other travels 3 light-years away at <strong>0.6<i>c</i></strong>, turns around, and returns at the same speed.</p>
-        <h2>Find the elapsed times</h2>
-        <p>Both twins set their clocks to zero at departure. Treat the turnaround as instantaneous and use Earth’s frame for distances and speeds.</p>
+        <h1 id="problem">The Twin Paradox</h1>
+        <p class="lead">Alice and Bob are twins, both 20 years old. Alice stays on Earth. Bob flies to a star 3 light-years away at <strong>0.6<i>c</i></strong>, turns around and flies home at the same speed.</p>
+        <h2>How can each twin’s clock run slower?</h2>
+        <p>Alice calculates that Bob’s moving clock runs slowly. On each leg, Bob calculates that Alice’s moving clock runs slowly. If both are right, what will their clocks show when they meet again?</p>
+        <p>Both set their clocks to zero at departure. Use Earth’s inertial frame for the given distance and speeds. Treat the turnaround as instantaneous.</p>
         <ol>
-          <li>How much time elapses on each clock before they reunite?</li>
-          <li>Which reading on Earth’s clock is simultaneous with the turnaround in each of the ship’s two inertial frames?</li>
-          <li>Why do the two frames assign Earth readings that differ by 3.6 years?</li>
+          <li><strong>In Alice’s frame,</strong> how long does the trip take? How old is each twin at reunion?</li>
+          <li><strong>At the turnaround,</strong> what time on Alice’s clock does Bob call “now” just before he reverses direction? What time does he assign just after?</li>
+          <li><strong>From Bob’s perspective,</strong> account for all the time on Alice’s clock. Why do the twins agree on who aged more?</li>
         </ol>
       </section>
 
@@ -217,21 +221,24 @@
     <section class="solution" aria-labelledby="solution">
       <div class="shell">
         <div class="reading">
+        <p class="note"><strong>Optional AI-authored relativity practice.</strong> This page goes beyond the required eight-unit Physics 11 course. Prerequisites: algebra, time dilation, relativity of simultaneity, and Lorentz transformations. <a href="relativity-notes.html#topic-8">Return to the round-trip notes</a> · <a href="content.html#relativity">All relativity resources</a>.</p>
           <h2 id="solution">Worked solution</h2>
 
           <section class="step" aria-labelledby="ages-title">
-            <h3 id="ages-title">1. Find how much each twin ages</h3>
+            <h3 id="ages-title">1. Calculate both ages in Alice’s frame</h3>
             <p>In Earth’s frame, each leg takes distance divided by speed. Since <i>c</i> is 1 light-year per year, each leg takes <strong>5 years</strong>.</p>
             <div class="equation">
               <p><span>3 ly / (0.6<i>c</i>)</span> = <span>5 yr</span></p>
               <p><span>γ = 1 / √(1 − 0.6²)</span> = <span>1.25</span></p>
             </div>
-            <p>The Earth twin’s clock measures 5 years per leg, or <strong>10 years</strong> total. The ship’s clock measures its own <em>proper time</em>. Each leg lasts 5 yr / 1.25 = 4 yr on that clock, for a total of <strong>8 years</strong>.</p>
+            <p>The Earth twin’s clock measures 5 years per leg, or <strong>10 years</strong> total. The ship’s clock measures its own <em>proper time</em>. Each leg lasts 5 yr / 1.25 = 4 yr on that clock, for a total of <strong>8 years</strong>. Alice is now 30 and Bob is 28.</p>
+            <p><strong>Here’s the puzzle.</strong> Each leg lasts 4 years for Bob. By time dilation, he assigns Alice only 4 yr / 1.25 = 3.2 yr on each leg. Adding the two legs gives 6.4 years. Where are the other 3.6 years?</p>
           </section>
 
           <section class="step" aria-labelledby="events-title">
-            <h3 id="events-title">2. Identify the two events</h3>
-            <p>We compare the ship’s turnaround with an event on Earth’s worldline. The unknown <i>t</i><sub>Earth</sub> is the Earth clock reading at that second event.</p>
+            <h3 id="events-title">2. What does Bob mean by “now” on Earth?</h3>
+            <p>Alice uses one inertial frame for the whole trip. Bob uses two. When he reverses direction, he changes which distant event on Earth he calls simultaneous with his turnaround. A telescope would show him an older image because light takes time to reach him.</p>
+            <p>In each frame we compare the ship’s turnaround with an event on Earth’s worldline. The unknown <i>t</i><sub>Earth</sub> is the Earth clock reading at that second event.</p>
             <table>
               <caption>Event coordinates in Earth’s frame</caption>
               <thead><tr><th scope="col">Event</th><th scope="col">Time <i>t</i></th><th scope="col">Position <i>x</i></th></tr></thead>
@@ -277,13 +284,29 @@
           </section>
 
           <section class="step" aria-labelledby="reunion-title">
-            <h3 id="reunion-title">5. Compare the clocks at reunion</h3>
+            <h3 id="reunion-title">5. Account for all 10 years from Bob’s perspective</h3>
+            <p>Follow the dashed lines to Earth on the <a href="#diagram">diagram</a>. Bob’s outbound calculation ends at year 3.2 on Alice’s clock. His inbound calculation begins at year 6.8. That gap explains the missing 3.6 years.</p>
+            <table>
+              <caption>Clock readings in years, using Bob’s frame on each leg</caption>
+              <thead><tr><th scope="col">Stage</th><th scope="col">Alice’s clock as assigned by Bob</th><th scope="col">Bob’s clock</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Outbound</th><td>0 → 3.2</td><td>0 → 4</td></tr>
+                <tr><th scope="row">Frame change</th><td>3.2 → 6.8</td><td>4 → 4</td></tr>
+                <tr><th scope="row">Inbound</th><td>6.8 → 10</td><td>4 → 8</td></tr>
+              </tbody>
+            </table>
+            <div class="equation">
+              <p>Alice: 3.2 + 3.6 + 3.2 = <strong>10 years</strong></p>
+              <p>Bob: 4 + 4 = <strong>8 years</strong></p>
+            </div>
+            <p>Alice’s clock ticks continuously. Only Bob’s definition of “now on Earth” changes abruptly. Alice never ages 3.6 years in an instant.</p>
+            <h3>What happens when they meet?</h3>
             <dl class="results">
-              <div><dt>Earth twin ages</dt><dd>10 years</dd></div>
-              <div><dt>Traveling twin ages</dt><dd>8 years</dd></div>
+              <div><dt>Alice’s age</dt><dd>30 years</dd></div>
+              <div><dt>Bob’s age</dt><dd>28 years</dd></div>
               <div><dt>Age difference</dt><dd>2 years</dd></div>
             </dl>
-            <p>Earth’s clock ticks continuously through all 10 years. The 3.6 years measure how much the ship’s assignment of <em>which distant Earth event is happening now</em> changes when it switches frames. At reunion the twins are together and can compare their clocks directly.</p>
+            <p>At reunion the twins can compare clocks side by side. Both agree that <strong>Bob is two years younger</strong>. The difference is real. Bob’s body, like his clock, has experienced eight years while Alice’s has experienced ten.</p>
           </section>
         </div>
       </div>
