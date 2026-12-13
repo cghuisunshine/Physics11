@@ -64,6 +64,29 @@
       article { border: 0; padding: 0; box-shadow: none; }
       figure { break-inside: avoid; }
     }
+  
+    #sync .frames { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:.8rem; margin:1rem 0; }
+    #sync .frame { border:1px solid #cedbe6; background:#f7fafc; border-radius:14px; overflow:hidden; break-inside:avoid; }
+    #sync .frame h3 { margin:0; padding:1rem 1rem .2rem; font-size:1.18rem; }
+    #sync .frame p { font-size:.96rem; line-height:1.45; padding:0 1rem; margin:.15rem 0 .6rem; }
+    #sync svg { display:block; width:100%; height:auto; max-width:27rem; margin:auto; font-variant-numeric:tabular-nums; }
+    #sync .frame footer { background:#e3eef6; padding:.6rem; font-size:1rem; text-align:center; font-weight:650; }
+    #sync .clock-key { color:white; background:#183752; padding:.05rem .32rem; border-radius:4px; white-space:nowrap; }
+    #sync .beam-key { color:#984100; font-weight:650; }
+    #sync .replay { padding:.8rem 1rem; margin:1.1rem 0; border:1px solid #bddaca; background:#f2faf6; border-radius:12px; }
+    #sync .replay summary { cursor:pointer; color:#075b4e; font-weight:700; }
+    #sync .replay p { margin:.5rem 0; font-size:1rem; }
+    #sync .controls { display:flex; gap:.45rem; flex-wrap:wrap; align-items:center; }
+    #sync button { cursor:pointer; padding:.5rem .7rem; background:white; color:#075b4e; border:1px solid #86b7ad; border-radius:8px; font:600 .94rem system-ui; }
+    #sync button:first-child { color:white; background:#086557; min-width:5em; }
+    #sync input { width:100%; accent-color:#086557; margin:0; height:2rem; cursor:pointer; }
+    #sync output { font-weight:bold; }
+    #sync .reading { border-left:4px solid #086557; padding:.7rem 1rem; background:#f0f8f5; margin:1rem 0; }
+    @media print {
+      #sync .frames { grid-template-columns:1fr 1fr; break-inside:avoid; }
+      #sync .replay { display:none; }
+      #sync { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    }
   </style>
 </head>
 <body>
@@ -91,25 +114,33 @@ We want to find the spaceship coordinates
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>′</mi><mo>,</mo><mi>t</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x&#39;,t&#39;)</annotation></semantics></math>
 of the <strong>same event</strong> whose Earth coordinates are
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x,t)</annotation></semantics></math>.</p>
-<section aria-labelledby="sync">
-<h2 id="sync">Why does time depend on position?</h2>
-<p>Imagine a clock at the rear of the spaceship and another at the front. How can the crew check that the clocks agree when they are too far apart to compare side by side?</p>
-<p>The rear clock sends a flash at 0 μs. A mirror at the front reflects it immediately, and the flash returns to the rear at 8 μs. Since the mirror is at rest in the ship and light travels at the same speed in both directions, each leg takes 4 μs in the ship’s frame. <strong>The front clock should read 4 μs at reflection.</strong> This is Einstein’s rule for synchronizing distant clocks.</p>
-<p>Now follow those same three events from Earth. Suppose the ship moves at 0.6<var>c</var>. On the way out, the light gains on the front at 0.4<var>c</var>. On the way back, the rear and the light approach each other at 1.6<var>c</var>. These are rates of change of the gap. Earth measures the light’s speed as <var>c</var> both ways.</p>
-<figure style="margin:1em 0">
-<svg viewBox="0 0 360 158" role="img" aria-label="Reflection occurs halfway through the round trip by ship time and four fifths of the way through by Earth time." style="display:block;width:100%;max-width:34rem;margin:auto;background:#f4f7fa;border-radius:12px;font:13px system-ui;fill:#12263f">
-<text x="20" y="21" font-weight="bold">Ship time</text><text x="20" y="97" font-weight="bold">Earth time</text>
-<path d="M20 40H180 M20 116H276" stroke="#086557" stroke-width="9"/>
-<path d="M180 40H340 M276 116H340" stroke="#ad5424" stroke-width="9"/>
-<path d="M180 31V49 M276 107V125" stroke="#12263f" stroke-width="3"/>
-<text x="20" y="63">Send</text><text x="180" y="63" text-anchor="middle">Reflect</text><text x="340" y="63" text-anchor="end">Return</text>
-<text x="20" y="140">Send</text><text x="276" y="140" text-anchor="middle">Reflect</text><text x="340" y="140" text-anchor="end">Return</text>
-</svg>
-<figcaption>Each bar shows the fraction of the round trip elapsed in that frame. Earth’s outbound leg takes 1.6 ÷ 0.4 = 4 times as long as the return leg, so reflection occurs at 4/5 of the trip.</figcaption>
+<section aria-labelledby="sync-title" id="sync">
+<h2 id="sync-title">Why does time depend on position?</h2>
+<p>Put a clock at each end of a spaceship. The rear sends a flash at 0 μs. A mirror at the front reflects it, and the rear receives it at 8 μs. The crew measures the same distance and the same light speed on each leg. So they set the front clock to the midpoint, <strong>(0 + 8) / 2 = 4 μs</strong>, when the flash hits the mirror. This is Einstein’s method of synchronizing clocks.</p>
+<p>Now suppose the ship moves at 0.6<var>c</var> relative to Earth. <strong>At the instant the flash hits the front mirror, what does the rear clock read?</strong></p>
+<p>The clock readings preview the result of Step 3. Read each frame from top to bottom. The <span class="beam-key">orange dot</span> marks the flash. The two <span class="clock-key">dark displays</span> are clocks on the ship, in microseconds. The upper right shows the time in that frame. Each snapshot groups events simultaneous in that frame, ignoring the delay in seeing them.</p>
+<figure>
+<div class="frames"><div class="frame"><h3>Ship’s frame</h3><p>Both ends stay in place.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 426" role="img" aria-label="Ship times 0, 4 and 8. The two clocks match in every row. All times in microseconds." font-family="Arial, sans-serif"><rect x="4" y="151" width="332" height="109" rx="10" fill="#e0f2ec"/><path d="M50 34V402" stroke="#adc3d2" stroke-width="1" stroke-dasharray="2 5"/><path d="M110 34V402" stroke="#adc3d2" stroke-width="1" stroke-dasharray="2 5"/><path d="M170 34V402" stroke="#adc3d2" stroke-width="1" stroke-dasharray="2 5"/><path d="M230 34V402" stroke="#adc3d2" stroke-width="1" stroke-dasharray="2 5"/><path d="M290 34V402" stroke="#adc3d2" stroke-width="1" stroke-dasharray="2 5"/><text x="13" y="27" font-size="17" font-weight="700" fill="#14344f" text-anchor="start" >1   Send</text><text x="326" y="27" font-size="16" font-weight="600" fill="#14344f" text-anchor="end" >Ship · 0 μs</text><g transform="translate(110 89)"><path d="M-17 -8 L-24 -15 H-10 L2 -8 H120 Q134 -8 144 0 Q134 8 120 8 H2 L-10 15 H-24 L-17 8Z" fill="#d1e5f1" stroke="#537892" stroke-width="1.4"/><path d="M0 0H120" stroke="#89a7b9" stroke-dasharray="3 3"/><path d="M120 -8v16" stroke="#086557" stroke-width="4"/><path d="M0 -8v-11" stroke="#385872" stroke-width="2"/><rect x="-22" y="-42" width="44" height="24" fill="#183752" rx="5"/><text x="0" y="-24" font-size="15" font-weight="700" fill="white" text-anchor="middle" >0</text><path d="M120 -8v-11" stroke="#385872" stroke-width="2"/><rect x="98" y="-42" width="44" height="24" fill="#183752" rx="5"/><text x="120" y="-24" font-size="15" font-weight="700" fill="white" text-anchor="middle" >0</text></g><circle cx="110" cy="89" r="10" fill="#ffcd67" opacity=".48"/><circle cx="110" cy="89" r="5.5" fill="#ffb12c" stroke="#984100" stroke-width="1.7"/><path d="M110 135H224" stroke="#b75509" stroke-width="2.6"/><path d="M230 135l-9 -5v10Z" fill="#b75509"/><text x="170.0" y="128" font-size="15" font-weight="600" fill="#984100" text-anchor="middle" >4 μs</text><text x="13" y="171" font-size="17" font-weight="700" fill="#075b4e" text-anchor="start" >2   Reflect</text><text x="326" y="171" font-size="16" font-weight="600" fill="#14344f" text-anchor="end" >Ship · 4 μs</text><g transform="translate(110 233)"><path d="M-17 -8 L-24 -15 H-10 L2 -8 H120 Q134 -8 144 0 Q134 8 120 8 H2 L-10 15 H-24 L-17 8Z" fill="#d1e5f1" stroke="#537892" stroke-width="1.4"/><path d="M0 0H120" stroke="#89a7b9" stroke-dasharray="3 3"/><path d="M120 -8v16" stroke="#086557" stroke-width="4"/><path d="M0 -8v-11" stroke="#385872" stroke-width="2"/><rect x="-22" y="-42" width="44" height="24" fill="#183752" rx="5"/><text x="0" y="-24" font-size="15" font-weight="700" fill="white" text-anchor="middle" >4</text><path d="M120 -8v-11" stroke="#385872" stroke-width="2"/><rect x="98" y="-42" width="44" height="24" fill="#183752" rx="5"/><text x="120" y="-24" font-size="15" font-weight="700" fill="white" text-anchor="middle" >4</text></g><circle cx="230" cy="233" r="10" fill="#ffcd67" opacity=".48"/><circle cx="230" cy="233" r="5.5" fill="#ffb12c" stroke="#984100" stroke-width="1.7"/><path d="M230 279H116" stroke="#b75509" stroke-width="2.6"/><path d="M110 279l9 -5v10Z" fill="#b75509"/><text x="170.0" y="272" font-size="15" font-weight="600" fill="#984100" text-anchor="middle" >4 μs</text><text x="13" y="315" font-size="17" font-weight="700" fill="#14344f" text-anchor="start" >3   Return</text><text x="326" y="315" font-size="16" font-weight="600" fill="#14344f" text-anchor="end" >Ship · 8 μs</text><g transform="translate(110 377)"><path d="M-17 -8 L-24 -15 H-10 L2 -8 H120 Q134 -8 144 0 Q134 8 120 8 H2 L-10 15 H-24 L-17 8Z" fill="#d1e5f1" stroke="#537892" stroke-width="1.4"/><path d="M0 0H120" stroke="#89a7b9" stroke-dasharray="3 3"/><path d="M120 -8v16" stroke="#086557" stroke-width="4"/><path d="M0 -8v-11" stroke="#385872" stroke-width="2"/><rect x="-22" y="-42" width="44" height="24" fill="#183752" rx="5"/><text x="0" y="-24" font-size="15" font-weight="700" fill="white" text-anchor="middle" >8</text><path d="M120 -8v-11" stroke="#385872" stroke-width="2"/><rect x="98" y="-42" width="44" height="24" fill="#183752" rx="5"/><text x="120" y="-24" font-size="15" font-weight="700" fill="white" text-anchor="middle" >8</text></g><circle cx="110" cy="377" r="10" fill="#ffcd67" opacity=".48"/><circle cx="110" cy="377" r="5.5" fill="#ffb12c" stroke="#984100" stroke-width="1.7"/><text x="110" y="413" font-size="14" font-weight="600" fill="#14344f" text-anchor="middle" >Rear</text><text x="230" y="413" font-size="14" font-weight="600" fill="#14344f" text-anchor="middle" >Front</text></svg><footer>4 μs out + 4 μs back</footer></div><div class="frame"><h3>Earth’s frame</h3><p>The ship moves to the right.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 426" role="img" aria-label="Earth times 0, 8 and 10. At reflection the rear clock reads 6.4 and the front reads 4. All times in microseconds." font-family="Arial, sans-serif"><rect x="4" y="151" width="332" height="109" rx="10" fill="#e0f2ec"/><path d="M32 34V402" stroke="#adc3d2" stroke-width="1" stroke-dasharray="2 5"/><path d="M92 34V402" stroke="#adc3d2" stroke-width="1" stroke-dasharray="2 5"/><path d="M152 34V402" stroke="#adc3d2" stroke-width="1" stroke-dasharray="2 5"/><path d="M212 34V402" stroke="#adc3d2" stroke-width="1" stroke-dasharray="2 5"/><path d="M272 34V402" stroke="#adc3d2" stroke-width="1" stroke-dasharray="2 5"/><text x="13" y="27" font-size="17" font-weight="700" fill="#14344f" text-anchor="start" >1   Send</text><text x="326" y="27" font-size="16" font-weight="600" fill="#14344f" text-anchor="end" >Earth · 0 μs</text><g transform="translate(32 89)"><path d="M-17 -8 L-24 -15 H-10 L2 -8 H96 Q110 -8 120 0 Q110 8 96 8 H2 L-10 15 H-24 L-17 8Z" fill="#d1e5f1" stroke="#537892" stroke-width="1.4"/><path d="M0 0H96" stroke="#89a7b9" stroke-dasharray="3 3"/><path d="M96 -8v16" stroke="#086557" stroke-width="4"/><path d="M0 -8v-11" stroke="#385872" stroke-width="2"/><rect x="-22" y="-42" width="44" height="24" fill="#183752" rx="5"/><text x="0" y="-24" font-size="15" font-weight="700" fill="white" text-anchor="middle" >0</text><path d="M96 -8v-11" stroke="#385872" stroke-width="2"/><rect x="74" y="-42" width="44" height="24" fill="#183752" rx="5"/><text x="96" y="-24" font-size="15" font-weight="700" fill="white" text-anchor="middle" >−2.4</text></g><circle cx="32" cy="89" r="10" fill="#ffcd67" opacity=".48"/><circle cx="32" cy="89" r="5.5" fill="#ffb12c" stroke="#984100" stroke-width="1.7"/><path d="M32 135H266" stroke="#b75509" stroke-width="2.6"/><path d="M272 135l-9 -5v10Z" fill="#b75509"/><text x="152.0" y="128" font-size="15" font-weight="600" fill="#984100" text-anchor="middle" >8 μs</text><text x="13" y="171" font-size="17" font-weight="700" fill="#075b4e" text-anchor="start" >2   Reflect</text><text x="326" y="171" font-size="16" font-weight="600" fill="#14344f" text-anchor="end" >Earth · 8 μs</text><g transform="translate(176 233)"><path d="M-17 -8 L-24 -15 H-10 L2 -8 H96 Q110 -8 120 0 Q110 8 96 8 H2 L-10 15 H-24 L-17 8Z" fill="#d1e5f1" stroke="#537892" stroke-width="1.4"/><path d="M0 0H96" stroke="#89a7b9" stroke-dasharray="3 3"/><path d="M96 -8v16" stroke="#086557" stroke-width="4"/><path d="M0 -8v-11" stroke="#385872" stroke-width="2"/><rect x="-22" y="-42" width="44" height="24" fill="#183752" rx="5"/><text x="0" y="-24" font-size="15" font-weight="700" fill="white" text-anchor="middle" >6.4</text><path d="M96 -8v-11" stroke="#385872" stroke-width="2"/><rect x="74" y="-42" width="44" height="24" fill="#183752" rx="5"/><text x="96" y="-24" font-size="15" font-weight="700" fill="white" text-anchor="middle" >4</text></g><circle cx="272" cy="233" r="10" fill="#ffcd67" opacity=".48"/><circle cx="272" cy="233" r="5.5" fill="#ffb12c" stroke="#984100" stroke-width="1.7"/><path d="M272 279H218" stroke="#b75509" stroke-width="2.6"/><path d="M212 279l9 -5v10Z" fill="#b75509"/><text x="242.0" y="272" font-size="15" font-weight="600" fill="#984100" text-anchor="middle" >2 μs</text><text x="13" y="315" font-size="17" font-weight="700" fill="#14344f" text-anchor="start" >3   Return</text><text x="326" y="315" font-size="16" font-weight="600" fill="#14344f" text-anchor="end" >Earth · 10 μs</text><g transform="translate(212 377)"><path d="M-17 -8 L-24 -15 H-10 L2 -8 H96 Q110 -8 120 0 Q110 8 96 8 H2 L-10 15 H-24 L-17 8Z" fill="#d1e5f1" stroke="#537892" stroke-width="1.4"/><path d="M0 0H96" stroke="#89a7b9" stroke-dasharray="3 3"/><path d="M96 -8v16" stroke="#086557" stroke-width="4"/><path d="M0 -8v-11" stroke="#385872" stroke-width="2"/><rect x="-22" y="-42" width="44" height="24" fill="#183752" rx="5"/><text x="0" y="-24" font-size="15" font-weight="700" fill="white" text-anchor="middle" >8</text><path d="M96 -8v-11" stroke="#385872" stroke-width="2"/><rect x="74" y="-42" width="44" height="24" fill="#183752" rx="5"/><text x="96" y="-24" font-size="15" font-weight="700" fill="white" text-anchor="middle" >5.6</text></g><circle cx="212" cy="377" r="10" fill="#ffcd67" opacity=".48"/><circle cx="212" cy="377" r="5.5" fill="#ffb12c" stroke="#984100" stroke-width="1.7"/><text x="212" y="413" font-size="14" font-weight="600" fill="#14344f" text-anchor="middle" >Rear</text><text x="308" y="413" font-size="14" font-weight="600" fill="#14344f" text-anchor="middle" >Front</text></svg><footer>8 μs out + 2 μs back</footer></div></div>
+<figcaption>Each row pairs the same light event. The dashed lines mark fixed positions within each frame. The arrows show how far the light travels between snapshots. The vertical spacing simply separates the pictures.</figcaption>
 </figure>
-<p>When the front clock reads 4 μs at reflection, the crew says the rear clock also reads 4 μs. Earth places that rear-clock reading <em>before</em> reflection, halfway through the trip. Both frames agree on what each clock reads at each local event. They disagree about which distant events happen together.</p>
-<p>Simply multiplying all Earth times by a constant would keep the midpoint at the midpoint. To move it, the time conversion must also account for <strong>where</strong> the event happens. Step 2 finds the exact position term.</p>
-<p><small>Adapted from <a href="https://www.fourmilab.ch/etexts/einstein/specrel/www/">Einstein’s 1905 paper, §§1–3</a>. The algebra below uses two light rays to derive the same result.</small></p>
+<p class="reading"><strong>Compare the green rows.</strong> Both observers agree that the flash hits the front clock when it reads 4 μs. The crew pairs that event with <strong>4 μs at the rear</strong>. Earth pairs it with <strong>6.4 μs at the rear</strong>. The observers disagree about which rear-clock event happens at the same time as reflection.</p>
+<p><strong>Why does the outward trip take longer on Earth’s clocks?</strong> The flash chases a receding mirror, then meets the approaching rear. The gap closes at <var>c</var> − 0.6<var>c</var> = 0.4<var>c</var> going out and <var>c</var> + 0.6<var>c</var> = 1.6<var>c</var> coming back. The starting gap is one ship length each time. The outward trip therefore takes four times as long. Earth measures the light itself moving at <var>c</var> on both legs.</p>
+<details class="replay" hidden>
+<summary>Replay the flash in Earth’s frame</summary>
+<p>Watch the mirror move away. Pause at 5 μs, halfway through Earth’s round trip, and check whether the light has reached it.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 106" role="img" aria-label="Light traveling between the moving rear and front of the ship in Earth’s frame." font-family="Arial, sans-serif"><path d="M32 65H308" stroke="#96b2ac" stroke-dasharray="2 4"/><g id="moving-ship"><g transform="translate(0 65)"><path d="M-17 -8 L-24 -15 H-10 L2 -8 H96 Q110 -8 120 0 Q110 8 96 8 H2 L-10 15 H-24 L-17 8Z" fill="#d1e5f1" stroke="#537892" stroke-width="1.4"/><path d="M0 0H96" stroke="#89a7b9" stroke-dasharray="3 3"/><path d="M96 -8v16" stroke="#086557" stroke-width="4"/><path d="M0 -8v-11" stroke="#385872" stroke-width="2"/><rect x="-22" y="-42" width="44" height="24" fill="#183752" rx="5"/><text x="0" y="-24" font-size="15" font-weight="700" fill="white" text-anchor="middle" id="rear-time">6.4</text><path d="M96 -8v-11" stroke="#385872" stroke-width="2"/><rect x="74" y="-42" width="44" height="24" fill="#183752" rx="5"/><text x="96" y="-24" font-size="15" font-weight="700" fill="white" text-anchor="middle" id="front-time">4.0</text></g><text x="0" y="98" font-size="14" font-weight="600" fill="#14344f" text-anchor="middle" >Rear</text><text x="96" y="98" font-size="14" font-weight="600" fill="#14344f" text-anchor="middle" >Front</text></g><g id="moving-flash"><circle cx="0" cy="65" r="10" fill="#ffcd67" opacity=".48"/><circle cx="0" cy="65" r="5.5" fill="#ffb12c" stroke="#984100" stroke-width="1.7"/></g></svg>
+<label for="earth-slider">Earth time <output id="earth-display" for="earth-slider">8.0 μs</output></label>
+<input type="range" id="earth-slider" min="0" max="10" step="0.01" value="8">
+<div class="controls"><button type="button" id="play-flash">Play</button><button type="button" data-t="0">Send</button><button type="button" data-t="5">Halfway</button><button type="button" data-t="8">Reflect</button><button type="button" data-t="10">Return</button></div>
+<p id="flash-phase"></p>
+</details>
+<p><strong>How does this lead to the algebra?</strong> If ship time were just Earth time multiplied by a constant, halfway would stay halfway. Yet reflection occurs halfway through the ship’s round trip and four-fifths through Earth’s. We need a term involving position, too. That is why Step 1 allows <span class="math"><var>t</var>′ = <var>Bt</var> + <var>Dx</var></span>.</p>
+<details><summary>Where do the numbers come from?</summary>
+<p>You only need the 4-to-1 ratio above to see why position matters. To check the numbers afterward, use γ = 1.25 at 0.6<var>c</var>.</p>
+<p>The rear clock advances 8 μs between sending and receiving. Earth measures 1.25 × 8 = 10 μs, divided into 8 μs out and 2 μs back. At Earth time 8 μs, the rear clock reads 8 / 1.25 = 6.4 μs.</p>
+<p>The ship’s length in its own frame is the distance light travels in 4 μs. At a fixed Earth time, the front clock therefore lags the rear by <var>vL</var>′/<var>c</var>² = 0.6 × 4 μs = 2.4 μs. That gives 6.4 − 2.4 = 4 μs at reflection. The negative initial reading simply means the front clock has yet to reach zero.</p>
+</details>
+<p><small>Adapted from <a href="https://www.fourmilab.ch/etexts/einstein/specrel/www/">Einstein’s 1905 paper, §§1–3</a>.</small></p>
 </section>
 <h2 id="use-the-spaceships-motion-to-find-the-form-of-x">1. Use the
 spaceship’s motion to find the form of
@@ -271,5 +302,57 @@ at
     </section>
   </article>
 </main>
+<script>
+(() => {
+  const box = document.querySelector('#sync .replay');
+  const byId = id => document.getElementById(id);
+  const slider = byId('earth-slider');
+  const play = byId('play-flash');
+  let frame = null;
+  let t = 8;
+  function show(time) {
+    t = Math.min(10, Math.max(0, Math.round(time * 100) / 100));
+    slider.value = t;
+    const x = t <= 8 ? t : 16 - t;
+    byId('moving-ship').setAttribute('transform', 'translate(' + (32 + 18*t) + ' 0)');
+    byId('moving-flash').setAttribute('transform', 'translate(' + (32 + 30*x) + ' 0)');
+    const format = n => (Math.round(n*10)/10).toFixed(1).replace('-', '−');
+    byId('rear-time').textContent = format(0.8*t);
+    byId('front-time').textContent = format(0.8*t - 2.4);
+    byId('earth-display').textContent = format(t) + ' μs';
+    byId('flash-phase').textContent =
+      t === 0 ? 'The flash leaves the rear as the rear clock reads zero.' :
+      t === 5 ? 'Halfway. The rear clock reads 4 μs, but the flash is still inside the ship, heading right.' :
+      t === 8 ? 'Reflection. The front clock reads 4 μs and the rear clock reads 6.4 μs.' :
+      t === 10 ? 'The flash reaches the rear. The rear clock reads 8 μs.' :
+      t < 8 ? 'The flash moves right, catching up to the front mirror.' :
+      'The flash moves left and the rear moves right. They approach each other.';
+  }
+  function pause() {
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null;
+    play.textContent = 'Play';
+  }
+  play.addEventListener('click', () => {
+    if (frame !== null) return pause();
+    if (t === 10) show(0);
+    const start = performance.now() - 1000*t;
+    function tick(now) {
+      show((now - start)/1000);
+      if (t >= 10) return pause();
+      frame = requestAnimationFrame(tick);
+    }
+    play.textContent = 'Pause';
+    frame = requestAnimationFrame(tick);
+  });
+  slider.addEventListener('input', () => { pause(); show(Number(slider.value)); });
+  box.querySelectorAll('[data-t]').forEach(button => {
+    button.addEventListener('click', () => { pause(); show(Number(button.dataset.t)); });
+  });
+  box.addEventListener('toggle', () => { if (!box.open) pause(); });
+  show(0);
+  box.hidden = false;
+})();
+</script>
 </body>
 </html>
