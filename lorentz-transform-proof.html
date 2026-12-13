@@ -110,10 +110,11 @@ direction at speed
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>.
 The origins coincide at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>t</mi><mi>′</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=t&#39;=0</annotation></semantics></math>.
-We want to find the spaceship coordinates
+We first find the spaceship coordinates
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>′</mi><mo>,</mo><mi>t</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x&#39;,t&#39;)</annotation></semantics></math>
 of the <strong>same event</strong> whose Earth coordinates are
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x,t)</annotation></semantics></math>.</p>
+<p><a href="#transverse">Step 4</a> completes the transformation for all three spatial directions and time.</p>
 <section aria-labelledby="sync-title" id="sync">
 <h2 id="sync-title">Why does time depend on position?</h2>
 <p>Put a clock at each end of a spaceship. The rear sends a flash at 0 μs. A mirror at the front reflects it, and the rear receives it at 8 μs. The crew measures the same distance and the same light speed on each leg. So they set the front clock to the midpoint, <strong>(0 + 8) / 2 = 4 μs</strong>, when the flash hits the mirror. This is Einstein’s method of synchronizing clocks.</p>
@@ -274,6 +275,31 @@ at
              alt="Earth’s horizontal x axis and vertical ct axis, with the spaceship’s ct′ axis tilted toward the right and its x′ axis tilted up. All four axes meet at O.">
         <figcaption>For a spaceship moving at <span class="math">0.6<var>c</var></span>, the green <span class="math"><var>ct</var>′</span> axis traces the spaceship’s origin, where <span class="math"><var>x</var>′ = 0</span>. The purple <span class="math"><var>x</var>′</span> axis connects events the spaceship measures at <span class="math"><var>t</var>′ = 0</span>.</figcaption>
       </figure>
+<section aria-labelledby="transverse">
+<h2 id="transverse">4. Why do <var>y</var> and <var>z</var> stay the same?</h2>
+<p>Imagine a vertical ruler fixed to the spaceship. As the ship flies past Earth along the <var>x</var>-axis, does Earth measure a different height for the ruler?</p>
+<p>Keep the two frames’ axes parallel and pointing the same way. The <var>y</var> and <var>z</var> directions are perpendicular to the motion. We call them <strong>transverse directions</strong>.</p>
+<p><strong>What can change?</strong> Imagine reflecting the experiment across the plane <var>y</var> = 0. This swaps up and down. Both <var>y</var> and <var>y</var>′ change sign, while <var>x</var>, <var>z</var>, <var>t</var> and the ship’s velocity stay the same. So a linear formula for <var>y</var>′ cannot contain terms in <var>x</var>, <var>z</var> or <var>t</var>. Only a scale factor <var>b</var>(<var>v</var>) is possible.</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo>′</mo><mo>=</mo><mi>b</mi><mo>(</mo><mi>v</mi><mo>)</mo><mi>y</mi></mrow></math>
+<p><strong>Reverse the flight.</strong> A ship moving left must have the same measured height as an identical ship moving right at the same speed. Space has no preferred direction, so</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi><mo>(</mo><mo>−</mo><mi>v</mi><mo>)</mo><mo>=</mo><mi>b</mi><mo>(</mo><mi>v</mi><mo>)</mo><mo>.</mo></mrow></math>
+<p><strong>Switch frames and back.</strong> From the ship, Earth moves at velocity −<var>v</var>. By the principle of relativity, the inverse uses the same rule with −<var>v</var>. Substituting for <var>y</var>′ gives</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo>=</mo><mi>b</mi><mo>(</mo><mo>−</mo><mi>v</mi><mo>)</mo><mi>y</mi><mo>′</mo><mo>=</mo><mi>b</mi><mo>(</mo><mo>−</mo><mi>v</mi><mo>)</mo><mi>b</mi><mo>(</mo><mi>v</mi><mo>)</mo><mi>y</mi><mo>.</mo></mrow></math>
+<p>For any point with <var>y</var> ≠ 0, divide by <var>y</var> and use the symmetry above.</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mi>b</mi><mo>(</mo><mi>v</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>.</mo></mrow></math>
+<p>The two possible factors are +1 and −1. Both frames agree on which way is up, so the factor is +1. The same argument applies to <var>z</var>. <strong>Both observers measure the same ruler height.</strong></p>
+<p>These reflections also explain why Steps 1–3 still work for events away from the <var>x</var>-axis. Flipping either transverse direction leaves <var>x</var>′ and <var>t</var>′ unchanged, so neither formula can contain a linear term in <var>y</var> or <var>z</var>.</p>
+<div style="break-inside:avoid;margin:1.5rem 0;padding:1rem .5rem;border:1px solid #b5dacf;border-radius:.8rem;background:#f2faf6">
+<h3 style="font-size:1.2rem;text-align:center">The full Lorentz transformation</h3>
+<p style="text-align:center;margin:0">For motion along the <var>x</var>-axis</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mtable columnspacing=".35em" rowspacing=".5em">
+<mtr><mtd columnalign="right"><mi>x</mi><mo>′</mo></mtd><mtd><mo>=</mo></mtd><mtd columnalign="left"><mrow><mi>γ</mi><mo>(</mo><mi>x</mi><mo>−</mo><mi>v</mi><mi>t</mi><mo>)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right"><mi>y</mi><mo>′</mo></mtd><mtd><mo>=</mo></mtd><mtd columnalign="left"><mrow><mi>y</mi></mrow></mtd></mtr><mtr><mtd columnalign="right"><mi>z</mi><mo>′</mo></mtd><mtd><mo>=</mo></mtd><mtd columnalign="left"><mrow><mi>z</mi></mrow></mtd></mtr><mtr><mtd columnalign="right"><mi>t</mi><mo>′</mo></mtd><mtd><mo>=</mo></mtd><mtd columnalign="left"><mrow><mi>γ</mi><mo>(</mo><mi>t</mi><mo>−</mo><mfrac><mrow><mi>v</mi><mi>x</mi></mrow><msup><mi>c</mi><mn>2</mn></msup></mfrac><mo>)</mo></mrow></mtd></mtr>
+</mtable></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>γ</mi><mo>=</mo><mfrac><mn>1</mn><msqrt><mn>1</mn><mo>−</mo><msup><mi>v</mi><mn>2</mn></msup><mo>/</mo><msup><mi>c</mi><mn>2</mn></msup></msqrt></mfrac></mrow></math>
+</div>
+<p>For example, if the ship passes at 0.6<var>c</var>, a 2 m vertical ruler still measures 2 m on Earth. Only lengths parallel to the motion contract.</p>
+</section>
+
     </section>
 
     <h2 class="follow-up" id="why-two">Why two and not one?</h2>
