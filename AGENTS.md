@@ -35,6 +35,7 @@ Maintain the Physics11 website as an accurate, accessible, algebra-based BC Phys
 - Keep existing chapter/question IDs and storage keys stable to preserve saved student progress. Preserve offline functionality, accessibility, printing, diagrams, and navigation.
 - For optional extension pages, use the repository's existing styling and navigation conventions where practical. Keep extension files separate from notes source files; link them from the relevant notes and provide a return link.
 - Avoid unrelated refactors or modifying generated assets without corresponding source changes.
+- Treat `content.html` as the **curated, categorized course directory**, not an automatically generated alphabetical file listing. When adding a public student-facing page, put its link in the correct subject section (core notes, course tutorials, or optional further reading). Keep internal `tools/`, `tmp/` and `work/` HTML in the collapsed Site Files section. Preserve existing categories, navigation, search, and styling; never replace this page with a generic “Index of HTML files” page.
 
 ## Practice Studio and assessment integrity
 - Keep textbook questions, AI-generated practice, exam attempts, and follow-up practice distinguishable.
