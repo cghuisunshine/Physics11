@@ -1,243 +1,103 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Course Content | Physics 11</title>
-<meta name="description" content="Physics 11 notes, textbook questions, reviews, tutorials and optional deeper explanations organized by topic.">
-<!-- Curated course directory: preserve categories; never replace with an alphabetical file index. -->
-<style>:root{--ink:#172b41;--muted:#52677b;--paper:#f6f5ef;--panel:#fff;--line:#d9e1e6;--blue:#126b83;--pale:#e8f3f4;--gold:#fff2db;font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
-*{box-sizing:border-box}body{margin:0}a{color:var(--blue);text-underline-offset:3px}[hidden]{display:none!important}
-a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #e79d3b;outline-offset:3px}
-.skip{position:absolute;left:-9999px;top:0;background:white;padding:.7rem 1rem}.skip:focus{left:1rem;z-index:10}
-header{background:var(--panel);border-bottom:1px solid var(--line)}.top{max-width:1200px;margin:auto;padding:.85rem 1.3rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{font-weight:800;letter-spacing:.04em;text-decoration:none}.top a:last-child{font-size:.9rem}
-main{max-width:1200px;margin:auto;padding:2.4rem 1.3rem 4rem}.eyebrow{font-weight:800;font-size:.78rem;letter-spacing:.12em;color:var(--blue);text-transform:uppercase;margin:0}
-h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.15;letter-spacing:-.035em;margin:.5rem 0 .8rem}.lead{color:var(--muted);max-width:750px;font-size:1.08rem;margin:0 0 1rem}
-.summary{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}.summary span{font-size:.8rem;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:.18rem .65rem;color:var(--muted)}
-.jump{display:flex;flex-wrap:wrap;gap:.55rem;margin:1.5rem 0}.jump a{background:var(--pale);border:1px solid #bed8dc;border-radius:24px;padding:.35rem .75rem;font-size:.88rem;font-weight:650;text-decoration:none}.jump a:hover{background:#d9edef}
-.controls{display:flex;align-items:end;flex-wrap:wrap;gap:.8rem;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1rem}.field{display:flex;flex-direction:column;gap:.25rem;min-width:0}.field:first-child{flex:1 1 280px}.field label{font-weight:750;font-size:.82rem}input,select,button{font:inherit;color:inherit;border:1px solid #aebec8;border-radius:8px;min-height:44px;padding:.5rem .7rem;max-width:100%}input,select{background:white}button{background:var(--pale);cursor:pointer}button:disabled{opacity:.55;cursor:default}#matches{color:var(--muted);font-size:.85rem;margin:.5rem .15rem}#empty{background:var(--gold);padding:1rem;border-radius:12px}
-section{margin:2.7rem 0;scroll-margin-top:1rem}h2{font-size:1.48rem;line-height:1.3;letter-spacing:-.015em;margin:0}.section-heading p,#site-files>p{color:var(--muted);margin:.3rem 0 1rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:1rem;align-items:start}
-.category{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.15rem 1.2rem;scroll-margin-top:1rem}.category h3{font-size:1.1rem;color:var(--blue);line-height:1.4;margin:0 0 .25rem}.card-description{color:var(--muted);font-size:.88rem;margin:0 0 .8rem}
-.resources{margin:0;padding:0;list-style:none}.resource{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;border-top:1px solid #e8edf0;padding:.58rem 0;line-height:1.4}.resource a{font-weight:620;text-decoration:none;overflow-wrap:anywhere;min-width:0}.resource a:hover{text-decoration:underline}
-.badge{flex:none;background:#edf3f5;color:#40576b;font-size:.7rem;white-space:nowrap;border-radius:20px;padding:.1rem .45rem}.badge.notes,.badge.tutorial{background:var(--pale);color:#13586a}.badge.proof,.badge.extension,.badge.interactive{background:var(--gold);color:#86440f}.more{display:inline-block;font-size:.82rem;font-weight:650;margin:.5rem 0 0}
-details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem}summary{font-weight:700;cursor:pointer;color:var(--blue)}.internal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem;margin-top:1rem}.internal-grid h3{font-size:.95rem;margin:0}.internal-grid ul{padding-left:1.2rem;font-size:.82rem;overflow-wrap:anywhere}footer{border-top:1px solid var(--line);padding-top:1rem;color:var(--muted);font-size:.85rem}
-@media(max-width:600px){main{padding:1.5rem .9rem 3rem}.top{padding:.8rem .9rem}.field:first-child{flex-basis:100%}.field{flex:1 1 auto}.category{padding:1rem}.badge{font-size:.65rem}}
-@media print{body,:root{background:white}header,.jump,#filters,.more,#site-files,footer{display:none!important}main{padding:0;max-width:none}.grid{grid-template-columns:1fr 1fr;gap:.6rem}.category{break-inside:avoid}section{margin:1rem 0}a{color:#172b41}}
-</style></head><body>
-<a class="skip" href="#main">Skip to content</a>
-<header><div class="top"><a class="brand" href="index.html">Physics 11</a><a href="physics-practice.html">Practice Studio</a></div></header>
-<main id="main"><p class="eyebrow">BC Physics 11 · Learning library</p><h1>Course content</h1>
-<p class="lead">Find chapter notes, textbook questions, reviews and tutorials by subject. Explore optional deeper explanations and interactive demonstrations separately.</p>
-<div class="summary"><span>55 learning resources</span><span>8 course tutorials</span><span>15 further-reading pages</span></div>
-<nav class="jump" aria-label="Jump to a category"><a href="#start">Start here</a><a href="#chapters">Physics 11 chapters</a><a href="#tutorials">Course tutorials</a><a href="#additional-chapters">Additional textbook chapters</a><a href="#extensions">Further reading</a><a href="#site-files">Site files</a></nav>
-<div id="filters" hidden><div class="controls" role="search" aria-label="Filter course resources">
-<div class="field"><label for="find">Search resources</label><input id="find" type="search" placeholder="e.g. Lorentz, circuits, thermal equilibrium" autocomplete="off"></div>
-<div class="field"><label for="resource-type">Resource type</label><select id="resource-type"><option value="all">All resources</option><option value="notes">Notes</option><option value="questions">Textbook questions</option><option value="review">Reviews</option><option value="tutorial">Tutorials</option><option value="further">Further reading &amp; interactives</option><option value="proof">Proofs &amp; derivations</option><option value="interactive">Interactive pages</option><option value="guide">Guides</option><option value="tool">Course tools</option></select></div>
-<button id="clear" type="button">Clear filters</button></div><p id="matches" role="status" aria-live="polite"></p><p id="empty" hidden>No matching learning resources. Try another search or clear the filters.</p></div>
-<section id="start" class="resource-section" aria-labelledby="start-heading">
-<div class="section-heading"><h2 id="start-heading">Start here</h2><p>Choose a starting point or open the practice and teacher tools.</p></div>
-<div class="grid"><article class="category" data-search="">
-<h3>Course home</h3><p class="card-description">Course overview and learning materials.</p>
-<ul class="resources">
-<li class="resource" data-kind="tool" data-search=""><a href="index.html">Physics 11 home</a><span class="badge tool">Tool</span></li>
-</ul>
-</article>
-<article class="category" data-search="">
-<h3>Practice Studio</h3><p class="card-description">Adaptive practice, exam mode and readiness.</p>
-<ul class="resources">
-<li class="resource" data-kind="tool" data-search="exam adaptive readiness"><a href="physics-practice.html">Physics 11 Practice Studio</a><span class="badge tool">Tool</span></li>
-</ul>
-</article>
-<article class="category" data-search="">
-<h3>Teacher tools</h3><p class="card-description">Monitor student activity and progress.</p>
-<ul class="resources">
-<li class="resource" data-kind="tool" data-search=""><a href="physics-monitor.html">Student Progress Monitor</a><span class="badge tool">Tool</span></li>
-</ul>
-</article></div></section>
-
-<section id="chapters" class="resource-section" aria-labelledby="chapters-heading">
-<div class="section-heading"><h2 id="chapters-heading">Physics 11 chapters</h2><p>Main notes, reviews and textbook questions, grouped by subject.</p></div>
-<div class="grid"><article class="category" data-search="scalar trigonometry math">
-<h3>Math &amp; vectors</h3><p class="card-description">Measurements, components and vector reasoning.</p>
-<ul class="resources">
-<li class="resource" data-kind="notes" data-search=""><a href="vectors-notes.html">Vectors — notes</a><span class="badge notes">Notes</span></li>
-</ul>
-</article>
-<article class="category" data-search="velocity displacement projectile free fall">
-<h3>Kinematics</h3><p class="card-description">Motion, graphs and acceleration.</p>
-<ul class="resources">
-<li class="resource" data-kind="notes" data-search=""><a href="kinematics-notes.html">Kinematics — notes</a><span class="badge notes">Notes</span></li>
-<li class="resource" data-kind="questions" data-search=""><a href="bc-kinematics-questions.html">BC textbook questions</a><span class="badge questions">Questions</span></li>
-<li class="resource" data-kind="questions" data-search=""><a href="halliday-motion-questions.html">Halliday motion questions</a><span class="badge questions">Questions</span></li>
-</ul>
-</article>
-<article class="category" data-search="hooke friction gravity">
-<h3>Forces</h3><p class="card-description">Gravity, friction, springs and free-body diagrams.</p>
-<ul class="resources">
-<li class="resource" data-kind="notes" data-search=""><a href="forces-notes.html">Forces — notes</a><span class="badge notes">Notes</span></li>
-<li class="resource" data-kind="review" data-search=""><a href="forces-review.html">Forces — review</a><span class="badge review">Review</span></li>
-<li class="resource" data-kind="questions" data-search=""><a href="bc-forces-questions.html">BC textbook questions</a><span class="badge questions">Questions</span></li>
-</ul>
-</article>
-<article class="category" data-search="collision impulse momentum">
-<h3>Newton’s laws</h3><p class="card-description">Dynamics, momentum and impulse.</p>
-<ul class="resources">
-<li class="resource" data-kind="notes" data-search=""><a href="newtons-laws-notes.html">Newton’s laws — notes</a><span class="badge notes">Notes</span></li>
-<li class="resource" data-kind="review" data-search=""><a href="newtons-laws-review.html">Newton’s laws — review</a><span class="badge review">Review</span></li>
-<li class="resource" data-kind="questions" data-search=""><a href="bc-newtons-laws-questions.html">BC textbook questions</a><span class="badge questions">Questions</span></li>
-</ul>
-</article>
-<article class="category" data-search="thermal equilibrium calorimetry kinetic potential">
-<h3>Energy &amp; thermal physics</h3><p class="card-description">Work, conservation, power and heat.</p>
-<ul class="resources">
-<li class="resource" data-kind="notes" data-search=""><a href="energy-notes.html">Energy — notes</a><span class="badge notes">Notes</span></li>
-<li class="resource" data-kind="review" data-search=""><a href="energy-review.html">Energy — review</a><span class="badge review">Review</span></li>
-<li class="resource" data-kind="questions" data-search=""><a href="bc-energy-questions.html">BC textbook questions</a><span class="badge questions">Questions</span></li>
-</ul>
-</article>
-<article class="category" data-search="Ohm Kirchhoff KCL KVL series parallel">
-<h3>Electricity &amp; circuits</h3><p class="card-description">Voltage, resistance, current and circuit analysis.</p>
-<ul class="resources">
-<li class="resource" data-kind="notes" data-search=""><a href="circuits-notes.html">Circuits — notes</a><span class="badge notes">Notes</span></li>
-<li class="resource" data-kind="guide" data-search="ammeter voltmeter"><a href="circuits-analog-meters.html">Reading analog meters</a><span class="badge guide">Guide</span></li>
-<li class="resource" data-kind="questions" data-search=""><a href="halliday-circuits-questions.html">Halliday circuit questions</a><span class="badge questions">Questions</span></li>
-</ul>
-</article>
-<article class="category" data-search="frequency wavelength doppler">
-<h3>Waves &amp; sound</h3><p class="card-description">Wave properties, interference and resonance.</p>
-<ul class="resources">
-<li class="resource" data-kind="notes" data-search=""><a href="wave-motion-notes.html">Wave motion — notes</a><span class="badge notes">Notes</span></li>
-<li class="resource" data-kind="review" data-search=""><a href="wave-motion-review.html">Wave motion — review</a><span class="badge review">Review</span></li>
-<li class="resource" data-kind="questions" data-search=""><a href="bc-wave-motion-questions.html">BC textbook questions</a><span class="badge questions">Questions</span></li>
-</ul><a class="more" href="#extension-waves">Related further reading →</a>
-</article></div></section>
-
-<section id="tutorials" class="resource-section" aria-labelledby="tutorials-heading">
-<div class="section-heading"><h2 id="tutorials-heading">Course tutorials</h2><p>The eight-unit learning sequence in the course outline.</p></div>
-<div class="grid"><article class="category" data-search="">
-<h3>Units 1–4</h3><p class="card-description">Mathematical and mechanics foundations.</p>
-<ul class="resources">
-<li class="resource" data-kind="tutorial" data-search=""><a href="tutorials/unit-01-math-tools-measurement.html">01 · Math tools &amp; measurement</a><span class="badge tutorial">Tutorial</span></li>
-<li class="resource" data-kind="tutorial" data-search=""><a href="tutorials/unit-02-motion.html">02 · Motion</a><span class="badge tutorial">Tutorial</span></li>
-<li class="resource" data-kind="tutorial" data-search=""><a href="tutorials/unit-03-projectiles.html">03 · Projectiles</a><span class="badge tutorial">Tutorial</span></li>
-<li class="resource" data-kind="tutorial" data-search=""><a href="tutorials/unit-04-forces.html">04 · Forces</a><span class="badge tutorial">Tutorial</span></li>
-</ul>
-</article>
-<article class="category" data-search="">
-<h3>Units 5–8</h3><p class="card-description">Mechanics, energy, electricity and waves.</p>
-<ul class="resources">
-<li class="resource" data-kind="tutorial" data-search=""><a href="tutorials/unit-05-2d-forces-simple-machines.html">05 · 2D forces &amp; simple machines</a><span class="badge tutorial">Tutorial</span></li>
-<li class="resource" data-kind="tutorial" data-search=""><a href="tutorials/unit-06-energy-thermal-physics.html">06 · Energy &amp; thermal physics</a><span class="badge tutorial">Tutorial</span></li>
-<li class="resource" data-kind="tutorial" data-search=""><a href="tutorials/unit-07-electricity.html">07 · Electricity</a><span class="badge tutorial">Tutorial</span></li>
-<li class="resource" data-kind="tutorial" data-search=""><a href="tutorials/unit-08-waves-sound.html">08 · Waves &amp; sound</a><span class="badge tutorial">Tutorial</span></li>
-</ul>
-</article>
-<article class="category" data-search="">
-<h3>Course review</h3><p class="card-description">Review the concepts from all eight units.</p>
-<ul class="resources">
-<li class="resource" data-kind="review" data-search=""><a href="tutorials/review.html">All units — review</a><span class="badge review">Review</span></li>
-</ul>
-</article></div></section>
-
-<section id="additional-chapters" class="resource-section" aria-labelledby="additional-chapters-heading">
-<div class="section-heading"><h2 id="additional-chapters-heading">Additional textbook chapters</h2><p>Optics, nuclear physics and relativity resources outside the eight-unit tutorial sequence.</p></div>
-<div class="grid"><article class="category" data-search="light ray lens">
-<h3>Optics</h3><p class="card-description">Reflection, refraction, mirrors and lenses.</p>
-<ul class="resources">
-<li class="resource" data-kind="notes" data-search=""><a href="optics-notes.html">Optics — notes</a><span class="badge notes">Notes</span></li>
-<li class="resource" data-kind="review" data-search=""><a href="optics-review.html">Optics — review</a><span class="badge review">Review</span></li>
-<li class="resource" data-kind="questions" data-search=""><a href="bc-optics-questions.html">BC textbook questions</a><span class="badge questions">Questions</span></li>
-</ul><a class="more" href="#extension-optics">Related further reading →</a>
-</article>
-<article class="category" data-search="atom nuclear energy">
-<h3>Nuclear physics</h3><p class="card-description">Fission and fusion.</p>
-<ul class="resources">
-<li class="resource" data-kind="notes" data-search=""><a href="nuclear-notes.html">Nuclear physics — notes</a><span class="badge notes">Notes</span></li>
-<li class="resource" data-kind="review" data-search=""><a href="nuclear-review.html">Nuclear physics — review</a><span class="badge review">Review</span></li>
-<li class="resource" data-kind="questions" data-search=""><a href="bc-nuclear-questions.html">BC textbook questions</a><span class="badge questions">Questions</span></li>
-</ul>
-</article>
-<article class="category" data-search="einstein lorentz spacetime">
-<h3>Special relativity</h3><p class="card-description">Inertial frames, light speed, time and length.</p>
-<ul class="resources">
-<li class="resource" data-kind="notes" data-search=""><a href="relativity-notes.html">Relativity — notes</a><span class="badge notes">Notes</span></li>
-<li class="resource" data-kind="review" data-search=""><a href="relativity-review.html">Relativity — review</a><span class="badge review">Review</span></li>
-<li class="resource" data-kind="questions" data-search=""><a href="bc-relativity-questions.html">BC textbook questions</a><span class="badge questions">Questions</span></li>
-</ul><a class="more" href="#extension-relativity">Related further reading →</a>
-</article></div></section>
-
-<section id="extensions" class="resource-section" aria-labelledby="extensions-heading">
-<div class="section-heading"><h2 id="extensions-heading">Further reading &amp; interactive explorations</h2><p>Optional deeper explanations, demonstrations and proofs, separate from the main notes.</p></div>
-<div class="grid"><article class="category" id="extension-waves" data-search="interference wave sound">
-<h3>Waves &amp; sound</h3><p class="card-description">Wave behaviour and its mathematical explanation.</p>
-<ul class="resources">
-<li class="resource" data-kind="interactive" data-search=""><a href="ripple-tank-animation.html">Ripple tank animation</a><span class="badge interactive">Interactive</span></li>
-<li class="resource" data-kind="extension" data-search=""><a href="singing-glass.html">Singing glass and resonance</a><span class="badge extension">Further reading</span></li>
-<li class="resource" data-kind="extension" data-search=""><a href="wave-refraction-snell-law.html">Wave refraction &amp; Snell’s law</a><span class="badge extension">Further reading</span></li>
-<li class="resource" data-kind="extension" data-search=""><a href="diffraction-width-wavelength.html">Diffraction: opening width &amp; wavelength</a><span class="badge extension">Further reading</span></li>
-<li class="resource" data-kind="extension" data-search=""><a href="double-slit-path-difference.html">Double-slit path difference</a><span class="badge extension">Further reading</span></li>
-<li class="resource" data-kind="proof" data-search=""><a href="doppler-sonic-boom-derivations.html">Doppler effect &amp; sonic boom derivations</a><span class="badge proof">Proof</span></li>
-</ul>
-</article>
-<article class="category" id="extension-optics" data-search="light lens mirror">
-<h3>Optics</h3><p class="card-description">Geometric optics and optical instruments.</p>
-<ul class="resources">
-<li class="resource" data-kind="proof" data-search=""><a href="mirror-equation-derivation.html">Mirror equation derivation</a><span class="badge proof">Proof</span></li>
-<li class="resource" data-kind="extension" data-search=""><a href="optical-devices-comparison.html">Optical devices comparison</a><span class="badge extension">Further reading</span></li>
-</ul>
-</article>
-<article class="category" id="extension-relativity" data-search="special relativity spacetime einstein">
-<h3>Special relativity</h3><p class="card-description">Experiments, transformations and thought experiments.</p>
-<ul class="resources">
-<li class="resource" data-kind="extension" data-search="light speed ether interferometer"><a href="michelson-morley-experiment.html">Michelson–Morley experiment</a><span class="badge extension">Further reading</span></li>
-<li class="resource" data-kind="interactive" data-search="simultaneity"><a href="einstein-train-lightning.html">Einstein’s train &amp; lightning</a><span class="badge interactive">Interactive</span></li>
-<li class="resource" data-kind="proof" data-search="time dilation length contraction"><a href="lorentz-transform-proof.html">Lorentz transformation proof</a><span class="badge proof">Proof</span></li>
-<li class="resource" data-kind="proof" data-search="velocity composition"><a href="relativistic-velocity-addition-proof.html">Relativistic velocity addition proof</a><span class="badge proof">Proof</span></li>
-<li class="resource" data-kind="proof" data-search="relativistic momentum energy"><a href="relativity-equation-proofs.html">Relativity equation proofs</a><span class="badge proof">Proof</span></li>
-<li class="resource" data-kind="extension" data-search="twin paradox proper time"><a href="twin-travel-problem.html">Twin travel problem</a><span class="badge extension">Further reading</span></li>
-<li class="resource" data-kind="extension" data-search="barn pole length contraction simultaneity"><a href="ladder-and-house-problem.html">Ladder &amp; house paradox</a><span class="badge extension">Further reading</span></li>
-</ul>
-</article></div></section>
-<section id="site-files" aria-labelledby="site-files-heading"><h2 id="site-files-heading">Site files &amp; templates</h2><p>Development-only pages are kept separate from student resources.</p><details><summary>Show 29 internal HTML files</summary><div class="internal-grid"><div><h3>Tools & templates</h3><ul><li><a href="tools/bc-energy-template.html">bc-energy-template.html</a></li>
-<li><a href="tools/diffraction-width-wavelength-template.html">diffraction-width-wavelength-template.html</a></li>
-<li><a href="tools/doppler-sonic-boom-derivations-template.html">doppler-sonic-boom-derivations-template.html</a></li>
-<li><a href="tools/double-slit-path-difference-template.html">double-slit-path-difference-template.html</a></li>
-<li><a href="tools/energy-review-template.html">energy-review-template.html</a></li>
-<li><a href="tools/forces-review-template.html">forces-review-template.html</a></li>
-<li><a href="tools/halliday-motion-template.html">halliday-motion-template.html</a></li>
-<li><a href="tools/mirror-equation-derivation-template.html">mirror-equation-derivation-template.html</a></li>
-<li><a href="tools/newtons-laws-review-template.html">newtons-laws-review-template.html</a></li>
-<li><a href="tools/optical-devices-comparison-template.html">optical-devices-comparison-template.html</a></li>
-<li><a href="tools/physics-practice-template.html">physics-practice-template.html</a></li>
-<li><a href="tools/relativity-equation-proofs-template.html">relativity-equation-proofs-template.html</a></li>
-<li><a href="tools/ripple-tank-animation-template.html">ripple-tank-animation-template.html</a></li>
-<li><a href="tools/singing-glass-template.html">singing-glass-template.html</a></li>
-<li><a href="tools/vectors-page.html">vectors-page.html</a></li></ul></div>
-<div><h3>Temporary references</h3><ul><li><a href="tmp/amc8-practice-reference.html">amc8-practice-reference.html</a></li>
-<li><a href="tmp/amc8-reference-layout.html">amc8-reference-layout.html</a></li>
-<li><a href="tmp/bc-ch2-bbox.html">bc-ch2-bbox.html</a></li>
-<li><a href="tmp/bc-ch3-bbox.html">bc-ch3-bbox.html</a></li>
-<li><a href="tmp/bc-ch4-bbox.html">bc-ch4-bbox.html</a></li>
-<li><a href="tmp/bc-ch5-bbox.html">bc-ch5-bbox.html</a></li></ul></div>
-<div><h3>Working drafts</h3><ul><li><a href="work/template-1.html">template-1.html</a></li>
-<li><a href="work/template-2.html">template-2.html</a></li>
-<li><a href="work/template-3.html">template-3.html</a></li>
-<li><a href="work/template-4.html">template-4.html</a></li>
-<li><a href="work/template-5.html">template-5.html</a></li>
-<li><a href="work/template-6.html">template-6.html</a></li>
-<li><a href="work/template-7.html">template-7.html</a></li>
-<li><a href="work/template-8.html">template-8.html</a></li></ul></div></div></details></section>
-<footer>Physics 11 · <a href="index.html">Course home</a> · <a href="physics-practice.html">Practice Studio</a></footer></main>
-<script>(() => {
-  const search=document.getElementById('find'),filter=document.getElementById('resource-type'),clear=document.getElementById('clear'),status=document.getElementById('matches'),empty=document.getElementById('empty');
-  const sections=[...document.querySelectorAll('.resource-section')],rows=[...document.querySelectorAll('.resource')];
-  const normalize=value=>value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-  const corpus=new Map(rows.map(row=>{const card=row.closest('.category'),section=row.closest('.resource-section');return [row,normalize([row.textContent,row.dataset.search,row.querySelector('a').getAttribute('href'),card.querySelector('h3').textContent,card.dataset.search,card.querySelector('.card-description').textContent,section.querySelector('h2').textContent].join(' '))]}));
-  const kindMatches=(kind,choice)=>choice==='all'||kind===choice||(choice==='further'&&['extension','proof','interactive'].includes(kind));
-  function update(){
-    const terms=normalize(search.value).split(/\s+/).filter(Boolean),choice=filter.value;let visible=0;
-    rows.forEach(row=>{const match=kindMatches(row.dataset.kind,choice)&&terms.every(t=>corpus.get(row).includes(t));row.hidden=!match;if(match)visible++});
-    sections.forEach(section=>{section.querySelectorAll('.category').forEach(card=>{card.hidden=![...card.querySelectorAll('.resource')].some(row=>!row.hidden)});section.hidden=![...section.querySelectorAll('.category')].some(card=>!card.hidden);const nav=[...document.querySelectorAll('.jump a')].find(a=>a.hash==='#'+section.id);if(nav)nav.hidden=section.hidden});
-    document.querySelectorAll('.more').forEach(link=>{const target=document.getElementById(link.hash.slice(1));link.hidden=!target||target.hidden||target.closest('.resource-section').hidden});
-    status.textContent=visible+' of '+rows.length+' learning resources';empty.hidden=visible>0;clear.disabled=!search.value&&choice==='all';
-  }
-  search.addEventListener('input',update);filter.addEventListener('change',update);clear.addEventListener('click',()=>{search.value='';filter.value='all';update();search.focus()});document.getElementById('filters').hidden=false;update();
-})();</script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Index of HTML files for cghuisunshine/Physics11</title>
+  <style>
+    body { font-family: sans-serif; margin: 2rem; }
+    ul { line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <h1>Index of HTML files for cghuisunshine/Physics11</h1>
+  <ul>
+    <li><a href="https://cghuisunshine.github.io/Physics11/bc-energy-questions.html">bc-energy-questions.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/bc-forces-questions.html">bc-forces-questions.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/bc-kinematics-questions.html">bc-kinematics-questions.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/bc-newtons-laws-questions.html">bc-newtons-laws-questions.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/bc-nuclear-questions.html">bc-nuclear-questions.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/bc-optics-questions.html">bc-optics-questions.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/bc-relativity-questions.html">bc-relativity-questions.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/bc-wave-motion-questions.html">bc-wave-motion-questions.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/circuits-analog-meters.html">circuits-analog-meters.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/circuits-notes.html">circuits-notes.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/diffraction-width-wavelength.html">diffraction-width-wavelength.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/doppler-sonic-boom-derivations.html">doppler-sonic-boom-derivations.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/double-slit-path-difference.html">double-slit-path-difference.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/einstein-train-lightning.html">einstein-train-lightning.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/energy-notes.html">energy-notes.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/energy-review.html">energy-review.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/forces-notes.html">forces-notes.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/forces-review.html">forces-review.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/halliday-circuits-questions.html">halliday-circuits-questions.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/halliday-motion-questions.html">halliday-motion-questions.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/index.html">index.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/kinematics-notes.html">kinematics-notes.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/ladder-and-house-problem.html">ladder-and-house-problem.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/lorentz-transform-proof.html">lorentz-transform-proof.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/michelson-morley-experiment.html">michelson-morley-experiment.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/mirror-equation-derivation.html">mirror-equation-derivation.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/newtons-laws-notes.html">newtons-laws-notes.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/newtons-laws-review.html">newtons-laws-review.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/nuclear-notes.html">nuclear-notes.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/nuclear-review.html">nuclear-review.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/optical-devices-comparison.html">optical-devices-comparison.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/optics-notes.html">optics-notes.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/optics-review.html">optics-review.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/physics-monitor.html">physics-monitor.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/physics-practice.html">physics-practice.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/relativistic-velocity-addition-proof.html">relativistic-velocity-addition-proof.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/relativity-equation-proofs.html">relativity-equation-proofs.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/relativity-notes.html">relativity-notes.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/relativity-review.html">relativity-review.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/relativity-teaching-sequence.html">relativity-teaching-sequence.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/ripple-tank-animation.html">ripple-tank-animation.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/singing-glass.html">singing-glass.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tmp/amc8-practice-reference.html">tmp/amc8-practice-reference.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tmp/amc8-reference-layout.html">tmp/amc8-reference-layout.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tmp/bc-ch2-bbox.html">tmp/bc-ch2-bbox.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tmp/bc-ch3-bbox.html">tmp/bc-ch3-bbox.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tmp/bc-ch4-bbox.html">tmp/bc-ch4-bbox.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tmp/bc-ch5-bbox.html">tmp/bc-ch5-bbox.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tmp/halliday-ch2-answer-bbox.html">tmp/halliday-ch2-answer-bbox.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tmp/halliday-ch2-bbox.html">tmp/halliday-ch2-bbox.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tools/bc-energy-template.html">tools/bc-energy-template.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tools/diffraction-width-wavelength-template.html">tools/diffraction-width-wavelength-template.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tools/doppler-sonic-boom-derivations-template.html">tools/doppler-sonic-boom-derivations-template.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tools/double-slit-path-difference-template.html">tools/double-slit-path-difference-template.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tools/energy-review-template.html">tools/energy-review-template.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tools/forces-review-template.html">tools/forces-review-template.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tools/halliday-motion-template.html">tools/halliday-motion-template.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tools/mirror-equation-derivation-template.html">tools/mirror-equation-derivation-template.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tools/newtons-laws-review-template.html">tools/newtons-laws-review-template.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tools/optical-devices-comparison-template.html">tools/optical-devices-comparison-template.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tools/physics-practice-template.html">tools/physics-practice-template.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tools/relativity-equation-proofs-template.html">tools/relativity-equation-proofs-template.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tools/ripple-tank-animation-template.html">tools/ripple-tank-animation-template.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tools/singing-glass-template.html">tools/singing-glass-template.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tools/vectors-page.html">tools/vectors-page.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tutorials/review.html">tutorials/review.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tutorials/unit-01-math-tools-measurement.html">tutorials/unit-01-math-tools-measurement.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tutorials/unit-02-motion.html">tutorials/unit-02-motion.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tutorials/unit-03-projectiles.html">tutorials/unit-03-projectiles.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tutorials/unit-04-forces.html">tutorials/unit-04-forces.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tutorials/unit-05-2d-forces-simple-machines.html">tutorials/unit-05-2d-forces-simple-machines.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tutorials/unit-06-energy-thermal-physics.html">tutorials/unit-06-energy-thermal-physics.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tutorials/unit-07-electricity.html">tutorials/unit-07-electricity.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/tutorials/unit-08-waves-sound.html">tutorials/unit-08-waves-sound.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/twin-travel-problem.html">twin-travel-problem.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/vectors-notes.html">vectors-notes.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/wave-motion-notes.html">wave-motion-notes.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/wave-motion-review.html">wave-motion-review.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/wave-refraction-snell-law.html">wave-refraction-snell-law.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/work/template-1.html">work/template-1.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/work/template-2.html">work/template-2.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/work/template-3.html">work/template-3.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/work/template-4.html">work/template-4.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/work/template-5.html">work/template-5.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/work/template-6.html">work/template-6.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/work/template-7.html">work/template-7.html</a></li>
+    <li><a href="https://cghuisunshine.github.io/Physics11/work/template-8.html">work/template-8.html</a></li>
+  </ul>
+</body>
+</html>
